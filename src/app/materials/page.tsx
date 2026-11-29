@@ -470,6 +470,16 @@ export default function MaterialsPage() {
   const [modelCategory, setModelCategory] = useState<string>('All')
   const [expanded3DModelId, setExpanded3DModelId] = useState<string | null>(null)
 
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search)
+      const modelParam = params.get('model')
+      if (modelParam) {
+        setExpanded3DModelId(modelParam)
+      }
+    }
+  }, [])
+
   // Supabase fetch
   useEffect(() => {
     async function loadMaterials() {

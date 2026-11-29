@@ -22,6 +22,9 @@ export default function CookieConsent() {
 
   useEffect(() => {
     try {
+      if (typeof window !== 'undefined' && window.location.search.includes('clean=true')) {
+        return
+      }
       const consent = localStorage.getItem('polymerhub_cookie_consent')
       if (!consent) {
         // Delay showing banner slightly for smooth page load
