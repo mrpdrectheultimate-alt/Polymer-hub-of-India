@@ -60,9 +60,9 @@ const SHOP_FLOOR_TIPS = [
 ]
 
 const ON_THIS_DAY = {
-  year: '1953',
-  headline: 'Giulio Natta & Karl Ziegler Synthesize First Stereoregular Isotactic Polypropylene (PP)',
-  body: "On November 28, 1953, Italian chemist Giulio Natta at the Polytechnic University of Milan, building upon Karl Ziegler's discovery of organometallic titanium catalysts, synthesized crystalline isotactic polypropylene (PP). By orienting every methyl pendant group stereoregularly along the polymer backbone, Ziegler and Natta transformed brittle, disordered atactic polypropylene into a durable, high-melting (165°C) engineering thermoplastic. Their revolutionary Ziegler-Natta coordination polymerization mechanism earned them the 1963 Nobel Prize in Chemistry and spawned the multi-billion-dollar global polypropylene manufacturing industry that dominates Indian commodity plastics today.",
+  year: '1951',
+  headline: 'DuPont Commercializes Mylar Biaxially Oriented Polyethylene Terephthalate (BoPET) Film',
+  body: "On November 29, 1951, DuPont announced the commercialization and patent development of Mylar biaxially oriented polyethylene terephthalate (BoPET) film. By drawing amorphous PET sheets simultaneously in machine direction (MD) and transverse direction (TD) above its glass transition temperature (75°C), chemists locked in high planar molecular orientation and strain-induced crystallization. This created exceptional tensile strength (>200 MPa), pinhole flex resistance, and dielectric breakdown strength (>280 kV/mm), laying the foundation for modern global high-barrier metallized flexible packaging and electrical insulation films.",
 }
 
 export default function TodayDashboard({ initialItems }: { initialItems: NewsItem[] }) {
@@ -370,19 +370,19 @@ export default function TodayDashboard({ initialItems }: { initialItems: NewsIte
               <div className="flex items-start gap-2.5">
                 <span className="w-2 h-2 rounded-full bg-orange-500 mt-1.5 flex-shrink-0" />
                 <p>
-                  <strong className="text-slate-900">India Expansion:</strong> {indiaCount} reports highlight IOCL Paradip 650 KTA PP unit commissioning, Reliance &amp; GAIL domestic supply resilience.
+                  <strong className="text-slate-900">India Expansion:</strong> {indiaCount} reports highlight Supreme Industries 12-layer barrier line and ISRO-IIT Madras space composite development.
                 </p>
               </div>
               <div className="flex items-start gap-2.5">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 mt-1.5 flex-shrink-0" />
                 <p>
-                  <strong className="text-slate-900">EPR &amp; Circularity:</strong> {sustainabilityCount} updates emphasize Banyan Nation–HUL 50k MT/yr PCR-HDPE scaling and mandatory CPCB portal batch verification.
+                  <strong className="text-slate-900">EPR &amp; Circularity:</strong> {sustainabilityCount} updates emphasize Ganesha Ecosphere US-FDA rPET expansion and mandatory IMO maritime plastic bans.
                 </p>
               </div>
               <div className="flex items-start gap-2.5">
                 <span className="w-2 h-2 rounded-full bg-blue-500 mt-1.5 flex-shrink-0" />
                 <p>
-                  <strong className="text-slate-900">Engineering Grades:</strong> Breakthrough IIT Delhi/CIPET high-thermal boron-nitride EV polyimide films and MIT vitrimeric self-healing polyurethanes.
+                  <strong className="text-slate-900">Engineering Grades:</strong> Mandatory BIS QCO quality orders for imported PA6 and PC granules alongside Praj-ICT bio-succinic acid scaling.
                 </p>
               </div>
             </div>
