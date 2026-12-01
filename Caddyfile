@@ -1,0 +1,8 @@
+www.polymerhubofindia.com {
+	redir https://polymerhubofindia.com{uri} permanent
+}
+
+polymerhubofindia.com {
+	encode zstd gzip
+	reverse_proxy web:3000
+}

@@ -1,5 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Enable standalone tracing inside Docker containers while keeping `next start` intact locally
+  ...(process.env.DOCKER_BUILD === '1' ? { output: 'standalone' } : {}),
+
   // Image Optimization (AVIF + WebP)
   images: {
     formats: ['image/avif', 'image/webp'],
