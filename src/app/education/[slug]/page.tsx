@@ -1,14 +1,14 @@
-import { createClient } from '@/lib/supabase/server'
+import { createPublicClient } from '@/lib/supabase/public'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { GraduationCap, ArrowLeft, Landmark, DollarSign, Clock, ListChecks, CheckCircle, ExternalLink, Scale } from 'lucide-react'
 
-// Render dynamically to show fresh database changes
-export const dynamic = 'force-dynamic'
+// Revalidate via ISR every 24 hours instead of running dynamic SSR on every visit
+export const revalidate = 86400
 
 export default async function ProgramDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const resolvedParams = await params
-  const supabase = createClient()
+  const supabase = createPublicClient()
 
   const { data: program } = await supabase
     .from('education_programs')

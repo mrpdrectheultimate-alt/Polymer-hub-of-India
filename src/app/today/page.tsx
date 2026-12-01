@@ -1,5 +1,5 @@
 import { Metadata } from 'next'
-import { createClient } from '@/lib/supabase/server'
+import { createPublicClient } from '@/lib/supabase/public'
 import { Newspaper } from 'lucide-react'
 import TodayDashboard from '@/components/TodayDashboard'
 import MarketSparkline from '@/components/MarketSparkline'
@@ -94,9 +94,9 @@ function LiveTicker({ dateLabel }: { dateLabel?: string }) {
 }
 
 export default async function TodayPage() {
-  const supabase = createClient()
+  const supabase = createPublicClient()
 
-  // Fetch all daily updates that are published
+  // Fetch all daily updates that are published (cookie-free ISR)
   const { data: updatesData } = await supabase
     .from('daily_updates')
     .select('*')

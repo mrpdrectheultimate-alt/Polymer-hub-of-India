@@ -42,13 +42,13 @@ const nextConfig = {
   // Security, Caching & Performance Headers
   async headers() {
     return [
-      // HTML Page revalidation caching (forces browsers & CDNs to revalidate updated HTML on every visit)
+      // Strict no-store caching only on authenticated/private application portals
       {
-        source: '/((?!api|_next/static|_next/image|favicon.ico).*)',
+        source: '/(admin|dashboard|profile|hod-dashboard|hod-analytics)(.*)',
         headers: [
           {
             key: 'Cache-Control',
-            value: 'public, max-age=0, must-revalidate',
+            value: 'private, no-cache, no-store, max-age=0, must-revalidate',
           },
         ],
       },

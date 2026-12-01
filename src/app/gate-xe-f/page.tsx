@@ -25,6 +25,7 @@ import {
   Lock,
   Unlock
 } from 'lucide-react'
+import { cookies } from 'next/headers'
 import { GATE_CONFIG } from '@/lib/config/gate-config'
 import { createClient } from '@/lib/supabase/server'
 import { 
@@ -121,19 +122,27 @@ const SYLLABUS_SECTIONS = [
 ]
 
 export default async function GateXeFPage() {
-  const supabase = createClient()
-  const { data: { session } } = await supabase.auth.getSession()
+  const cookieStore = await cookies()
+  const hasSupabaseCookie = cookieStore
+    .getAll()
+    .some((c) => c.name.startsWith('sb-'))
 
   let isPremium = false
-  if (session?.user) {
-    const { data: profile } = await supabase
-      .from('profiles')
-      .select('subscription_status')
-      .eq('id', session.user.id)
-      .single()
-    isPremium = profile?.subscription_status === 'premium' || profile?.subscription_status === 'active'
+  let isLoggedIn = false
+  if (hasSupabaseCookie) {
+    const supabase = createClient()
+    const { data: { session } } = await supabase.auth.getSession()
+
+    if (session?.user) {
+      isLoggedIn = true
+      const { data: profile } = await supabase
+        .from('profiles')
+        .select('subscription_status')
+        .eq('id', session.user.id)
+        .single()
+      isPremium = profile?.subscription_status === 'premium' || profile?.subscription_status === 'active'
+    }
   }
-  const isLoggedIn = !!session?.user
 
   return (
     <div className="min-h-screen bg-[#FAF8F5] text-slate-900 font-sans pb-20">

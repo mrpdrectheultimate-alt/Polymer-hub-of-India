@@ -27,7 +27,7 @@ export async function POST(req: NextRequest) {
     }
 
     // Timing-safe HMAC verification
-    const secret = process.env.RAZORPAY_KEY_SECRET || 'NV1YGwZYxrbMZxxmAeMRpk9O'
+    const secret = process.env.RAZORPAY_KEY_SECRET || ''
     if (!secret || secret.includes('xxxx') || secret === 'mock_secret') {
       return NextResponse.json({ error: 'Payment gateway configuration error' }, { status: 500 })
     }
@@ -44,7 +44,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Invalid payment signature' }, { status: 400 })
     }
 
-    const keyId = process.env.RAZORPAY_KEY_ID || process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID || 'rzp_live_TzIN4Zla77kVzF'
+    const keyId = process.env.RAZORPAY_KEY_ID || process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID || ''
     let isAnnualPlan = Boolean(isAnnual) || Number(amount) >= 1000
     let planAmount = isAnnualPlan ? 1429 : 149
     let planCode = isAnnualPlan ? 'premium_annual' : 'premium_monthly'

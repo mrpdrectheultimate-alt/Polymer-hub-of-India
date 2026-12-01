@@ -1,14 +1,15 @@
-import { createClient } from '@/lib/supabase/server'
+import { Suspense } from 'react'
+import { createPublicClient } from '@/lib/supabase/public'
 import Link from 'next/link'
 import { Scale, ArrowLeft, CheckCircle2, ShieldCheck } from 'lucide-react'
 import ProgramComparator from '@/components/ProgramComparator'
 import { Program } from '@/components/EducationDashboard'
 
-// Render dynamically to show fresh database changes
-export const dynamic = 'force-dynamic'
+// Revalidate via ISR every 24 hours instead of dynamic SSR on every hit
+export const revalidate = 86400
 
 export default async function ComparePage() {
-  const supabase = createClient()
+  const supabase = createPublicClient()
 
   // Fetch all programs for select lists
   const { data: programsData } = await supabase
@@ -89,7 +90,15 @@ export default async function ComparePage() {
 
       {/* Main Grid Container */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
-        <ProgramComparator programs={programs} />
+        <Suspense
+          fallback={
+            <div className="p-8 bg-white border border-slate-200 rounded-2xl text-center font-mono text-xs text-slate-500">
+              Loading Academic Program Comparator...
+            </div>
+          }
+        >
+          <ProgramComparator programs={programs} />
+        </Suspense>
       </div>
 
     </div>

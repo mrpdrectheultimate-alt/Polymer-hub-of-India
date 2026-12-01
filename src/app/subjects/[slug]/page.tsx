@@ -1,6 +1,9 @@
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
+import { cookies } from 'next/headers'
+import { unstable_cache } from 'next/cache'
 import { createClient } from '@/lib/supabase/server'
+import { createPublicClient } from '@/lib/supabase/public'
 import {
   ArrowRight,
   ArrowLeft,
@@ -238,6 +241,36 @@ const DEFAULT_CONFIG: DomainConfig = {
   ]
 }
 
+// ─── Cached Public Subject Queries ────────────────────────────────────────────
+
+const getCachedSubject = unstable_cache(
+  async (slug: string) => {
+    const supabase = createPublicClient()
+    const { data } = await supabase
+      .from('subjects')
+      .select('*')
+      .eq('slug', slug)
+      .single()
+    return data
+  },
+  ['subject-by-slug'],
+  { revalidate: 3600 }
+)
+
+const getCachedSubjectLessonSummaries = unstable_cache(
+  async (subjectId: string) => {
+    const supabase = createPublicClient()
+    const { data } = await supabase
+      .from('lessons')
+      .select('id, title, slug, summary, order_index, is_premium')
+      .eq('subject_id', subjectId)
+      .order('order_index')
+    return data ?? []
+  },
+  ['subject-lessons-summary'],
+  { revalidate: 3600 }
+)
+
 // ─── Main Subject Page Component ────────────────────────────────────────────
 
 export default async function SubjectDetailPage({
@@ -246,34 +279,33 @@ export default async function SubjectDetailPage({
   params: Promise<{ slug: string }>
 }) {
   const resolvedParams = await params
-  const supabase = createClient()
 
-  // Fetch subject
-  const { data: subject } = await supabase
-    .from('subjects')
-    .select('*')
-    .eq('slug', resolvedParams.slug)
-    .single()
+  // Fetch cached subject
+  const subject = await getCachedSubject(resolvedParams.slug)
 
   if (!subject) notFound()
 
-  // Fetch lessons
-  const { data: rawLessons } = await supabase
-    .from('lessons')
-    .select('id, title, slug, summary, order_index, is_premium')
-    .eq('subject_id', subject.id)
-    .order('order_index')
+  // Fetch cached lessons
+  const rawLessons = await getCachedSubjectLessonSummaries(subject.id)
 
-  // Auth & Subscription
-  const { data: { session } } = await supabase.auth.getSession()
+  // Auth & Subscription (skip entirely for guests without sb- cookie)
+  const cookieStore = await cookies()
+  const hasSupabaseCookie = cookieStore
+    .getAll()
+    .some((c) => c.name.startsWith('sb-'))
+
   let isPremium = false
-  if (session) {
-    const { data: profile } = await supabase
-      .from('profiles')
-      .select('subscription_status')
-      .eq('id', session.user.id)
-      .single()
-    isPremium = profile?.subscription_status === 'premium' || profile?.subscription_status === 'active'
+  if (hasSupabaseCookie) {
+    const supabase = createClient()
+    const { data: { session } } = await supabase.auth.getSession()
+    if (session) {
+      const { data: profile } = await supabase
+        .from('profiles')
+        .select('subscription_status')
+        .eq('id', session.user.id)
+        .single()
+      isPremium = profile?.subscription_status === 'premium' || profile?.subscription_status === 'active'
+    }
   }
 
   const domain = DOMAIN_DATA[resolvedParams.slug] ?? DEFAULT_CONFIG
@@ -845,12 +877,7 @@ function LessonCard({
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const resolvedParams = await params
-  const supabase = createClient()
-  const { data: subject } = await supabase
-    .from('subjects')
-    .select('name, description')
-    .eq('slug', resolvedParams.slug)
-    .single()
+  const subject = await getCachedSubject(resolvedParams.slug)
 
   if (!subject) return { title: 'Subject Not Found' }
 

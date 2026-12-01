@@ -1,70 +1,143 @@
 import { NextRequest, NextResponse } from 'next/server'
-import fs from 'fs'
-import path from 'path'
 import {
   ALL_VERIFIED_INDUSTRY_EVENTS,
   IndustryEvent,
   partitionIndustryEvents,
-  computeEventStatus
 } from '@/lib/industry_events_data'
 import { createClient } from '@/lib/supabase/server'
+import { createPublicClient } from '@/lib/supabase/public'
+import { getAdminClient } from '@/lib/supabase/admin'
 import { isUserAdmin } from '@/lib/admin'
 
-const CUSTOM_FILE_PATH = path.join(process.cwd(), 'src', 'data', 'industry_events_custom.json')
-
-interface CustomStore {
-  last_synced: string
-  overrides: Record<string, Partial<IndustryEvent>>
-  custom_events: IndustryEvent[]
-  deleted_ids?: string[]
+type DBIndustryEventRow = {
+  id: string
+  title: string
+  short_title: string
+  slug: string
+  start_date: string
+  end_date: string
+  date_display: string
+  month_year_badge: string
+  city: string
+  state: string
+  venue: string
+  focus: string
+  focus_tags?: string[]
+  organizer: string
+  source_name: string
+  source_url: string
+  last_verified: string
+  event_type: IndustryEvent['eventType']
+  priority_badge?: IndustryEvent['priorityBadge']
+  is_anchor_event?: boolean
+  is_active?: boolean
+  ideal_for?: string[]
+  what_to_see?: { step: string; title: string; desc: string }[]
+  student_mode?: IndustryEvent['studentMode']
 }
 
-function readCustomStore(): CustomStore {
+function mapDbRowToEvent(row: DBIndustryEventRow, base?: IndustryEvent): IndustryEvent {
+  return {
+    id: row.id,
+    title: row.title || base?.title || '',
+    shortTitle: row.short_title || base?.shortTitle || row.title || '',
+    slug: row.slug || base?.slug || row.id,
+    startDate: row.start_date || base?.startDate || '',
+    endDate: row.end_date || base?.endDate || '',
+    dateDisplay: row.date_display || base?.dateDisplay || '',
+    monthYearBadge: row.month_year_badge || base?.monthYearBadge || '',
+    city: row.city || base?.city || '',
+    state: row.state || base?.state || 'India',
+    venue: row.venue || base?.venue || '',
+    focus: row.focus || base?.focus || '',
+    focusTags:
+      Array.isArray(row.focus_tags) && row.focus_tags.length > 0
+        ? row.focus_tags
+        : base?.focusTags || [],
+    organizer: row.organizer || base?.organizer || '',
+    sourceName: row.source_name || base?.sourceName || '',
+    sourceUrl: row.source_url || base?.sourceUrl || 'https://polymerhubofindia.com',
+    lastVerified: row.last_verified || base?.lastVerified || '',
+    eventType: row.event_type || base?.eventType || 'Exhibition & Expo',
+    priorityBadge: row.priority_badge || base?.priorityBadge || 'P1 Regional',
+    isAnchorEvent:
+      typeof row.is_anchor_event === 'boolean'
+        ? row.is_anchor_event
+        : base?.isAnchorEvent || false,
+    idealFor:
+      Array.isArray(row.ideal_for) && row.ideal_for.length > 0
+        ? row.ideal_for
+        : base?.idealFor || ['Polymer Engineers & Industry Delegates'],
+    whatToSee:
+      Array.isArray(row.what_to_see) && row.what_to_see.length > 0
+        ? row.what_to_see
+        : base?.whatToSee || [
+            { step: '01', title: 'Exhibition Highlights', desc: row.focus || base?.focus || 'Key industry exhibits' },
+          ],
+    studentMode:
+      row.student_mode && row.student_mode.advice
+        ? row.student_mode
+        : base?.studentMode || {
+            advice: 'Attend with professional CV and student credentials.',
+            keyPavilions: ['Main Machinery & Materials Hall'],
+            networkingTip: 'Engage directly with stall engineers on product specifications.',
+          },
+  }
+}
+
+async function getMergedEvents(): Promise<IndustryEvent[]> {
+  const baseById = new Map(ALL_VERIFIED_INDUSTRY_EVENTS.map((ev) => [ev.id, ev]))
+
   try {
-    if (fs.existsSync(CUSTOM_FILE_PATH)) {
-      const data = fs.readFileSync(CUSTOM_FILE_PATH, 'utf8')
-      return JSON.parse(data)
+    const supabase = createPublicClient()
+    const { data, error } = await supabase
+      .from('industry_events')
+      .select('*')
+      .order('start_date', { ascending: true })
+
+    if (error || !data || data.length === 0) {
+      return ALL_VERIFIED_INDUSTRY_EVENTS
     }
-  } catch (err) {
-    console.error('Error reading custom industry events store:', err)
-  }
-  return { last_synced: new Date().toISOString(), overrides: {}, custom_events: [], deleted_ids: [] }
-}
 
-function writeCustomStore(store: CustomStore): void {
-  try {
-    store.last_synced = new Date().toISOString()
-    fs.writeFileSync(CUSTOM_FILE_PATH, JSON.stringify(store, null, 2), 'utf8')
-  } catch (err) {
-    console.error('Error writing custom industry events store:', err)
-  }
-}
+    const dbRows = data as DBIndustryEventRow[]
+    const inactiveIds = new Set(dbRows.filter((r) => r.is_active === false).map((r) => r.id))
+    const dbById = new Map(dbRows.map((r) => [r.id, r]))
 
-// Helper to get merged events list
-function getMergedEvents(): IndustryEvent[] {
-  const store = readCustomStore()
-  const deletedSet = new Set(store.deleted_ids || [])
+    const merged: IndustryEvent[] = []
+    for (const baseEv of ALL_VERIFIED_INDUSTRY_EVENTS) {
+      if (inactiveIds.has(baseEv.id)) continue
+      const dbOverride = dbById.get(baseEv.id)
+      merged.push(dbOverride ? mapDbRowToEvent(dbOverride, baseEv) : baseEv)
+    }
 
-  // Start with built-in master registry
-  const merged: IndustryEvent[] = ALL_VERIFIED_INDUSTRY_EVENTS
-    .filter(ev => !deletedSet.has(ev.id) && !deletedSet.has(ev.slug))
-    .map(ev => {
-      const override = store.overrides[ev.id] || store.overrides[ev.slug]
-      if (override) {
-        return { ...ev, ...override }
+    for (const row of dbRows) {
+      if (row.is_active === false) continue
+      if (!baseById.has(row.id)) {
+        merged.push(mapDbRowToEvent(row))
       }
-      return ev
-    })
-
-  // Append custom admin-added events
-  for (const cev of store.custom_events) {
-    if (!deletedSet.has(cev.id) && !deletedSet.has(cev.slug)) {
-      const override = store.overrides[cev.id] || store.overrides[cev.slug]
-      merged.push(override ? { ...cev, ...override } : cev)
     }
-  }
 
-  return merged
+    return merged
+  } catch {
+    return ALL_VERIFIED_INDUSTRY_EVENTS
+  }
+}
+
+async function requireAdmin() {
+  const supabase = createClient()
+  const {
+    data: { user },
+  } = await supabase.auth.getUser()
+
+  if (!user) return false
+
+  const { data: profile } = await supabase
+    .from('profiles')
+    .select('role')
+    .eq('id', user.id)
+    .single()
+
+  return isUserAdmin(user, profile)
 }
 
 // GET /api/community/industry-events — Retrieve all industry exhibitions
@@ -74,7 +147,7 @@ export async function GET(request: NextRequest) {
     const asOfParam = searchParams.get('asOf')
     const asOfDate = asOfParam ? new Date(asOfParam) : new Date()
 
-    const allEvents = getMergedEvents()
+    const allEvents = await getMergedEvents()
     const { live, upcoming, concluded } = partitionIndustryEvents(allEvents, asOfDate)
 
     return NextResponse.json({
@@ -83,16 +156,16 @@ export async function GET(request: NextRequest) {
       partitioned: {
         upcoming,
         concluded,
-        live
+        live,
       },
       stats: {
         total: allEvents.length,
         upcoming: upcoming.length,
         concluded: concluded.length,
-        live: live.length
+        live: live.length,
       },
       source: 'authoritative_registry',
-      asOfDate: asOfDate.toISOString().slice(0, 10)
+      asOfDate: asOfDate.toISOString().slice(0, 10),
     })
   } catch (err) {
     console.error('Failed to get industry events:', err)
@@ -103,20 +176,7 @@ export async function GET(request: NextRequest) {
 // POST /api/community/industry-events — Add new exhibition (Admin authorized)
 export async function POST(request: NextRequest) {
   try {
-    const supabase = createClient()
-    const { data: { user } } = await supabase.auth.getUser()
-
-    let isAdmin = false
-    if (user) {
-      const { data: profile } = await supabase
-        .from('profiles')
-        .select('role')
-        .eq('id', user.id)
-        .single()
-      isAdmin = isUserAdmin(user, profile)
-    }
-
-    if (!isAdmin) {
+    if (!(await requireAdmin())) {
       return NextResponse.json({ error: 'Administrative clearance required' }, { status: 403 })
     }
 
@@ -140,7 +200,7 @@ export async function POST(request: NextRequest) {
       isAnchorEvent = false,
       idealFor = [],
       whatToSee = [],
-      studentMode = {}
+      studentMode = {},
     } = body
 
     if (!title || !startDate || !endDate || !city || !venue) {
@@ -177,24 +237,54 @@ export async function POST(request: NextRequest) {
       priorityBadge,
       isAnchorEvent,
       idealFor: Array.isArray(idealFor) && idealFor.length ? idealFor : ['Polymer Engineers & Industry Delegates'],
-      whatToSee: Array.isArray(whatToSee) && whatToSee.length ? whatToSee : [
-        { step: '01', title: 'Exhibition Highlights', desc: focus || 'Key industry exhibits' }
-      ],
+      whatToSee:
+        Array.isArray(whatToSee) && whatToSee.length
+          ? whatToSee
+          : [{ step: '01', title: 'Exhibition Highlights', desc: focus || 'Key industry exhibits' }],
       studentMode: {
         advice: studentMode.advice || 'Attend with professional CV and student credentials.',
         keyPavilions: Array.isArray(studentMode.keyPavilions) ? studentMode.keyPavilions : ['Main Machinery & Materials Hall'],
-        networkingTip: studentMode.networkingTip || 'Engage directly with stall engineers on product specifications.'
-      }
+        networkingTip: studentMode.networkingTip || 'Engage directly with stall engineers on product specifications.',
+      },
     }
 
-    const store = readCustomStore()
-    store.custom_events.push(newEvent)
-    writeCustomStore(store)
+    const admin = getAdminClient()
+    const { error } = await admin.from('industry_events').insert({
+      id: newEvent.id,
+      title: newEvent.title,
+      short_title: newEvent.shortTitle,
+      slug: newEvent.slug,
+      start_date: newEvent.startDate,
+      end_date: newEvent.endDate,
+      date_display: newEvent.dateDisplay,
+      month_year_badge: newEvent.monthYearBadge,
+      city: newEvent.city,
+      state: newEvent.state,
+      venue: newEvent.venue,
+      focus: newEvent.focus,
+      focus_tags: newEvent.focusTags,
+      organizer: newEvent.organizer,
+      source_name: newEvent.sourceName,
+      source_url: newEvent.sourceUrl,
+      last_verified: newEvent.lastVerified,
+      event_type: newEvent.eventType,
+      priority_badge: newEvent.priorityBadge,
+      is_anchor_event: Boolean(newEvent.isAnchorEvent),
+      is_active: true,
+      ideal_for: newEvent.idealFor,
+      what_to_see: newEvent.whatToSee,
+      student_mode: newEvent.studentMode,
+    })
+
+    if (error) {
+      console.error('Supabase insert error in industry_events:', error)
+      return NextResponse.json({ error: error.message }, { status: 500 })
+    }
 
     return NextResponse.json({
       success: true,
       message: 'New exhibition successfully published',
-      event: newEvent
+      event: newEvent,
     })
   } catch (err) {
     console.error('Failed to create industry event:', err)
@@ -205,20 +295,7 @@ export async function POST(request: NextRequest) {
 // PATCH /api/community/industry-events — Update dates, venue, or fields of an exhibition
 export async function PATCH(request: NextRequest) {
   try {
-    const supabase = createClient()
-    const { data: { user } } = await supabase.auth.getUser()
-
-    let isAdmin = false
-    if (user) {
-      const { data: profile } = await supabase
-        .from('profiles')
-        .select('role')
-        .eq('id', user.id)
-        .single()
-      isAdmin = isUserAdmin(user, profile)
-    }
-
-    if (!isAdmin) {
+    if (!(await requireAdmin())) {
       return NextResponse.json({ error: 'Administrative clearance required' }, { status: 403 })
     }
 
@@ -230,29 +307,62 @@ export async function PATCH(request: NextRequest) {
       return NextResponse.json({ error: 'Event id/slug and updates object are required' }, { status: 400 })
     }
 
-    const store = readCustomStore()
-    store.overrides[targetKey] = {
-      ...(store.overrides[targetKey] || {}),
-      ...updates,
-      lastVerified: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
+    const existingEvents = await getMergedEvents()
+    const target = existingEvents.find((e) => e.id === targetKey || e.slug === targetKey)
+    if (!target) {
+      return NextResponse.json({ error: 'Event not found' }, { status: 404 })
     }
 
-    // If dates changed, update monthYearBadge if not explicitly supplied
+    const merged: IndustryEvent = {
+      ...target,
+      ...updates,
+      lastVerified: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }),
+    }
+
     if (updates.startDate && !updates.monthYearBadge) {
-      store.overrides[targetKey].monthYearBadge = new Date(updates.startDate)
+      merged.monthYearBadge = new Date(updates.startDate)
         .toLocaleString('en-US', { month: 'short', year: 'numeric' })
         .toUpperCase()
     }
 
-    writeCustomStore(store)
+    const admin = getAdminClient()
+    const { error } = await admin.from('industry_events').upsert({
+      id: merged.id,
+      title: merged.title,
+      short_title: merged.shortTitle,
+      slug: merged.slug,
+      start_date: merged.startDate,
+      end_date: merged.endDate,
+      date_display: merged.dateDisplay,
+      month_year_badge: merged.monthYearBadge,
+      city: merged.city,
+      state: merged.state,
+      venue: merged.venue,
+      focus: merged.focus,
+      focus_tags: merged.focusTags,
+      organizer: merged.organizer,
+      source_name: merged.sourceName,
+      source_url: merged.sourceUrl,
+      last_verified: merged.lastVerified,
+      event_type: merged.eventType,
+      priority_badge: merged.priorityBadge,
+      is_anchor_event: Boolean(merged.isAnchorEvent),
+      is_active: true,
+      ideal_for: merged.idealFor,
+      what_to_see: merged.whatToSee,
+      student_mode: merged.studentMode,
+      updated_at: new Date().toISOString(),
+    })
 
-    const allEvents = getMergedEvents()
-    const updated = allEvents.find(e => e.id === targetKey || e.slug === targetKey)
+    if (error) {
+      console.error('Supabase upsert error in industry_events:', error)
+      return NextResponse.json({ error: error.message }, { status: 500 })
+    }
 
     return NextResponse.json({
       success: true,
       message: 'Exhibition details updated successfully',
-      event: updated
+      event: merged,
     })
   } catch (err) {
     console.error('Failed to update industry event:', err)
@@ -263,20 +373,7 @@ export async function PATCH(request: NextRequest) {
 // DELETE /api/community/industry-events — Archive/Delete an exhibition
 export async function DELETE(request: NextRequest) {
   try {
-    const supabase = createClient()
-    const { data: { user } } = await supabase.auth.getUser()
-
-    let isAdmin = false
-    if (user) {
-      const { data: profile } = await supabase
-        .from('profiles')
-        .select('role')
-        .eq('id', user.id)
-        .single()
-      isAdmin = isUserAdmin(user, profile)
-    }
-
-    if (!isAdmin) {
+    if (!(await requireAdmin())) {
       return NextResponse.json({ error: 'Administrative clearance required' }, { status: 403 })
     }
 
@@ -287,18 +384,24 @@ export async function DELETE(request: NextRequest) {
       return NextResponse.json({ error: 'Event id is required' }, { status: 400 })
     }
 
-    const store = readCustomStore()
-    store.deleted_ids = Array.from(new Set([...(store.deleted_ids || []), id]))
-    writeCustomStore(store)
+    const admin = getAdminClient()
+    const { error } = await admin
+      .from('industry_events')
+      .update({ is_active: false, updated_at: new Date().toISOString() })
+      .eq('id', id)
+
+    if (error) {
+      console.error('Supabase delete error in industry_events:', error)
+      return NextResponse.json({ error: error.message }, { status: 500 })
+    }
 
     return NextResponse.json({
       success: true,
       message: 'Event removed from active feed',
-      deletedId: id
+      deletedId: id,
     })
   } catch (err) {
     console.error('Failed to delete industry event:', err)
     return NextResponse.json({ error: 'Failed to delete industry event' }, { status: 500 })
   }
 }
-

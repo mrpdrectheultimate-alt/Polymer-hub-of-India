@@ -1,7 +1,9 @@
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
-import { headers } from 'next/headers'
+import { cookies } from 'next/headers'
+import { unstable_cache } from 'next/cache'
 import { createClient } from '@/lib/supabase/server'
+import { createPublicClient } from '@/lib/supabase/public'
 import { awardUserXP } from '@/lib/xp'
 
 import {
@@ -52,23 +54,57 @@ const DOMAIN: Record<string, { color: string; bg: string; label: string; tag: st
   'color-science-masterbatches': { color: '#CA8A04', bg: '#FEFCE8', label: 'Specialised', tag: 'Design' },
 }
 
+// ─── Cached Public Lesson Queries ─────────────────────────────────────────────
+
+const getCachedLesson = unstable_cache(
+  async (slug: string) => {
+    const supabase = createPublicClient()
+    const { data } = await supabase
+      .from('lessons')
+      .select('*, subjects(name, slug)')
+      .eq('slug', slug)
+      .single()
+    return data
+  },
+  ['lesson-detail-by-slug'],
+  { revalidate: 3600 }
+)
+
+const getCachedSubjectLessons = unstable_cache(
+  async (subjectId: string) => {
+    const supabase = createPublicClient()
+    const { data } = await supabase
+      .from('lessons')
+      .select('id, title, slug, order_index, is_premium')
+      .eq('subject_id', subjectId)
+      .order('order_index')
+    return data ?? []
+  },
+  ['subject-lessons-rail'],
+  { revalidate: 3600 }
+)
+
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
 export default async function LessonPage({ params }: { params: Promise<{ slug: string }> }) {
   const resolvedParams = await params
-  const supabase = createClient()
 
-  // Auth
-  const { data: { session } } = await supabase.auth.getSession()
-
-  // Fetch lesson + subject
-  const { data: lesson } = await supabase
-    .from('lessons')
-    .select('*, subjects(name, slug)')
-    .eq('slug', resolvedParams.slug)
-    .single()
+  // Fetch cached lesson + subject
+  const lesson = await getCachedLesson(resolvedParams.slug)
 
   if (!lesson) notFound()
+
+  const cookieStore = await cookies()
+  const hasSupabaseCookie = cookieStore
+    .getAll()
+    .some((c) => c.name.startsWith('sb-'))
+
+  let session = null
+  const supabase = hasSupabaseCookie ? createClient() : null
+  if (supabase) {
+    const { data } = await supabase.auth.getSession()
+    session = data.session
+  }
 
   const subjectSlug = (lesson.subjects as unknown as { slug: string })?.slug ?? ''
   const subjectName = (lesson.subjects as unknown as { name: string })?.name ?? ''
@@ -78,7 +114,7 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
   let isPremium = false
   let userProgress: UserProgressRow | null = null
 
-  if (session) {
+  if (session && supabase) {
     const { data: profile } = await supabase
       .from('profiles')
       .select('subscription_status')
@@ -119,12 +155,8 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
 
   const isContentLocked = lesson.is_premium && !isPremium && !session
 
-  // Adjacent lessons
-  const { data: allLessons } = await supabase
-    .from('lessons')
-    .select('id, title, slug, order_index, is_premium')
-    .eq('subject_id', lesson.subject_id)
-    .order('order_index')
+  // Adjacent lessons (cached)
+  const allLessons = await getCachedSubjectLessons(lesson.subject_id)
 
   const currentIndex = allLessons?.findIndex(l => l.id === lesson.id) ?? -1
   const prevLesson = currentIndex > 0 ? allLessons![currentIndex - 1] : null
@@ -460,12 +492,7 @@ export const dynamic = 'force-dynamic'
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const resolvedParams = await params
-  const supabase = createClient()
-  const { data: lesson } = await supabase
-    .from('lessons')
-    .select('title, summary, subjects(name)')
-    .eq('slug', resolvedParams.slug)
-    .single()
+  const lesson = await getCachedLesson(resolvedParams.slug)
 
   if (!lesson) return { title: 'Lesson Not Found' }
 
