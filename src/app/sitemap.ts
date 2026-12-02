@@ -3,6 +3,8 @@ import type { MetadataRoute } from 'next'
 
 const BASE_URL = 'https://polymerhubofindia.com'
 
+export const revalidate = 86400
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://placeholder.supabase.co'
   const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY || 'placeholder'
@@ -60,12 +62,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // ── Subject pages ──────────────────────────────────────────────────────────
   const { data: subjects } = await supabase
     .from('subjects')
-    .select('slug, updated_at')
+    .select('slug, created_at')
     .order('order_index')
 
   const subjectPages: MetadataRoute.Sitemap = (subjects ?? []).map((s) => ({
     url: `${BASE_URL}/subjects/${s.slug}`,
-    lastModified: s.updated_at ? new Date(s.updated_at) : new Date(),
+    lastModified: s.created_at ? new Date(s.created_at) : new Date(),
     changeFrequency: 'weekly' as const,
     priority: 0.85,
   }))
@@ -73,12 +75,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // ── Lesson pages ───────────────────────────────────────────────────────────
   const { data: lessons } = await supabase
     .from('lessons')
-    .select('slug, updated_at')
+    .select('slug, created_at')
     .order('order_index')
 
   const lessonPages: MetadataRoute.Sitemap = (lessons ?? []).map((l) => ({
     url: `${BASE_URL}/lessons/${l.slug}`,
-    lastModified: l.updated_at ? new Date(l.updated_at) : new Date(),
+    lastModified: l.created_at ? new Date(l.created_at) : new Date(),
     changeFrequency: 'monthly' as const,
     priority: 0.8,
   }))

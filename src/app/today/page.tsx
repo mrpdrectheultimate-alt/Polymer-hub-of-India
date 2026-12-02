@@ -3,7 +3,17 @@ import { createPublicClient } from '@/lib/supabase/public'
 import { Newspaper } from 'lucide-react'
 import TodayDashboard from '@/components/TodayDashboard'
 import MarketSparkline from '@/components/MarketSparkline'
-import { TODAY_CURATED_UPDATES } from '@/lib/data/today-updates'
+import {
+  TODAY_CURATED_UPDATES,
+  DEFAULT_TICKER_DATA,
+  DEFAULT_ON_THIS_DAY,
+  DEFAULT_EXECUTIVE_DIGEST,
+  INDIAN_POLYMER_PRICES,
+  type TickerBenchmarkItem,
+  type PolymerPriceIndex,
+  type OnThisDayInfo,
+  type ExecutiveDigestInfo,
+} from '@/lib/data/today-updates'
 
 interface DBUpdate {
   id: string
@@ -22,6 +32,14 @@ interface DBUpdate {
   published_at: string
   publish_date: string
   is_featured: boolean
+}
+
+interface MarketSnapshotPayload {
+  dateLabel?: string
+  tickerData?: TickerBenchmarkItem[]
+  polymerPrices?: PolymerPriceIndex[]
+  onThisDay?: OnThisDayInfo
+  executiveDigest?: ExecutiveDigestInfo
 }
 
 // Revalidate every hour
@@ -54,23 +72,21 @@ export const metadata: Metadata = {
   },
 }
 
-const TICKER_DATA = [
-  { name: 'Reliance Repol PP', price: '₹102.80/kg', change: '+0.1%', isUp: true, points: [101.0, 101.2, 101.6, 102.1, 102.5, 102.7, 102.8] },
-  { name: 'Reliance Relene HDPE', price: '₹108.20/kg', change: '+0.1%', isUp: true, points: [106.4, 106.6, 107.1, 107.5, 107.9, 108.1, 108.2] },
-  { name: 'GAIL G-Lex LLDPE', price: '₹104.20/kg', change: '+0.2%', isUp: true, points: [102.5, 102.7, 103.1, 103.4, 103.8, 104.0, 104.2] },
-  { name: 'Finolex PVC K-67', price: '₹85.90/kg', change: '+0.1%', isUp: true, points: [84.1, 84.3, 84.8, 85.2, 85.6, 85.8, 85.9] },
-  { name: 'Reliance Relpet PET', price: '₹100.10/kg', change: '+0.2%', isUp: true, points: [98.1, 98.4, 98.9, 99.3, 99.7, 99.9, 100.1] },
-  { name: 'SABIC Lexan PC', price: '₹228.60/kg', change: '+0.1%', isUp: true, points: [226.0, 226.3, 226.9, 227.5, 228.1, 228.4, 228.6] },
-  { name: 'BASF Ultramid PA6', price: '₹259.00/kg', change: '+0.1%', isUp: true, points: [256.1, 256.4, 257.0, 257.8, 258.4, 258.8, 259.0] },
-  { name: 'LG Chem ABS', price: '₹150.60/kg', change: '+0.1%', isUp: true, points: [148.4, 148.6, 149.1, 149.6, 150.1, 150.4, 150.6] },
-  { name: 'Circular rPET Flakes', price: '₹85.10/kg', change: '+0.4%', isUp: true, points: [82.3, 82.6, 83.2, 83.8, 84.4, 84.8, 85.1] },
-  { name: 'Circular rHDPE Granules', price: '₹81.60/kg', change: '+0.4%', isUp: true, points: [78.8, 79.1, 79.6, 80.3, 80.9, 81.3, 81.6] },
-  { name: 'Brent Crude Oil', price: '$84.50/bbl', change: '+0.2%', isUp: true, points: [83.45, 83.60, 83.85, 83.95, 84.20, 84.35, 84.50] },
-  { name: 'CPCB EPR Credit (Cat-I)', price: '₹3,310/ton', change: '+0.6%', isUp: true, points: [3190, 3210, 3240, 3260, 3280, 3290, 3310] },
-]
-
-function LiveTicker({ dateLabel }: { dateLabel?: string }) {
-  const displayDate = dateLabel || new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
+function LiveTicker({
+  tickerData,
+  dateLabel,
+}: {
+  tickerData: TickerBenchmarkItem[]
+  dateLabel?: string
+}) {
+  const displayDate =
+    dateLabel ||
+    new Date().toLocaleDateString('en-IN', {
+      timeZone: 'Asia/Kolkata',
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+    })
   return (
     <div className="bg-[#070F1E] border-b-2 border-slate-900 overflow-hidden h-11 flex items-center select-none">
       <div className="bg-[#F5C518] text-slate-950 font-mono text-xs font-black px-4 h-full flex items-center gap-1.5 flex-shrink-0 border-r-2 border-slate-900 uppercase tracking-widest z-10 shadow-md">
@@ -79,7 +95,7 @@ function LiveTicker({ dateLabel }: { dateLabel?: string }) {
       </div>
       <div className="overflow-hidden flex-1">
         <div className="flex animate-ticker whitespace-nowrap items-center">
-          {[...TICKER_DATA, ...TICKER_DATA].map((item, i) => (
+          {[...tickerData, ...tickerData].map((item, i) => (
             <div key={i} className="font-mono text-xs text-slate-300 font-medium px-6 border-r border-white/10 flex items-center gap-2">
               <span className="text-white font-bold">{item.name}</span>
               <span className="text-amber-400 font-bold">{item.price}</span>
@@ -96,12 +112,36 @@ function LiveTicker({ dateLabel }: { dateLabel?: string }) {
 export default async function TodayPage() {
   const supabase = createPublicClient()
 
-  // Fetch all daily updates that are published (cookie-free ISR)
-  const { data: updatesData } = await supabase
-    .from('daily_updates')
-    .select('*')
-    .eq('is_published', true)
-    .order('published_at', { ascending: false })
+  // Fetch published news stories + latest DB-driven market snapshot in parallel (cookie-free ISR)
+  const [{ data: updatesData }, { data: snapshotRows }] = await Promise.all([
+    supabase
+      .from('daily_updates')
+      .select('*')
+      .eq('is_published', true)
+      .order('published_at', { ascending: false }),
+    supabase
+      .from('daily_updates')
+      .select('full_body, publish_date')
+      .eq('source_name', 'POLYMERHUB_MARKET_SNAPSHOT_V1')
+      .eq('is_published', false)
+      .order('publish_date', { ascending: false })
+      .limit(1),
+  ])
+
+  let snapshot: MarketSnapshotPayload = {}
+  const rawBody = snapshotRows?.[0]?.full_body
+  if (rawBody) {
+    try {
+      snapshot = JSON.parse(rawBody) as MarketSnapshotPayload
+    } catch {
+      snapshot = {}
+    }
+  }
+
+  const tickerData = snapshot.tickerData?.length ? snapshot.tickerData : DEFAULT_TICKER_DATA
+  const polymerPrices = snapshot.polymerPrices?.length ? snapshot.polymerPrices : INDIAN_POLYMER_PRICES
+  const onThisDay = snapshot.onThisDay || DEFAULT_ON_THIS_DAY
+  const executiveDigest = snapshot.executiveDigest || DEFAULT_EXECUTIVE_DIGEST
 
   const rawList = (updatesData && updatesData.length > 0)
     ? (updatesData as unknown as DBUpdate[])
@@ -127,12 +167,13 @@ export default async function TodayPage() {
   }))
 
   const dateStr = new Date().toLocaleDateString('en-IN', {
+    timeZone: 'Asia/Kolkata',
     weekday: 'long', year: 'numeric', month: 'long', day: 'numeric',
   }).toUpperCase()
 
   return (
     <div className="min-h-screen bg-[#FAF8F5] text-slate-900 pb-20 overflow-x-hidden">
-      <LiveTicker />
+      <LiveTicker tickerData={tickerData} dateLabel={snapshot.dateLabel} />
 
       {/* ── Hero Header: Midnight Navy with Indian Tricolor Accent ── */}
       <section className="bg-[#0A1628] text-white py-14 px-4 sm:px-6 border-b-2 border-slate-900 relative overflow-hidden">
@@ -149,7 +190,7 @@ export default async function TodayPage() {
 
             <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-black leading-tight tracking-tight uppercase">
               What Happened Today in <br />
-              <span className="inline-block text-transparent bg-clip-text bg-gradient-to-r from-[#FF8A00] via-[#FFFFFF] to-[#16A34A] pb-2.5 pt-0.5 leading-[1.15]">
+              <span className="inline-block text-transparent bg-clip-text bg-gradient-to-r from-[#FF8A00] via-[#FFFFFF] to-[#16A34A] pb-2 pt-0.5 leading-[1.15]">
                 Plastics &amp; Polymers
               </span>
             </h1>
@@ -175,7 +216,12 @@ export default async function TodayPage() {
 
       {/* ── Main Dashboard Content ── */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 -mt-6 relative z-20">
-        <TodayDashboard initialItems={items} />
+        <TodayDashboard
+          initialItems={items}
+          polymerPrices={polymerPrices}
+          onThisDay={onThisDay}
+          executiveDigest={executiveDigest}
+        />
       </main>
     </div>
   )

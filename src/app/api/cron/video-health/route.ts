@@ -71,57 +71,65 @@ export async function GET(request: Request) {
   const hasEmbedError = 'embed_error' in sampleVideo;
   const hasFailureReason = 'failure_reason' in sampleVideo;
 
-  let working = 0;
-  let broken = 0;
+  let working = 0
+  let broken = 0
 
-  for (const video of videos || []) {
-    const ytId = video.youtube_id;
-    if (!ytId) {
-      const updateData: Record<string, string | null> = { embed_status: 'broken' };
-      if (hasLastCheckedAt) updateData.last_checked_at = new Date().toISOString();
-      if (hasOembedVerifiedAt) updateData.oembed_verified_at = new Date().toISOString();
-      if (hasEmbedError) updateData.embed_error = 'Missing YouTube ID';
-      if (hasFailureReason) updateData.failure_reason = 'Missing YouTube ID';
+  const allVideos = videos || []
+  const BATCH_SIZE = 20
 
-      await supabase.from('videos').update(updateData).eq('id', video.id);
-      broken++;
-      continue;
-    }
+  for (let i = 0; i < allVideos.length; i += BATCH_SIZE) {
+    const batch = allVideos.slice(i, i + BATCH_SIZE)
+    const results = await Promise.allSettled(
+      batch.map(async (video) => {
+        const ytId = video.youtube_id
+        if (!ytId) {
+          const updateData: Record<string, string | null> = { embed_status: 'broken' }
+          if (hasLastCheckedAt) updateData.last_checked_at = new Date().toISOString()
+          if (hasOembedVerifiedAt) updateData.oembed_verified_at = new Date().toISOString()
+          if (hasEmbedError) updateData.embed_error = 'Missing YouTube ID'
+          if (hasFailureReason) updateData.failure_reason = 'Missing YouTube ID'
+          await supabase.from('videos').update(updateData).eq('id', video.id)
+          return false
+        }
 
-    try {
-      // Execute HEAD/GET request on oEmbed API with 5 second timeout
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 5000);
+        try {
+          const controller = new AbortController()
+          const timeoutId = setTimeout(() => controller.abort(), 5000)
 
-      const res = await fetch(`https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=${ytId}&format=json`, {
-        signal: controller.signal
-      });
-      clearTimeout(timeoutId);
+          const res = await fetch(
+            `https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=${ytId}&format=json`,
+            { signal: controller.signal }
+          )
+          clearTimeout(timeoutId)
 
-      const status = res.ok ? 'working' : 'broken';
-      const errorMsg = res.ok ? null : `oEmbed status ${res.status}`;
+          const status = res.ok ? 'working' : 'broken'
+          const errorMsg = res.ok ? null : `oEmbed status ${res.status}`
 
-      if (status === 'working') working++;
-      else broken++;
+          const updateData: Record<string, string | null> = { embed_status: status }
+          if (hasLastCheckedAt) updateData.last_checked_at = new Date().toISOString()
+          if (hasOembedVerifiedAt) updateData.oembed_verified_at = new Date().toISOString()
+          if (hasEmbedError) updateData.embed_error = errorMsg
+          if (hasFailureReason) updateData.failure_reason = errorMsg
 
-      const updateData: Record<string, string | null> = { embed_status: status };
-      if (hasLastCheckedAt) updateData.last_checked_at = new Date().toISOString();
-      if (hasOembedVerifiedAt) updateData.oembed_verified_at = new Date().toISOString();
-      if (hasEmbedError) updateData.embed_error = errorMsg;
-      if (hasFailureReason) updateData.failure_reason = errorMsg;
+          await supabase.from('videos').update(updateData).eq('id', video.id)
+          return res.ok
+        } catch (err: unknown) {
+          const errMsg = err instanceof Error ? err.message : 'Fetch aborted / network failure'
+          const updateData: Record<string, string | null> = { embed_status: 'broken' }
+          if (hasLastCheckedAt) updateData.last_checked_at = new Date().toISOString()
+          if (hasOembedVerifiedAt) updateData.oembed_verified_at = new Date().toISOString()
+          if (hasEmbedError) updateData.embed_error = errMsg
+          if (hasFailureReason) updateData.failure_reason = errMsg
 
-      await supabase.from('videos').update(updateData).eq('id', video.id);
-    } catch (err: unknown) {
-      broken++;
-      const errMsg = err instanceof Error ? err.message : 'Fetch aborted / network failure';
-      
-      const updateData: Record<string, string | null> = { embed_status: 'broken' };
-      if (hasLastCheckedAt) updateData.last_checked_at = new Date().toISOString();
-      if (hasOembedVerifiedAt) updateData.oembed_verified_at = new Date().toISOString();
-      if (hasEmbedError) updateData.embed_error = errMsg;
-      if (hasFailureReason) updateData.failure_reason = errMsg;
+          await supabase.from('videos').update(updateData).eq('id', video.id)
+          return false
+        }
+      })
+    )
 
-      await supabase.from('videos').update(updateData).eq('id', video.id);
+    for (const r of results) {
+      if (r.status === 'fulfilled' && r.value) working++
+      else broken++
     }
   }
 

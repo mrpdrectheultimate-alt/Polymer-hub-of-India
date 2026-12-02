@@ -35,6 +35,7 @@ export async function GET() {
     const { data, error } = await adminSupabase
       .from('daily_updates')
       .select('*')
+      .neq('source_name', 'POLYMERHUB_MARKET_SNAPSHOT_V1')
       .order('publish_date', { ascending: false })
       .order('created_at', { ascending: false })
       .limit(50)

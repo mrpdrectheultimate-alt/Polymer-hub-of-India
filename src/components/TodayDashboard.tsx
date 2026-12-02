@@ -37,9 +37,16 @@ export interface NewsItem {
   is_featured: boolean
 }
 
-import { INDIAN_POLYMER_PRICES, type PolymerPriceIndex } from '@/lib/data/today-updates'
+import {
+  INDIAN_POLYMER_PRICES,
+  DEFAULT_ON_THIS_DAY,
+  DEFAULT_EXECUTIVE_DIGEST,
+  type PolymerPriceIndex,
+  type OnThisDayInfo,
+  type ExecutiveDigestInfo,
+} from '@/lib/data/today-updates'
 export { INDIAN_POLYMER_PRICES }
-export type { PolymerPriceIndex }
+export type { PolymerPriceIndex, OnThisDayInfo, ExecutiveDigestInfo }
 
 const SHOP_FLOOR_TIPS = [
   {
@@ -59,13 +66,17 @@ const SHOP_FLOOR_TIPS = [
   },
 ]
 
-const ON_THIS_DAY = {
-  year: '1951',
-  headline: 'DuPont Commercializes Mylar Biaxially Oriented Polyethylene Terephthalate (BoPET) Film',
-  body: "On November 29, 1951, DuPont announced the commercialization and patent development of Mylar biaxially oriented polyethylene terephthalate (BoPET) film. By drawing amorphous PET sheets simultaneously in machine direction (MD) and transverse direction (TD) above its glass transition temperature (75°C), chemists locked in high planar molecular orientation and strain-induced crystallization. This created exceptional tensile strength (>200 MPa), pinhole flex resistance, and dielectric breakdown strength (>280 kV/mm), laying the foundation for modern global high-barrier metallized flexible packaging and electrical insulation films.",
-}
-
-export default function TodayDashboard({ initialItems }: { initialItems: NewsItem[] }) {
+export default function TodayDashboard({
+  initialItems,
+  polymerPrices = INDIAN_POLYMER_PRICES,
+  onThisDay = DEFAULT_ON_THIS_DAY,
+  executiveDigest = DEFAULT_EXECUTIVE_DIGEST,
+}: {
+  initialItems: NewsItem[]
+  polymerPrices?: PolymerPriceIndex[]
+  onThisDay?: OnThisDayInfo
+  executiveDigest?: ExecutiveDigestInfo
+}) {
   const [selectedRegion, setSelectedRegion] = useState<string>('all')
   const [selectedCategory, setSelectedCategory] = useState<string>('all')
   const [searchQuery, setSearchQuery] = useState<string>('')
@@ -370,19 +381,19 @@ export default function TodayDashboard({ initialItems }: { initialItems: NewsIte
               <div className="flex items-start gap-2.5">
                 <span className="w-2 h-2 rounded-full bg-orange-500 mt-1.5 flex-shrink-0" />
                 <p>
-                  <strong className="text-slate-900">India Expansion:</strong> {indiaCount} reports highlight Supreme Industries 12-layer barrier line and ISRO-IIT Madras space composite development.
+                  <strong className="text-slate-900">India Markets ({indiaCount} Updates):</strong> {executiveDigest.indiaHighlight}
                 </p>
               </div>
               <div className="flex items-start gap-2.5">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 mt-1.5 flex-shrink-0" />
                 <p>
-                  <strong className="text-slate-900">EPR &amp; Circularity:</strong> {sustainabilityCount} updates emphasize Ganesha Ecosphere US-FDA rPET expansion and mandatory IMO maritime plastic bans.
+                  <strong className="text-slate-900">EPR &amp; Circularity ({sustainabilityCount} Updates):</strong> {executiveDigest.circularHighlight}
                 </p>
               </div>
               <div className="flex items-start gap-2.5">
                 <span className="w-2 h-2 rounded-full bg-blue-500 mt-1.5 flex-shrink-0" />
                 <p>
-                  <strong className="text-slate-900">Engineering Grades:</strong> Mandatory BIS QCO quality orders for imported PA6 and PC granules alongside Praj-ICT bio-succinic acid scaling.
+                  <strong className="text-slate-900">Feedstocks &amp; R&amp;D:</strong> {executiveDigest.engineeringHighlight}
                 </p>
               </div>
             </div>
@@ -392,14 +403,14 @@ export default function TodayDashboard({ initialItems }: { initialItems: NewsIte
           <div className="bg-[#FAF5FF] border-2 border-purple-300 rounded-2xl p-6 shadow-sm space-y-3">
             <div className="flex items-center justify-between">
               <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-purple-700 bg-purple-100 px-2.5 py-0.5 rounded">
-                📜 On This Day ({ON_THIS_DAY.year})
+                📜 On This Day ({onThisDay.year})
               </span>
             </div>
             <h4 className="font-display font-bold text-base text-slate-900">
-              {ON_THIS_DAY.headline}
+              {onThisDay.headline}
             </h4>
             <p className="text-xs text-slate-600 leading-relaxed font-medium">
-              {ON_THIS_DAY.body}
+              {onThisDay.body}
             </p>
           </div>
 
@@ -447,7 +458,7 @@ export default function TodayDashboard({ initialItems }: { initialItems: NewsIte
             </div>
 
             <div className="space-y-2 max-h-[380px] overflow-y-auto pr-1">
-              {INDIAN_POLYMER_PRICES.map((p) => (
+              {polymerPrices.map((p) => (
                 <div
                   key={p.polymer}
                   className="p-2.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white hover:border-slate-400 transition-all text-xs font-sans space-y-1"
