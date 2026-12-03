@@ -118,12 +118,13 @@ export default async function TodayPage() {
       .from('daily_updates')
       .select('*')
       .eq('is_published', true)
+      .neq('source_name', 'POLYMERHUB_MARKET_SNAPSHOT_V1')
       .order('published_at', { ascending: false }),
     supabase
       .from('daily_updates')
       .select('full_body, publish_date')
       .eq('source_name', 'POLYMERHUB_MARKET_SNAPSHOT_V1')
-      .eq('is_published', false)
+      .eq('is_published', true)
       .order('publish_date', { ascending: false })
       .limit(1),
   ])
