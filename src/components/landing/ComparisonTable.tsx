@@ -1,6 +1,6 @@
 import { Check, X, Sparkles } from 'lucide-react'
 
-export default function ComparisonTable() {
+export default function ComparisonTable({ realSignupCount }: { realSignupCount?: number }) {
   const features = [
     {
       name: 'Structured University Curriculum',
@@ -12,11 +12,11 @@ export default function ComparisonTable() {
     },
     {
       name: 'Master Formula Library with Derivations',
-      desc: '98 equations formatted in LaTeX with step-by-step proofs',
+      desc: '32 interactive formula solvers formatted in LaTeX with step-by-step proofs',
       youtube: false,
       textbooks: 'Unverified manual proofs',
       coaching: 'Brief summary sheets',
-      polymerhub: '98 full LaTeX derivations',
+      polymerhub: '32 interactive LaTeX solvers',
     },
     {
       name: 'Shop-Floor Press & Tooling Solvers',
@@ -175,7 +175,12 @@ export default function ComparisonTable() {
             href="#waitlist"
             className="inline-flex items-center gap-2 text-xs font-mono font-bold text-blue-600 hover:text-blue-800 transition-colors uppercase tracking-wider"
           >
-            <span>Lock in your free access and join 1,240+ students on the priority waitlist &rarr;</span>
+            <span>
+              {realSignupCount !== undefined
+                ? `Lock in your free access alongside ${realSignupCount} early registered learners`
+                : 'Lock in your free access on the priority launch cohort'}{' '}
+              &rarr;
+            </span>
           </a>
         </div>
 

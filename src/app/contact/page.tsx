@@ -130,7 +130,7 @@ export default function ContactPage() {
           <div className="space-y-1">
             <h4 className="font-display font-bold text-lg text-white">Need immediate community answers?</h4>
             <p className="text-xs text-slate-300 font-sans">
-              Join thousands of students and engineers on our Official WhatsApp Channel and Telegram Mastermind.
+              Connect with polymer students and engineers on our Official WhatsApp Channel and Telegram Mastermind.
             </p>
           </div>
           <div className="flex items-center gap-3 shrink-0">

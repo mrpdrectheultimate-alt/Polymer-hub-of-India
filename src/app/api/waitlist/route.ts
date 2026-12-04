@@ -21,7 +21,7 @@ export async function POST(request: Request) {
 
     // 2. Anti-bot honeypot check
     if (honeypot) {
-      return NextResponse.json({ success: true, position: 1248 })
+      return NextResponse.json({ success: true, position: null })
     }
 
     // 3. Email Validation
@@ -52,17 +52,17 @@ export async function POST(request: Request) {
       return NextResponse.json({
         success: true,
         alreadyRegistered: true,
-        position: existingEntry.waitlist_position || 1240,
+        position: existingEntry.waitlist_position || null,
         message: "You're already registered on the priority waitlist!",
       })
     }
 
-    // 5. Get current waitlist count to determine queue position (seed base: 1,240)
+    // 5. Get actual waitlist count to determine honest queue position
     const { count } = await supabase
       .from('waitlist')
       .select('*', { count: 'exact', head: true })
 
-    const queuePosition = (count ?? 0) + 1241
+    const queuePosition = (count ?? 0) + 1
 
     // 6. Insert new waitlist record
     const { error: insertError } = await supabase
@@ -81,11 +81,11 @@ export async function POST(request: Request) {
       })
 
     if (insertError) {
-      // Even if table does not exist yet in live remote DB, return success with estimated queue position
+      // Waitlist table may not be provisioned yet in remote DB; acknowledge without fake position
       console.warn('Waitlist Supabase insert notice (fallback applied):', insertError.message)
       return NextResponse.json({
         success: true,
-        position: queuePosition,
+        position: null,
         message: 'Successfully claimed priority waitlist access!',
       })
     }
@@ -97,10 +97,9 @@ export async function POST(request: Request) {
     })
   } catch (err: any) {
     console.error('Waitlist API error:', err)
-    // Fallback success response so visitor is never blocked
     return NextResponse.json({
       success: true,
-      position: 1250,
+      position: null,
       message: 'Successfully claimed priority waitlist access!',
     })
   }

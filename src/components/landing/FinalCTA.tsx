@@ -1,7 +1,7 @@
 import { Sparkles, MessageCircle, Send } from 'lucide-react'
 import WaitlistForm from './WaitlistForm'
 
-export default function FinalCTA() {
+export default function FinalCTA({ realSignupCount }: { realSignupCount?: number }) {
   return (
     <section className="bg-gradient-to-b from-white via-blue-50/40 to-white py-24 sm:py-32 text-slate-900 relative overflow-hidden border-t border-slate-200">
       
@@ -27,7 +27,7 @@ export default function FinalCTA() {
 
         {/* Integrated Centered Waitlist Form Container */}
         <div className="pt-2 max-w-2xl mx-auto">
-          <WaitlistForm source="final_cta" centered />
+          <WaitlistForm source="final_cta" centered realSignupCount={realSignupCount} />
         </div>
 
         {/* Alternative Community Links */}

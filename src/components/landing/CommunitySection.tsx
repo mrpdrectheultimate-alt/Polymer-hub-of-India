@@ -14,7 +14,7 @@ export default function CommunitySection() {
             Learn together. Grow together.
           </h2>
           <p className="text-slate-600 text-base sm:text-lg mt-3 font-sans leading-relaxed">
-            Join thousands of polymer science students, CIPET trainees, and industrial converters across India. Never prepare or troubleshoot alone.
+            Connect with polymer science students, CIPET trainees, and industrial converters across India. Never prepare or troubleshoot alone.
           </p>
         </div>
 

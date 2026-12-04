@@ -1,4 +1,5 @@
 import { Metadata } from 'next'
+import { getRealSignupCount } from '@/lib/data/platform-stats'
 import AnnouncementBar from '@/components/landing/AnnouncementBar'
 import LandingNavbar from '@/components/landing/LandingNavbar'
 import Hero from '@/components/landing/Hero'
@@ -61,7 +62,11 @@ export const metadata: Metadata = {
   },
 }
 
-export default function LaunchLandingPage() {
+export const revalidate = 300
+
+export default async function LaunchLandingPage() {
+  const realSignupCount = await getRealSignupCount()
+
   return (
     <div className="min-h-screen bg-white text-slate-900 font-sans selection:bg-blue-600 selection:text-white">
       
@@ -72,7 +77,7 @@ export default function LaunchLandingPage() {
       <LandingNavbar />
 
       {/* 3. Hero Section (Centered AgentHub/Claude Style with Direct Waitlist Engine & Window Mockup) */}
-      <Hero />
+      <Hero realSignupCount={realSignupCount} />
 
       {/* 4. Why PolymerHub Exists (The Fragmented Knowledge Narrative) */}
       <WhyPolymerHub />
@@ -90,7 +95,7 @@ export default function LaunchLandingPage() {
       <GateSection />
 
       {/* 9. Honest Category Comparison Table (AgentHub Matrix Style) */}
-      <ComparisonTable />
+      <ComparisonTable realSignupCount={realSignupCount} />
 
       {/* 10. Live Industry Intelligence & Spot Price Benchmarks */}
       <IndustrySection />
@@ -111,7 +116,7 @@ export default function LaunchLandingPage() {
       <FAQSection />
 
       {/* 16. Final Sticky Call-to-Action */}
-      <FinalCTA />
+      <FinalCTA realSignupCount={realSignupCount} />
 
       {/* 17. Focused Landing Footer with Direct Navigation & Legal Charter */}
       <LandingFooter />

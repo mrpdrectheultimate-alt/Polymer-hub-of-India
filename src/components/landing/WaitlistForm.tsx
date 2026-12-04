@@ -8,6 +8,7 @@ interface WaitlistFormProps {
   compact?: boolean
   centered?: boolean
   className?: string
+  realSignupCount?: number
 }
 
 const PERSONAS = [
@@ -22,11 +23,12 @@ export default function WaitlistForm({
   compact = false,
   centered = false,
   className = '',
+  realSignupCount,
 }: WaitlistFormProps) {
   const [email, setEmail] = useState('')
   const [persona, setPersona] = useState('student')
   const [loading, setLoading] = useState(false)
-  const [successData, setSuccessData] = useState<{ position: number; alreadyRegistered?: boolean } | null>(null)
+  const [successData, setSuccessData] = useState<{ position: number | null; alreadyRegistered?: boolean } | null>(null)
   const [errorMsg, setErrorMsg] = useState<string | null>(null)
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -56,13 +58,12 @@ export default function WaitlistForm({
         setErrorMsg(data.error)
       } else {
         setSuccessData({
-          position: data.position || 1248,
+          position: typeof data.position === 'number' ? data.position : null,
           alreadyRegistered: data.alreadyRegistered,
         })
       }
     } catch {
-      // Graceful fallback
-      setSuccessData({ position: 1248, alreadyRegistered: false })
+      setSuccessData({ position: null, alreadyRegistered: false })
     } finally {
       setLoading(false)
     }
@@ -80,7 +81,9 @@ export default function WaitlistForm({
               {successData.alreadyRegistered ? 'Entry Verified' : 'Priority Access Granted'}
             </span>
             <h4 className="text-xl sm:text-2xl font-bold font-display text-slate-950">
-              You&apos;re #{successData.position.toLocaleString()} in Queue!
+              {successData.position
+                ? `You're #${successData.position.toLocaleString()} in Queue!`
+                : 'Priority Spot Reserved!'}
             </h4>
           </div>
         </div>
@@ -101,7 +104,7 @@ export default function WaitlistForm({
           </div>
           <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 flex items-center gap-2.5">
             <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0" />
-            <span className="font-medium">98 Master Formulas Revision Sheet (PDF)</span>
+            <span className="font-medium">32 Interactive Formulas &amp; Sheet (PDF)</span>
           </div>
           <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 flex items-center gap-2.5">
             <CheckCircle2 className="w-4 h-4 text-purple-600 shrink-0" />
@@ -207,7 +210,9 @@ export default function WaitlistForm({
       <div className={`flex flex-wrap items-center gap-3 text-xs font-mono text-slate-500 px-1 ${centered ? 'justify-center' : ''}`}>
         <span className="flex items-center gap-1.5 text-emerald-700 font-semibold">
           <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-          1,240+ engineers &amp; students in queue
+          {typeof realSignupCount === 'number'
+            ? `${realSignupCount} registered signups · Priority access open`
+            : 'Priority access queue open'}
         </span>
         <span className="text-slate-300">&middot;</span>
         <span>🔒 Zero spam guarantee</span>

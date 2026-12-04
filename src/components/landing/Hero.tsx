@@ -4,7 +4,7 @@ import Link from 'next/link'
 import WaitlistForm from './WaitlistForm'
 import { BookOpen, Calculator, Sparkles, MessageCircle, Trophy, TrendingUp, Atom, ArrowRight } from 'lucide-react'
 
-export default function Hero() {
+export default function Hero({ realSignupCount }: { realSignupCount?: number }) {
   return (
     <section id="waitlist" className="relative pt-12 pb-20 sm:pt-16 sm:pb-28 overflow-hidden bg-white text-slate-900 border-b border-slate-200">
       
@@ -49,7 +49,7 @@ export default function Hero() {
 
         {/* 5. Centered Waitlist Intake Form (Front & Center) */}
         <div className="pt-2 max-w-2xl mx-auto">
-          <WaitlistForm source="hero_main" centered />
+          <WaitlistForm source="hero_main" centered realSignupCount={realSignupCount} />
         </div>
 
         {/* 6. Quick Action Links */}
