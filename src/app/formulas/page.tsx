@@ -33,6 +33,7 @@ import { filterFormulas } from '@/lib/formulas/formulas-search'
 import { renderFormulaLatex } from '@/lib/formulas/katex-config'
 import { FormulaType, FormulaDifficulty } from '@/types/formulas'
 import { GATE_CONFIG } from '@/lib/config/gate-config'
+import { PLATFORM_COUNTS, PRICING_AMOUNTS } from '@/lib/config/platform-counts'
 
 const SUBJECT_OPTIONS = [
   { slug: 'all', name: 'All 19 Subjects' },
@@ -145,20 +146,20 @@ function FormulasContent() {
           {/* Quick Metrics Bar */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-4xl mx-auto pt-2">
             <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-center shadow-xs">
-              <div className="text-3xl font-black text-blue-700 font-display">19</div>
+              <div className="text-3xl font-black text-blue-700 font-display">{PLATFORM_COUNTS.subjects}</div>
               <div className="text-xs text-slate-600 font-semibold mt-1">Curriculum Subjects</div>
             </div>
             <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-center shadow-xs">
-              <div className="text-3xl font-black text-emerald-700 font-display">190 / 216</div>
+              <div className="text-3xl font-black text-emerald-700 font-display">190 / {PLATFORM_COUNTS.lessons}</div>
               <div className="text-xs text-slate-600 font-semibold mt-1">Lessons Mapped to GATE</div>
             </div>
             <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-center shadow-xs">
               <div className="text-3xl font-black text-purple-700 font-display">GATE {GATE_CONFIG.paperCode}</div>
-              <div className="text-xs text-slate-600 font-semibold mt-1">{GATE_CONFIG.organizingInstitute} Aligned</div>
+              <div className="text-xs text-slate-600 font-semibold mt-1">GATE XE5 syllabus topics</div>
             </div>
             <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-center shadow-xs">
-              <div className="text-3xl font-black text-amber-700 font-display">280+</div>
-              <div className="text-xs text-slate-600 font-semibold mt-1">Formulas Mapped</div>
+              <div className="text-3xl font-black text-amber-700 font-display">{MASTER_CANONICAL_FORMULAS.length}</div>
+              <div className="text-xs text-slate-600 font-semibold mt-1">Canonical Formulas</div>
             </div>
           </div>
 
@@ -166,11 +167,11 @@ function FormulasContent() {
           <div className="max-w-4xl mx-auto pt-5 flex flex-wrap items-center justify-center gap-2 font-mono text-xs">
             <span className="px-3 py-1 bg-emerald-50 border border-emerald-300 text-emerald-800 rounded-full flex items-center gap-1.5 font-bold shadow-xs">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              🟢 All 280+ Equations &amp; KaTeX Formulas Free to Browse
+              🟢 All {MASTER_CANONICAL_FORMULAS.length} Equations &amp; KaTeX Formulas Free to Browse
             </span>
             <span className="px-3 py-1 bg-amber-50 border border-amber-300 text-amber-900 rounded-full flex items-center gap-1.5 font-bold shadow-xs">
               <Award className="w-3.5 h-3.5 text-amber-600" />
-              ⭐ Advanced Industrial Solvers &amp; Derivations in Premium (₹149/mo)
+              ⭐ Advanced Industrial Solvers &amp; Derivations in Premium (₹{PRICING_AMOUNTS.monthlyInr}/mo)
             </span>
             <Link href="/pricing" className="text-blue-600 hover:text-blue-800 underline font-semibold ml-1">
               View All Plans &rarr;
@@ -331,7 +332,7 @@ function FormulasContent() {
         {/* Results Header Count */}
         <div className="flex items-center justify-between mb-6 text-xs text-slate-600 font-medium">
           <div>
-            Showing <span className="font-extrabold text-blue-700 font-mono text-sm">{filteredFormulas.length}</span> of 280+ curriculum formulas ({MASTER_CANONICAL_FORMULAS.length} interactive solvers active)
+            Showing <span className="font-extrabold text-blue-700 font-mono text-sm">{filteredFormulas.length}</span> of {MASTER_CANONICAL_FORMULAS.length} canonical formulas ({MASTER_CANONICAL_FORMULAS.length} interactive calculators)
           </div>
 
           {(selectedSubject !== 'all' || selectedType !== 'ALL' || selectedDifficulty !== 'ALL' || isGateOnly || isShopfloorOnly || searchQuery) && (

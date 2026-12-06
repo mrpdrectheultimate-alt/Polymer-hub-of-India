@@ -32,6 +32,7 @@ import Footer from '@/components/Footer'
 import HomepageMap from '@/components/map/HomepageMap'
 import { ThreeDViewer } from '@/components/ThreeDViewer'
 import { VERIFIED_INDUSTRY_EVENTS } from '@/lib/industry_events_data'
+import { PLATFORM_COUNTS } from '@/lib/config/platform-counts'
 
 // ==================== DATA ====================
 
@@ -62,15 +63,15 @@ const ALL_SUBJECTS = [
 ]
 
 const BASE_STATS = [
-  { value: '216', label: 'Lessons', icon: <BookOpen className="h-5 w-5" /> },
-  { value: '19', label: 'Subjects', icon: <GraduationCap className="h-5 w-5" /> },
-  { value: '357+', label: 'Videos', icon: <Play className="h-5 w-5" /> },
+  { value: String(PLATFORM_COUNTS.lessons), label: 'Lessons', icon: <BookOpen className="h-5 w-5" /> },
+  { value: String(PLATFORM_COUNTS.subjects), label: 'Subjects', icon: <GraduationCap className="h-5 w-5" /> },
+  { value: `${PLATFORM_COUNTS.videos}+`, label: 'Videos', icon: <Play className="h-5 w-5" /> },
 ]
 
 const ECOSYSTEM_STEPS = [
-  { step: '01', action: 'LEARN', label: '216 Curriculum Lessons', icon: <BookOpen size={16} />, href: '/subjects' },
+  { step: '01', action: 'LEARN', label: `${PLATFORM_COUNTS.lessons} Curriculum Lessons`, icon: <BookOpen size={16} />, href: '/subjects' },
   { step: '02', action: 'UNDERSTAND', label: '100+ 3D Polymer Models', icon: <Atom size={16} />, href: '/materials' },
-  { step: '03', action: 'CALCULATE', label: '8 Industrial Solvers', icon: <Scale size={16} />, href: '/calculators' },
+  { step: '03', action: 'CALCULATE', label: `${PLATFORM_COUNTS.industrialCalculators} Industrial Solvers`, icon: <Scale size={16} />, href: '/calculators' },
   { step: '04', action: 'CONNECT', label: 'Industry Expos & Summits', icon: <Building2 size={16} />, href: '/community' },
   { step: '05', action: 'ASK', label: 'Polymer AI Copilot', icon: <Brain size={16} />, href: '/ai-tutor' },
 ]
@@ -154,8 +155,8 @@ const INDUSTRIES = [
 
 const PILLARS = [
   {
-    title: 'GATE XE-F & CIPET Syllabus',
-    desc: 'Structured across 19 subjects covering step-growth kinetics, rheology, viscoelastic constitutive models, and mould design.',
+    title: 'GATE XE5 & CIPET Syllabus',
+    desc: `Structured across ${PLATFORM_COUNTS.subjects} subjects covering step-growth kinetics, rheology, viscoelastic constitutive models, and mould design.`,
     icon: '🎓'
   },
   {
@@ -175,14 +176,17 @@ export default function HomePageClient({ realSignupCount }: { realSignupCount: n
   const [demoQuestion, setDemoQuestion] = useState('')
   const [selected3DSample, setSelected3DSample] = useState(HOMEPAGE_3D_SAMPLES[0])
 
-  const stats = [
-    ...BASE_STATS,
-    {
-      value: String(realSignupCount),
-      label: 'Registered Signups',
-      icon: <Users className="h-5 w-5" />,
-    },
-  ]
+  const stats =
+    realSignupCount >= 1
+      ? [
+          ...BASE_STATS,
+          {
+            value: String(realSignupCount),
+            label: 'Registered Signups',
+            icon: <Users className="h-5 w-5" />,
+          },
+        ]
+      : BASE_STATS
 
   const displayedSubjects = showAllSubjects ? ALL_SUBJECTS : FEATURED_SUBJECTS
   const upcomingEvents = VERIFIED_INDUSTRY_EVENTS.slice(0, 3)
@@ -223,8 +227,8 @@ export default function HomePageClient({ realSignupCount }: { realSignupCount: n
               Master polymer science with structured lessons, 3D molecular models, industrial engineering solvers, and an AI copilot.
             </p>
 
-            {/* Equal 4-Card Stats Grid */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8 max-w-3xl">
+            {/* Equal Stats Grid */}
+            <div className={`grid grid-cols-2 ${stats.length === 4 ? 'md:grid-cols-4' : 'md:grid-cols-3'} gap-4 mt-8 max-w-3xl`}>
               {stats.map((stat) => (
                 <div
                   key={stat.label}
@@ -283,7 +287,7 @@ export default function HomePageClient({ realSignupCount }: { realSignupCount: n
               </span>
               <span className="flex items-center gap-1.5 bg-white/90 px-3 py-1 rounded-full border border-[#E2E8F0] shadow-xs font-mono text-[11px]">
                 <Target className="h-3.5 w-3.5 text-[#2563EB]" />
-                Curriculum Aligned to AICTE Model Guidelines &amp; GATE XE-F
+                Topics mapped to the GATE XE5 syllabus
               </span>
               <span className="flex items-center gap-1.5 bg-white/90 px-3 py-1 rounded-full border border-[#E2E8F0] shadow-xs font-mono text-[11px]">
                 <Cpu className="h-3.5 w-3.5 text-[#2563EB]" />
@@ -555,7 +559,7 @@ export default function HomePageClient({ realSignupCount }: { realSignupCount: n
               },
               {
                 icon: <Target className="h-7 w-7 text-[#2563EB]" />,
-                title: '🎯 GATE XE-F Aspirant',
+                title: '🎯 GATE XE5 Aspirant',
                 description: 'Prepare systematically with topic-wise quizzes, formula flashcards, and full-length simulated mock tests.',
                 path: '/gate-mock'
               }
@@ -797,7 +801,7 @@ export default function HomePageClient({ realSignupCount }: { realSignupCount: n
           <div className="text-center mb-12">
             <span className="text-xs font-mono font-bold text-[#2563EB] uppercase tracking-wider">Built for Technical Excellence</span>
             <h2 className="text-2xl sm:text-3xl font-bold font-display text-[#111827] mt-2">The PolymerHub Engineering Standard</h2>
-            <p className="text-[#64748B] text-xs sm:text-sm mt-0.5">Engineered specifically for undergraduate exams, GATE XE-F preparation, and plastics manufacturing.</p>
+            <p className="text-[#64748B] text-xs sm:text-sm mt-0.5">Engineered specifically for undergraduate exams, GATE XE5 (Polymer Science and Engineering) preparation, and plastics manufacturing.</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -813,9 +817,12 @@ export default function HomePageClient({ realSignupCount }: { realSignupCount: n
                   <h3 className="font-bold font-display text-base text-[#111827] mb-2">{pillar.title}</h3>
                   <p className="text-xs sm:text-sm text-[#64748B] leading-relaxed font-sans">{pillar.desc}</p>
                 </div>
-                <div className="mt-4 pt-4 border-t border-slate-200/80 flex items-center gap-1.5 text-blue-700 text-xs font-mono font-bold">
-                  <ShieldCheck className="w-4 h-4 text-[#2563EB]" /> Comprehensive Syllabus Coverage
-                </div>
+                <Link
+                  href="/subjects"
+                  className="mt-4 pt-4 border-t border-slate-200/80 flex items-center gap-1.5 text-blue-700 hover:text-blue-800 text-xs font-mono font-bold transition-colors"
+                >
+                  Explore the topics &rarr;
+                </Link>
               </div>
             ))}
           </div>

@@ -4,8 +4,9 @@ import { useRef, useEffect } from 'react'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
 import { ArrowRight, ChevronRight, Sparkles, BookOpen, GraduationCap, Play, Users } from 'lucide-react'
+import { PLATFORM_COUNTS } from '@/lib/config/platform-counts'
 
-export function Hero3D() {
+export function Hero3D({ realSignupCount }: { realSignupCount?: number } = {}) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const isDragging = useRef(false)
   const previousMouse = useRef({ x: 0, y: 0 })
@@ -258,10 +259,10 @@ export function Hero3D() {
           {/* Quick Metrics Strip */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 max-w-2xl">
             {[
-              { value: '216+', label: 'Lessons', icon: BookOpen, color: '#4F8FFF' },
-              { value: '19', label: 'Subjects', icon: GraduationCap, color: '#FF7722' },
-              { value: '357+', label: 'Videos', icon: Play, color: '#10B981' },
-              { value: '5,000+', label: 'Engineers', icon: Users, color: '#EC4899' },
+              { value: String(PLATFORM_COUNTS.lessons), label: 'Lessons', icon: BookOpen, color: '#4F8FFF' },
+              { value: String(PLATFORM_COUNTS.subjects), label: 'Subjects', icon: GraduationCap, color: '#FF7722' },
+              { value: String(PLATFORM_COUNTS.videos), label: 'Videos', icon: Play, color: '#10B981' },
+              { value: realSignupCount !== undefined ? String(realSignupCount) : 'XE5', label: realSignupCount !== undefined ? 'Signups' : 'GATE Ready', icon: Users, color: '#EC4899' },
             ].map((stat) => {
               const Icon = stat.icon
               return (

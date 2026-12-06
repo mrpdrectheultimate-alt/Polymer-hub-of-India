@@ -19,13 +19,13 @@ export default function GateSection() {
         {/* Section Header */}
         <div className="max-w-3xl mb-12">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-xs font-mono font-bold uppercase tracking-wider mb-4">
-            <Trophy className="w-3.5 h-3.5 text-amber-600" /> Dedicated GATE XE-F Preparation
+            <Trophy className="w-3.5 h-3.5 text-amber-600" /> Dedicated GATE XE5 (Polymer Science and Engineering) Preparation
           </div>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold font-display tracking-tight text-slate-950 leading-tight">
-            Stop scattering your XE-F preparation across disconnected resources.
+            Stop scattering your XE5 preparation across disconnected resources.
           </h2>
           <p className="text-slate-600 text-base sm:text-lg mt-4 font-sans leading-relaxed">
-            GATE Engineering Sciences Paper F (Polymer Science and Engineering) is one of the highest-scoring XE sections when prepared systematically. PolymerHub consolidates syllabus learning, formula derivations, and simulated mock assessments into one environment.
+            GATE XE5 (Polymer Science and Engineering, formerly XE-F) is one of the highest-scoring XE disciplines when prepared systematically. PolymerHub consolidates syllabus learning, formula derivations, and simulated mock assessments into one environment.
           </p>
         </div>
 
@@ -36,7 +36,7 @@ export default function GateSection() {
           <div className="lg:col-span-7 space-y-4">
             <div className="flex items-center justify-between pb-2 border-b border-slate-200">
               <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-800">
-                Official {GATE_CONFIG.year} Syllabus Mapping ({GATE_CONFIG.paperCode} / {GATE_CONFIG.previousPaperCode})
+                Official {GATE_CONFIG.year} Syllabus Mapping (GATE {GATE_CONFIG.paperCode}, formerly {GATE_CONFIG.previousPaperCode})
               </span>
               <span className="text-[11px] font-mono text-amber-700 font-bold">
                 Organizing: {GATE_CONFIG.organizingInstitute}
@@ -69,7 +69,7 @@ export default function GateSection() {
               <AlertCircle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
               <div>
                 <strong className="text-slate-900 block mb-0.5 font-bold">Important Scope Notice:</strong>
-                PolymerHub provides deep, specialized preparation specifically for Section F (Polymer Science &amp; Engineering). General Aptitude and Section A (Engineering Mathematics) are separate requirements of the GATE XE paper.
+                PolymerHub provides deep, specialized preparation specifically for GATE XE5 (Polymer Science and Engineering). General Aptitude and Section A (Engineering Mathematics) are separate requirements of the GATE XE paper.
               </div>
             </div>
           </div>
@@ -124,7 +124,7 @@ export default function GateSection() {
                 href="/gate-xe-f"
                 className="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 font-mono font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-1.5"
               >
-                <span>View Full GATE XE-F Guide</span>
+                <span>View Full GATE XE5 Guide</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
               <a

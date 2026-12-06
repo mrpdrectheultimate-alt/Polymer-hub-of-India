@@ -860,7 +860,7 @@ export default function GATEMockPage() {
           </h1>
 
           <p className="text-sm sm:text-base md:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed font-light">
-            Timed practice simulation strictly aligned with GATE XE5 (Polymer Science &amp; Engineering, IIT Madras) syllabus standards. Includes authentic negative marking (&minus;1/3 &amp; &minus;2/3) and instant rationale breakdown.
+            Based on the published GATE XE5 syllabus. Includes negative marking (&minus;1/3 &amp; &minus;2/3) and step-by-step rationales.
           </p>
 
           {/* Quick Metrics */}
@@ -983,7 +983,7 @@ export default function GATEMockPage() {
               {isDemo ? 'Start 5-Question Demo Practice — 60 Minutes' : 'Start GATE Timed Practice Mock (30 Qs) — 60 Minutes'}
             </button>
             <p className="text-[11px] font-mono text-slate-500 text-center">
-              * Educational simulation aligned with GATE XE5 Polymer Science &amp; Engineering syllabus standards ({GATE_CONFIG.organizingInstitute}).
+              * Educational practice simulation based on the published GATE XE5 syllabus.
             </p>
           </div>
         )}

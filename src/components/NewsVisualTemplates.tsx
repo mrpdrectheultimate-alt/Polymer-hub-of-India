@@ -267,8 +267,8 @@ export function T03_MarketMovement({ headline, value = '₹117.90/kg', change = 
 
       {/* Footer */}
       <div className="flex items-center justify-between text-[9px] text-emerald-300 border-t border-emerald-800/60 pt-2 z-10">
-        <span>EX-PLANT INDIA BENCHMARK</span>
-        <span className="text-white font-bold">PLATTS / ICIS ALIGNED</span>
+        <span>INDICATIVE BENCHMARK</span>
+        <span className="text-white font-bold">SOURCE &amp; DATE SHOWN</span>
       </div>
     </div>
   )

@@ -220,7 +220,7 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
                 </span>
                 <span className="font-mono text-[11px] font-medium px-2.5 py-1 rounded-lg bg-slate-50 text-slate-600 border border-slate-200/60 flex items-center gap-1">
                   <FileCheck className="w-3 h-3 text-[#2563EB]" />
-                  19 PPE Syllabus Aligned
+                  Part of 19 subjects
                 </span>
               </div>
 

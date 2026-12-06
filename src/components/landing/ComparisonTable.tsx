@@ -1,38 +1,39 @@
 import { Check, X, Sparkles } from 'lucide-react'
+import { PLATFORM_COUNTS } from '@/lib/config/platform-counts'
 
 export default function ComparisonTable({ realSignupCount }: { realSignupCount?: number }) {
   const features = [
     {
       name: 'Structured University Curriculum',
-      desc: '19 subjects & 216 lessons mapped to Indian college & CIPET syllabi',
+      desc: `${PLATFORM_COUNTS.subjects} subjects & ${PLATFORM_COUNTS.lessons} lessons mapped to Indian college & CIPET syllabi`,
       youtube: 'Fragmented playlists',
       textbooks: 'Dense, static text',
       coaching: 'Generic engineering only',
-      polymerhub: 'Complete 216-lesson sequence',
+      polymerhub: `Complete ${PLATFORM_COUNTS.lessons}-lesson sequence`,
     },
     {
       name: 'Master Formula Library with Derivations',
-      desc: '32 interactive formula solvers formatted in LaTeX with step-by-step proofs',
+      desc: `${PLATFORM_COUNTS.canonicalFormulas} canonical LaTeX formulas with step-by-step proofs and interactive calculators`,
       youtube: false,
       textbooks: 'Unverified manual proofs',
       coaching: 'Brief summary sheets',
-      polymerhub: '32 interactive LaTeX solvers',
+      polymerhub: `${PLATFORM_COUNTS.canonicalFormulas} canonical LaTeX formulas`,
     },
     {
       name: 'Shop-Floor Press & Tooling Solvers',
-      desc: '8 industrial engineering calculators (clamp force, cooling, shrinkage)',
+      desc: `${PLATFORM_COUNTS.industrialCalculators} industrial engineering calculators (clamp force, cooling, shrinkage)`,
       youtube: false,
       textbooks: false,
       coaching: false,
-      polymerhub: '8 interactive solvers with units',
+      polymerhub: `${PLATFORM_COUNTS.industrialCalculators} industrial calculators with units`,
     },
     {
-      name: 'Dedicated GATE XE-F CBT Engine',
+      name: 'Dedicated GATE XE5 (Polymer Science and Engineering) CBT Engine',
       desc: 'Official 60-minute timed mock tests, NAT questions, and negative marking',
       youtube: false,
       textbooks: false,
       coaching: 'General aptitude only',
-      polymerhub: 'Full Paper F simulated CBT',
+      polymerhub: 'Full GATE XE5 simulated CBT',
     },
     {
       name: 'Moulding Defect Diagnostic Matrices',
@@ -176,7 +177,7 @@ export default function ComparisonTable({ realSignupCount }: { realSignupCount?:
             className="inline-flex items-center gap-2 text-xs font-mono font-bold text-blue-600 hover:text-blue-800 transition-colors uppercase tracking-wider"
           >
             <span>
-              {realSignupCount !== undefined
+              {realSignupCount !== undefined && realSignupCount >= 1
                 ? `Lock in your free access alongside ${realSignupCount} early registered learners`
                 : 'Lock in your free access on the priority launch cohort'}{' '}
               &rarr;

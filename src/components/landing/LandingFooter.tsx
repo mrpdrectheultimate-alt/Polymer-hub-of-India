@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { Logo } from '@/components/Logo'
 import { ShieldCheck, MessageCircle, Send, Mail, ArrowUpRight, Scale } from 'lucide-react'
+import { PLATFORM_COUNTS } from '@/lib/config/platform-counts'
 
 export default function LandingFooter() {
   return (
@@ -13,15 +14,20 @@ export default function LandingFooter() {
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-y-2 gap-x-6 text-[11px] font-mono font-medium text-slate-600">
           <div className="flex items-center gap-2 text-slate-800">
             <ShieldCheck className="w-4 h-4 text-emerald-600" />
-            <span>DPDPA 2023 &amp; ISO 27001 Privacy Compliant</span>
+            <span>
+              Your data is handled under our{' '}
+              <Link href="/privacy" className="text-blue-600 hover:underline font-semibold">
+                Privacy Policy
+              </Link>
+            </span>
           </div>
           <div className="flex items-center gap-2">
             <span className="w-1.5 h-1.5 rounded-full bg-blue-600" />
-            <span>19 Subjects &middot; 216 Curriculum Lessons</span>
+            <span>{PLATFORM_COUNTS.subjects} Subjects &middot; {PLATFORM_COUNTS.lessons} Curriculum Lessons</span>
           </div>
           <div className="flex items-center gap-2">
             <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
-            <span>ASTM &amp; ISO Industrial Testing Aligned</span>
+            <span>Virtual tests based on common ASTM/ISO methods</span>
           </div>
           <div className="flex items-center gap-2 text-slate-800">
             <Scale className="w-4 h-4 text-blue-600" />
@@ -39,7 +45,7 @@ export default function LandingFooter() {
             <Logo variant="full" theme="light" href="/launch" />
             
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-md font-sans">
-              India&apos;s dedicated digital learning and engineering ecosystem for polymer science, plastics manufacturing technology, practical shop-floor solvers, and GATE XE-F preparation.
+              India&apos;s dedicated digital learning and engineering ecosystem for polymer science, plastics manufacturing technology, practical shop-floor solvers, and GATE XE5 (Polymer Science and Engineering) preparation.
             </p>
 
             {/* Direct Contact Pills */}
@@ -108,7 +114,7 @@ export default function LandingFooter() {
               </li>
               <li>
                 <a href="#gate-xef" className="text-slate-600 hover:text-blue-600 transition-colors">
-                  GATE XE-F Preparation
+                  GATE XE5 Preparation
                 </a>
               </li>
               <li>
@@ -178,9 +184,13 @@ export default function LandingFooter() {
             &copy; 2026 PolymerHub of India (NextGen India). All rights reserved.
           </div>
           <div className="flex items-center gap-4 text-slate-500">
-            <span>DPDPA 2023 Compliant</span>
+            <Link href="/privacy" className="hover:text-slate-900 transition-colors">
+              Privacy Policy
+            </Link>
             <span>&bull;</span>
-            <span>Consumer Protection Rules 2020</span>
+            <Link href="/terms" className="hover:text-slate-900 transition-colors">
+              Terms of Service
+            </Link>
             <span>&bull;</span>
             <Link href="/login" className="hover:text-slate-900 transition-colors font-bold text-slate-700">
               Sign In

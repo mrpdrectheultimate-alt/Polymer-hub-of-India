@@ -51,7 +51,7 @@ export default function FounderSection() {
               </p>
 
               <p className="text-xs sm:text-sm font-sans leading-relaxed text-slate-700">
-                PolymerHub was engineered as a comprehensive digital ecosystem &mdash; combining modern technical architecture with rigorous polymer curricula, interactive 3D molecular models, industrial injection press solvers, and dedicated GATE XE-F preparation. Our mission is to make world-class polymer engineering education and tooling accessible to every student, educator, technician, and plastics converter across India.&rdquo;
+                PolymerHub was engineered as a comprehensive digital ecosystem &mdash; combining modern technical architecture with rigorous polymer curricula, interactive 3D molecular models, industrial injection press solvers, and dedicated GATE XE5 (Polymer Science and Engineering) preparation. Our mission is to make world-class polymer engineering education and tooling accessible to every student, educator, technician, and plastics converter across India.&rdquo;
               </p>
 
               <div className="pt-2 flex flex-wrap items-center gap-4 text-xs font-mono">

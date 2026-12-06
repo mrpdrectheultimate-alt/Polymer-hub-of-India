@@ -300,7 +300,7 @@ export default function StudentProjectsHub() {
           </h1>
 
           <p className="text-sm sm:text-base md:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed font-light">
-            50+ curated industry-aligned engineering projects across 6 categories. Find your next project, track milestone progress, and build your engineering portfolio.
+            50+ curated engineering projects across 6 categories. Find your next project, track milestone progress, and build your engineering portfolio.
           </p>
 
           {/* Quick Metrics */}

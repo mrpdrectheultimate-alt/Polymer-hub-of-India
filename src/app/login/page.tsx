@@ -546,7 +546,7 @@ function LoginContent({ initialMode }: LoginPageProps) {
             </div>
             <div className="flex items-center gap-2 font-medium">
               <Layers className="w-4 h-4 text-amber-600 shrink-0" />
-              <span>ASTM &amp; ISO Aligned</span>
+              <span>Virtual tests based on common ASTM/ISO methods</span>
             </div>
             <div className="flex items-center gap-2 font-medium">
               <CheckCircle2 className="w-4 h-4 text-[#2563EB] shrink-0" />

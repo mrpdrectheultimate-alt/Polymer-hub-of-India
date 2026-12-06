@@ -237,7 +237,7 @@ const DEFAULT_CONFIG: DomainConfig = {
   aiPrompts: [
     'Explain the fundamental concepts covered in this subject',
     'What are the key industrial applications of these polymers in Indian manufacturing?',
-    'Provide practice questions aligned with the GATE Polymer Science syllabus'
+    'Provide practice questions based on the GATE Polymer Science syllabus'
   ]
 }
 

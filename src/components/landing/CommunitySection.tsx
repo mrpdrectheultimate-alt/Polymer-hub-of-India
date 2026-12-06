@@ -68,7 +68,7 @@ export default function CommunitySection() {
             </a>
           </div>
 
-          {/* Card 2: GATE XE-F Telegram Mastermind */}
+          {/* Card 2: GATE XE5 Telegram Mastermind */}
           <div className="bg-white rounded-3xl border-2 border-blue-300 hover:border-blue-500 p-8 shadow-sm flex flex-col justify-between hover:shadow-xl transition-all duration-300 group">
             <div>
               <div className="flex items-center justify-between mb-4">
@@ -81,11 +81,11 @@ export default function CommunitySection() {
               </div>
 
               <h3 className="font-display font-bold text-2xl text-slate-950 mb-2 group-hover:text-blue-600 transition-colors">
-                PolymerHub GATE XE-F Mastermind
+                PolymerHub GATE XE5 Mastermind
               </h3>
 
               <p className="text-xs sm:text-sm text-slate-600 font-sans leading-relaxed mb-6">
-                Official community for GATE Engineering Sciences (XE Paper F) aspirants. Master polymer science, solve challenging numericals, and discuss PYQs with fellow aspirants.
+                Official community for GATE XE5 (Polymer Science and Engineering) aspirants. Master polymer science, solve challenging numericals, and discuss PYQs with fellow aspirants.
               </p>
 
               <div className="space-y-2.5 text-xs font-mono text-slate-700 mb-8">

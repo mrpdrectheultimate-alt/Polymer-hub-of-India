@@ -480,7 +480,7 @@ export default function TodayDashboard({
               ))}
             </div>
             <div className="text-[10px] font-mono text-slate-500 text-center pt-1 border-t border-slate-100">
-              Prices updated daily aligned with Platts, ICIS &amp; RIL/GAIL circulars.
+              Indicative prices; source and date shown on each item.
             </div>
           </div>
 

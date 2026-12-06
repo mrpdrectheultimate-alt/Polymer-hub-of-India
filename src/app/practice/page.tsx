@@ -892,7 +892,7 @@ export default function PracticePage() {
                         />
                       </div>
 
-                      <p className="text-[11px] font-mono text-slate-500">{sub.questionsCount} GATE-Aligned Questions</p>
+                      <p className="text-[11px] font-mono text-slate-500">{sub.questionsCount} GATE-style questions</p>
                     </div>
 
                     <div className="mt-3 pt-2.5 border-t border-slate-200/80 flex items-center justify-between">

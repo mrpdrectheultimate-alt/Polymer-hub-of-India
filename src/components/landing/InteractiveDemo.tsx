@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import { PLATFORM_COUNTS } from '@/lib/config/platform-counts'
 import { BookOpen, Calculator, Wrench, ArrowRight, CheckCircle2, XCircle, Sparkles } from 'lucide-react'
 
 // ─── 1. DEFECT DATA ────────────────────────────────────────────────────────────
@@ -420,7 +421,7 @@ export default function InteractiveDemo() {
           {/* Bottom Conversion Prompt */}
           <div className="pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
             <span className="text-xs font-mono text-slate-600">
-              Ready to access all 216 lessons, 8 industrial solvers &amp; GATE XE-F mocks?
+              Ready to access all {PLATFORM_COUNTS.lessons} lessons, {PLATFORM_COUNTS.industrialCalculators} industrial solvers &amp; GATE XE5 mocks?
             </span>
             <Link
               href="/login?mode=signup"

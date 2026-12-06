@@ -1,4 +1,5 @@
 import { Check, Crown, ShieldCheck, ArrowRight, Sparkles } from 'lucide-react'
+import { PLATFORM_COUNTS, PRICING_AMOUNTS } from '@/lib/config/platform-counts'
 
 export default function PricingSection() {
   return (
@@ -44,7 +45,7 @@ export default function PricingSection() {
 
               <div className="space-y-3 pt-4 border-t border-slate-800 mb-8">
                 {[
-                  'All 19 core subjects & 216 curriculum lessons online',
+                  `All ${PLATFORM_COUNTS.subjects} core subjects & ${PLATFORM_COUNTS.lessons} curriculum lessons online`,
                   '3 Core shop-floor press solvers (Tonnage, Shrinkage, Cycle Time)',
                   '3 Foundational ASTM testing labs (Tensile, MFI, Izod Impact)',
                   '20+ Base & engineering polymers property specs (PP, HDPE, PC, PA66)',
@@ -89,7 +90,7 @@ export default function PricingSection() {
               </div>
 
               <div className="flex items-baseline gap-2 mb-2">
-                <span className="text-4xl sm:text-5xl font-extrabold font-display text-white">₹149</span>
+                <span className="text-4xl sm:text-5xl font-extrabold font-display text-white">₹{PRICING_AMOUNTS.monthlyInr}</span>
                 <span className="text-xs font-mono text-slate-400 uppercase">/ Month</span>
                 <span className="text-[11px] font-mono text-amber-400 font-bold ml-1">
                   (₹74/mo with Waitlist Pass)
@@ -97,15 +98,15 @@ export default function PricingSection() {
               </div>
 
               <p className="text-xs text-slate-300 font-sans mb-6 leading-relaxed">
-                Full industrial engineering calculators, 12 ASTM testing benches, complete 11-year GATE XE-F archive, and 30-question CBT mock exam with derivations.
+                Full industrial engineering calculators, {PLATFORM_COUNTS.astmTestingBenches} ASTM testing benches, complete 11-year GATE XE5 (formerly XE-F) archive, and 30-question CBT mock exam with derivations.
               </p>
 
               <div className="space-y-3 pt-4 border-t border-slate-800 mb-8">
                 {[
                   'Everything in Free Core Access included',
-                  'All 8 industrial shop-floor press calculators (Cooling, Shear, Gate Freeze)',
-                  'All 12 ASTM virtual testing benches with virtual physics simulations',
-                  'Full 11-Year GATE XE-F PYQs (2016–2026) with official keys',
+                  `All ${PLATFORM_COUNTS.industrialCalculators} industrial shop-floor press calculators (Cooling, Shear, Gate Freeze)`,
+                  `All ${PLATFORM_COUNTS.astmTestingBenches} ASTM virtual testing benches with virtual physics simulations`,
+                  'Full 11-Year GATE XE5 (formerly XE-F) PYQs (2016–2026) with official keys',
                   'Full 30-Question timed GATE CBT mock test with step-by-step LaTeX derivations',
                   'Specialty high-performance aerospace resins (PEEK, PTFE, PVDF, PEI)',
                   'Unlimited AI Polymer Copilot queries & document RAG',

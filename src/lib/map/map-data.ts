@@ -1,6 +1,7 @@
 // src/lib/map/map-data.ts — Master Site Map & Learning Guide Structural Data
 import { HomepageMapCard, GateSection, GoalOption, FirstWeekStep } from '@/types/map'
 import { GATE_CONFIG } from '@/lib/config/gate-config'
+import { PLATFORM_COUNTS } from '@/lib/config/platform-counts'
 
 export const HOMEPAGE_MAP_CARDS: HomepageMapCard[] = [
   {
@@ -48,8 +49,8 @@ export const HOMEPAGE_MAP_CARDS: HomepageMapCard[] = [
     id: 'use-tools',
     icon: 'Wrench',
     title: 'Use Engineering Tools',
-    subtitle: 'Calculators · Solvers · Specs',
-    description: '280+ formulas · 32 interactive verified solvers · Rosato moulding defect troubleshooter · 35+ ASTM polymer specs.',
+    subtitle: 'Calculators · Formulas · Specs',
+    description: `${PLATFORM_COUNTS.canonicalFormulas} canonical formulas · ${PLATFORM_COUNTS.industrialCalculators} industrial calculators · Rosato moulding defect troubleshooter · 35+ ASTM polymer specs.`,
     color: '#CA8A04',
     bgColor: '#FEFCE8',
     borderColor: '#FEF08A',
@@ -58,8 +59,8 @@ export const HOMEPAGE_MAP_CARDS: HomepageMapCard[] = [
       link: '/formulas'
     },
     secondaryLinks: [
-      { label: 'Master Formula Library', link: '/formulas', badge: '32 Solvers' },
-      { label: 'Injection & Cooling Calculators', link: '/calculators', badge: '12 Solvers' },
+      { label: 'Master Formula Library', link: '/formulas', badge: `${PLATFORM_COUNTS.canonicalFormulas} Formulas` },
+      { label: 'Injection & Cooling Calculators', link: '/calculators', badge: `${PLATFORM_COUNTS.industrialCalculators} Calculators` },
       { label: 'Defect Troubleshooter', link: '/troubleshooter', badge: 'Rosato Guide' },
       { label: 'Property Comparator', link: '/comparator', badge: '35+ Resins' }
     ]

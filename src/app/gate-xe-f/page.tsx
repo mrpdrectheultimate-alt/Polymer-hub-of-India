@@ -37,13 +37,14 @@ import {
   GATE_PSU_RECRUITERS 
 } from '@/lib/data/gate-knowledge-data'
 import Footer from '@/components/Footer'
+import { PLATFORM_COUNTS } from '@/lib/config/platform-counts'
 
 export const metadata: Metadata = {
-  title: 'GATE Polymer Science & Engineering (XE5 / XE-F) National Knowledge Hub | PolymerHub India',
-  description: 'Complete 11-year previous year question papers (2016-2026), official IIT answer keys, syllabus breakdown, formula derivations, scoring psychometrics, and simulated mock exams for GATE Engineering Sciences.',
+  title: 'GATE XE5 (Polymer Science and Engineering) National Knowledge Hub | PolymerHub India',
+  description: 'Complete 11-year previous year question papers (2016-2026), official IIT answer keys, syllabus breakdown, formula derivations, scoring psychometrics, and simulated mock exams for GATE XE5 (formerly XE-F).',
   openGraph: {
-    title: 'GATE XE5 / XE-F Polymer Science & Engineering Preparation Portal',
-    description: '11-Year PYQ archive (2016-2026), official answer keys, syllabus mapping, scoring formulas, and simulated mock tests aligned with IIT Madras GATE 2027.',
+    title: 'GATE XE5 (Polymer Science and Engineering) Preparation Portal',
+    description: '11-Year PYQ archive (2016-2026), official answer keys, syllabus mapping, scoring formulas, and simulated mock tests. Based on the GATE 2027 syllabus.',
     url: 'https://polymerhubofindia.com/gate-xe-f',
   },
 }
@@ -186,18 +187,18 @@ export default async function GateXeFPage() {
         
         <div className="max-w-5xl mx-auto space-y-5 relative z-10">
           <div className="inline-flex items-center gap-2 bg-amber-500/20 text-amber-300 border border-amber-500/30 px-3.5 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider">
-            <Trophy className="w-4 h-4 text-amber-400" /> National GATE XE5 / XE-F Knowledge &amp; Examination Engine
+            <Trophy className="w-4 h-4 text-amber-400" /> GATE XE5 (Polymer Science and Engineering) &middot; formerly XE-F
           </div>
 
           <h1 className="font-display text-3xl sm:text-5xl md:text-6xl font-black tracking-tight leading-tight uppercase">
-            GATE Polymer Science &amp; Engineering <br />
+            GATE XE5: Polymer Science &amp; Engineering <br />
             <span className="inline-block text-transparent bg-clip-text bg-gradient-to-r from-[#FF8A00] via-[#FFFFFF] to-[#16A34A] pb-2 pt-0.5 leading-[1.15]">
               Master Preparation Hub
             </span>
           </h1>
 
           <p className="text-slate-300 text-sm sm:text-base md:text-lg max-w-3xl font-light leading-relaxed">
-            Paper F of Engineering Sciences (re-codified as <strong>XE5</strong> for GATE 2027 by {GATE_CONFIG.organizingInstitute}) is the premier gateway for PSU recruitment (IOCL, GAIL, HPCL, DRDO) and M.Tech admissions at premier IITs. PolymerHub unifies 11 years of official papers, question keys, mathematical derivations, and simulated CBT exams.
+            <strong>GATE XE5 (Polymer Science and Engineering)</strong> (formerly {GATE_CONFIG.previousPaperCode}) for GATE 2027 organized by {GATE_CONFIG.organizingInstitute} is the premier gateway for PSU recruitment (IOCL, GAIL, HPCL, DRDO) and M.Tech admissions at premier IITs. PolymerHub unifies 11 years of official papers, question keys, mathematical derivations, and simulated CBT exams.
           </p>
 
           {/* Action CTAs */}
@@ -221,7 +222,7 @@ export default async function GateXeFPage() {
               className="px-5 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 font-mono font-bold text-xs uppercase tracking-wider transition-all flex items-center gap-2"
             >
               <BookOpen className="w-4 h-4 text-blue-400" />
-              <span>28 GATE Formulas</span>
+              <span>{PLATFORM_COUNTS.gateFormulas} GATE Formulas</span>
             </Link>
           </div>
         </div>
@@ -593,7 +594,7 @@ export default async function GateXeFPage() {
               Postgraduate Admissions &amp; PSU Career Gateways
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 mt-1">
-              Where your GATE XE5 / XE-F qualification opens doors for M.Tech admissions and Maharatna public sector recruitment.
+              Where your GATE XE5 (formerly XE-F) qualification opens doors for M.Tech admissions and Maharatna public sector recruitment.
             </p>
           </div>
 

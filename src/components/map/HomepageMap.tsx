@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import { PLATFORM_COUNTS } from '@/lib/config/platform-counts'
 import { 
   GraduationCap, 
   BookOpen, 
@@ -56,7 +57,7 @@ export default function HomepageMap() {
           </h2>
 
           <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
-            PolymerHub connects 19 subjects, 216 curriculum lessons, 280+ formulas, 32 interactive solvers, and 20 curated reference books into one structured engineering learning platform. Choose your objective below:
+            PolymerHub connects {PLATFORM_COUNTS.subjects} subjects, {PLATFORM_COUNTS.lessons} curriculum lessons, {PLATFORM_COUNTS.canonicalFormulas} canonical formulas, {PLATFORM_COUNTS.industrialCalculators} industrial calculators, and {PLATFORM_COUNTS.referenceBooks} curated reference books into one structured engineering learning platform. Choose your objective below:
           </p>
         </div>
 

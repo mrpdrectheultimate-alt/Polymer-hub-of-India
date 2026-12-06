@@ -1,5 +1,6 @@
 import { Sparkles, MessageCircle, Send } from 'lucide-react'
 import WaitlistForm from './WaitlistForm'
+import { PLATFORM_COUNTS } from '@/lib/config/platform-counts'
 
 export default function FinalCTA({ realSignupCount }: { realSignupCount?: number }) {
   return (
@@ -22,7 +23,7 @@ export default function FinalCTA({ realSignupCount }: { realSignupCount?: number
 
         {/* Subtitle */}
         <p className="text-slate-600 text-base sm:text-lg max-w-2xl mx-auto font-sans leading-relaxed">
-          Join students, GATE XE-F aspirants, and shop-floor engineers across India. Secure your early-bird position, get instant community access, and unlock day-one platform privileges.
+          Join students, GATE XE5 (Polymer Science and Engineering) aspirants, and shop-floor engineers across India. Secure your early-bird position, get instant community access, and unlock day-one platform privileges.
         </p>
 
         {/* Integrated Centered Waitlist Form Container */}
@@ -55,15 +56,15 @@ export default function FinalCTA({ realSignupCount }: { realSignupCount?: number
 
         {/* Bottom Feature Micro-Badges */}
         <div className="pt-8 border-t border-slate-200 flex flex-wrap items-center justify-center gap-6 text-xs font-mono text-slate-600">
-          <span>📚 216 Lessons</span>
+          <span>📚 {PLATFORM_COUNTS.lessons} Lessons</span>
           <span className="w-1 h-1 rounded-full bg-slate-300" />
-          <span>🎓 19 Subjects</span>
+          <span>🎓 {PLATFORM_COUNTS.subjects} Subjects</span>
           <span className="w-1 h-1 rounded-full bg-slate-300" />
           <span>🧬 100+ 3D Models</span>
           <span className="w-1 h-1 rounded-full bg-slate-300" />
-          <span>🔧 8 Engineering Solvers</span>
+          <span>🔧 {PLATFORM_COUNTS.industrialCalculators} Engineering Calculators</span>
           <span className="w-1 h-1 rounded-full bg-slate-300" />
-          <span>🎯 GATE XE-F Ready</span>
+          <span>🎯 GATE XE5 Ready</span>
         </div>
 
       </div>

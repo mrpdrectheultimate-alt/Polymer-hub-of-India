@@ -678,8 +678,8 @@ export default function DashboardPage() {
           <div className="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden space-y-0">
             <div className="p-4 sm:p-5 border-b border-slate-100 bg-slate-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <h3 className="font-display text-base font-bold text-slate-900">Accredited Polymer Curriculum (19 Disciplines)</h3>
-                <p className="text-xs text-slate-500 font-sans mt-0.5">216 in-depth engineering lessons aligned with AICTE &amp; GATE XE5 standards.</p>
+                <h3 className="font-display text-base font-bold text-slate-900">Polymer Curriculum (19 Disciplines)</h3>
+                <p className="text-xs text-slate-500 font-sans mt-0.5">216 lessons covering GATE XE5 syllabus topics.</p>
               </div>
               <div className="flex items-center gap-3">
                 <input

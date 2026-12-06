@@ -98,7 +98,7 @@ export default function WhyPolymerHub() {
                 PolymerHub connects the dots.
               </h3>
               <p className="text-blue-50 text-sm sm:text-base leading-relaxed font-sans">
-                A single digital home connecting academic lecture notes, mathematical formula derivations, 3D molecular structures, shop-floor defect diagnosis, and dedicated GATE XE-F preparation.
+                A single digital home connecting academic lecture notes, mathematical formula derivations, 3D molecular structures, shop-floor defect diagnosis, and dedicated GATE XE5 (Polymer Science and Engineering) preparation.
               </p>
             </div>
 

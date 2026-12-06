@@ -33,7 +33,7 @@ export default function FormulaSheetPage() {
               GATE {GATE_CONFIG.year} {GATE_CONFIG.paperCode} &amp; CIPET Master Revision Formula Sheet
             </h1>
             <p className="text-xs text-slate-600 mt-1 font-medium">
-              High-density subject-wise formula cheat sheet for rapid exam revision &amp; shop-floor reference ({GATE_CONFIG.organizingInstitute} Aligned).
+              High-density subject-wise formula cheat sheet for rapid exam revision &amp; shop-floor reference (GATE XE5 syllabus topics).
             </p>
             <div className="flex items-center gap-2 mt-2 font-mono text-[11px]">
               <span className="text-emerald-700 bg-emerald-50 border border-emerald-300 px-2 py-0.5 rounded font-bold">

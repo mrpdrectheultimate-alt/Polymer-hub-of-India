@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { PLATFORM_COUNTS } from '@/lib/config/platform-counts'
 import { 
   BookOpen, 
   Atom, 
@@ -17,7 +18,7 @@ export default function FeatureShowcase() {
     {
       title: 'Structured Curriculum',
       summary: 'Organised lessons and subject-wise learning.',
-      stat: '19 Subjects · 216 Lessons',
+      stat: `${PLATFORM_COUNTS.subjects} Subjects · ${PLATFORM_COUNTS.lessons} Lessons`,
       desc: 'Complete progression from step-growth kinetics and rheology to injection moulding, composites, and circular packaging.',
       icon: BookOpen,
       color: '#2563EB',
@@ -39,7 +40,7 @@ export default function FeatureShowcase() {
     {
       title: 'Formula Library',
       summary: 'Technical formulas and quick references.',
-      stat: '98 Canonical Equations',
+      stat: `${PLATFORM_COUNTS.canonicalFormulas} Canonical Equations`,
       desc: 'Mathematical formulas formatted in LaTeX KaTeX, with dimensional checks, variable bounds, and worked engineering examples.',
       icon: Scale,
       color: '#059669',
@@ -50,7 +51,7 @@ export default function FeatureShowcase() {
     {
       title: 'Engineering Calculators',
       summary: 'Practical calculations for engineering work.',
-      stat: '8 Industrial Solvers',
+      stat: `${PLATFORM_COUNTS.industrialCalculators} Industrial Solvers`,
       desc: 'Calculate press clamping force, mould cooling cycle times, cavity shrinkage sizing, and extruder shear rates in seconds.',
       icon: Calculator,
       color: '#D97706',
@@ -72,8 +73,8 @@ export default function FeatureShowcase() {
     {
       title: 'Virtual Testing Laboratory',
       summary: 'Simulate standard test procedures.',
-      stat: '21 ASTM & ISO Standards',
-      desc: 'Simulate tensile testing, flexural modulus, Izod impact, HDT, and Melt Flow Index (MFI) with ASTM/ISO protocols.',
+      stat: `${PLATFORM_COUNTS.astmTestingBenches} ASTM & ISO Benches`,
+      desc: `Simulate ${PLATFORM_COUNTS.astmTestingBenches} standardized ASTM/ISO benches plus ${PLATFORM_COUNTS.processSimulators} interactive process visualizers.`,
       icon: FlaskConical,
       color: '#0D9488',
       bg: '#F0FDFA',
@@ -81,10 +82,10 @@ export default function FeatureShowcase() {
       href: '/simulations',
     },
     {
-      title: 'GATE XE-F Mock Engine',
+      title: 'GATE XE5 Mock Engine',
       summary: 'Official CBT examination practice.',
       stat: '60-Min Timed Simulator',
-      desc: 'Simulated examination interface matching official GATE XE-F layout with MCQ, MSQ, NAT questions and marking schemes.',
+      desc: 'Simulated examination interface matching GATE XE5 (Polymer Science and Engineering) layout with MCQ, MSQ, NAT questions and marking schemes.',
       icon: Brain,
       color: '#4F46E5',
       bg: '#EEF2FF',

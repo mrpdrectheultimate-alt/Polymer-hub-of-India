@@ -419,7 +419,7 @@ export const GATE_ADMISSIONS_DIRECTORY: GateAdmissionProgram[] = [
     department: 'Department of Materials Science and Engineering',
     degree: 'M.Tech / Ph.D.',
     programName: 'Polymer Science and Technology',
-    acceptedGatePapers: ['XE (with XE-F / XE5)', 'CH', 'CY', 'ME'],
+    acceptedGatePapers: ['XE5 (formerly XE-F)', 'CH', 'CY', 'ME'],
     monthlyStipend: '₹12,400 / month (MHRD MoE Fellowship)',
     websiteUrl: 'https://mse.iitd.ac.in'
   },
@@ -428,7 +428,7 @@ export const GATE_ADMISSIONS_DIRECTORY: GateAdmissionProgram[] = [
     department: 'Centre for Research in Nanotechnology & Science (CRNTS) / MEMS',
     degree: 'M.Tech / Dual Degree Ph.D.',
     programName: 'Polymer Engineering & Nanocomposites',
-    acceptedGatePapers: ['XE (with XE-F / XE5)', 'CH', 'ME', 'MT'],
+    acceptedGatePapers: ['XE5 (formerly XE-F)', 'CH', 'ME', 'MT'],
     monthlyStipend: '₹12,400 / month (MoE Fellowship)',
     websiteUrl: 'https://www.iitb.ac.in'
   },
@@ -437,7 +437,7 @@ export const GATE_ADMISSIONS_DIRECTORY: GateAdmissionProgram[] = [
     department: 'Rubber Technology Centre (RTC)',
     degree: 'M.Tech',
     programName: 'Rubber Technology & Polymer Science',
-    acceptedGatePapers: ['XE (with XE-F / XE5)', 'CH', 'ME'],
+    acceptedGatePapers: ['XE5 (formerly XE-F)', 'CH', 'ME'],
     monthlyStipend: '₹12,400 / month (MoE Fellowship)',
     websiteUrl: 'https://www.iitkgp.ac.in/department/RT'
   },
@@ -446,7 +446,7 @@ export const GATE_ADMISSIONS_DIRECTORY: GateAdmissionProgram[] = [
     department: 'Department of Chemical Engineering',
     degree: 'M.Tech',
     programName: 'Polymer Science and Engineering',
-    acceptedGatePapers: ['XE (with XE-F / XE5)', 'CH'],
+    acceptedGatePapers: ['XE5 (formerly XE-F)', 'CH'],
     monthlyStipend: '₹12,400 / month (MoE Fellowship)',
     websiteUrl: 'https://ch.iitr.ac.in'
   },
@@ -455,7 +455,7 @@ export const GATE_ADMISSIONS_DIRECTORY: GateAdmissionProgram[] = [
     department: 'Department of Polymer and Surface Engineering',
     degree: 'M.Tech / Ph.D. Tech',
     programName: 'Polymer Engineering and Technology',
-    acceptedGatePapers: ['XE (with XE-F / XE5)', 'CH'],
+    acceptedGatePapers: ['XE5 (formerly XE-F)', 'CH'],
     monthlyStipend: '₹12,400 / month (AICTE / UGC Fellowship)',
     websiteUrl: 'https://www.ictmumbai.edu.in'
   }

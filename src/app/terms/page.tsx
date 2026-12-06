@@ -125,13 +125,13 @@ export default function TermsPage() {
           </div>
         </section>
 
-        {/* Section 5: Academic & Examination Disclaimers (GATE XE-F & PYQs) */}
+        {/* Section 5: Academic & Examination Disclaimers (GATE XE5 & PYQs) */}
         <section className="bg-white border-2 border-slate-900 rounded-2xl p-6 sm:p-8 shadow-sm space-y-4">
           <h2 className="font-display text-xl sm:text-2xl font-black text-slate-900 flex items-center gap-2">
-            <span className="text-blue-600 font-mono text-base">05.</span> Examination Non-Affiliation Disclaimer (GATE XE-F &amp; PYQs)
+            <span className="text-blue-600 font-mono text-base">05.</span> Examination Non-Affiliation Disclaimer (GATE XE5 &amp; PYQs)
           </h2>
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            PolymerHub of India provides practice mock exams, question sets, previous-year question papers (2016–2026), and syllabus guidance for competitive examinations including <strong>GATE XE-F (Polymer Science and Engineering)</strong>.
+            PolymerHub of India provides practice mock exams, question sets, previous-year question papers (2016–2026), and syllabus guidance for competitive examinations including <strong>GATE XE5 (Polymer Science and Engineering, formerly XE-F)</strong>.
           </p>
           <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs sm:text-sm text-slate-700 space-y-2">
             <p className="font-bold text-slate-900">Nominative Fair Use &amp; Educational Fair Dealing Notice:</p>

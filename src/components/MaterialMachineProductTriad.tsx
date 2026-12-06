@@ -266,7 +266,7 @@ export function MaterialMachineProductTriad({ subjectSlug = 'polymer-processing'
           </div>
         </div>
         <span className="inline-flex items-center gap-1 text-[10px] font-mono font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
-          <ShieldCheck className="w-3 h-3" /> ASTM / ISO Aligned
+          <ShieldCheck className="w-3 h-3" /> Virtual tests based on common ASTM/ISO methods
         </span>
       </div>
 

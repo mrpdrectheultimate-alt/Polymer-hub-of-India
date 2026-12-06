@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
+import { PLATFORM_COUNTS } from '@/lib/config/platform-counts'
 import { motion, AnimatePresence } from 'framer-motion'
 import { 
   Sparkles, 
@@ -41,7 +42,7 @@ const PLANS = [
     icon: BookOpen,
     color: '#64748B',
     features: [
-      { icon: BookOpen, text: 'All 19 core subjects (216+ lessons online)' },
+      { icon: BookOpen, text: `All ${PLATFORM_COUNTS.subjects} core subjects (${PLATFORM_COUNTS.lessons} lessons online)` },
       { icon: Calculator, text: '3 Core press solvers (Tonnage, Shrinkage, Cycle Time)' },
       { icon: FlaskConical, text: '3 Foundational ASTM labs (Tensile, MFI, Izod Impact)' },
       { icon: Database, text: '20+ Base & engineering polymer property specs' },
@@ -66,9 +67,9 @@ const PLANS = [
     color: '#2563EB',
     features: [
       { icon: Sparkles, text: 'Everything in Free tier included' },
-      { icon: Calculator, text: 'All 8 industrial shop-floor press calculators' },
-      { icon: FlaskConical, text: 'All 12 ASTM testing benches (DSC, TGA, HDT, Vicat, etc.)' },
-      { icon: Award, text: 'Full 11-Year GATE XE-F PYQs (2016–2026) with official keys' },
+      { icon: Calculator, text: `All ${PLATFORM_COUNTS.industrialCalculators} industrial shop-floor press calculators` },
+      { icon: FlaskConical, text: `All ${PLATFORM_COUNTS.astmTestingBenches} ASTM testing benches (DSC, TGA, HDT, Vicat, etc.)` },
+      { icon: Award, text: 'Full 11-Year GATE XE5 (formerly XE-F) PYQs (2016–2026) with official keys' },
       { icon: Award, text: 'Full 30-Question CBT mock test with step-by-step derivations' },
       { icon: Cpu, text: 'Unlimited AI Polymer Copilot queries & document RAG' },
       { icon: Database, text: 'Specialty high-performance resins (PEEK, PTFE, PVDF, PEI)' },
@@ -117,23 +118,17 @@ const FAQS = [
   },
   {
     q: 'Is the free plan really free forever?',
-    a: 'Yes. All core lessons across 19 subjects (216+ lessons), basic materials database, and 15 AI queries/day are free forever with no credit card required.'
+    a: `Yes. All core lessons across ${PLATFORM_COUNTS.subjects} subjects (${PLATFORM_COUNTS.lessons} lessons), basic materials database, and 15 AI queries/day are free forever with no credit card required.`
   },
   {
     q: 'What if I have a complex industrial calculation?',
-    a: 'Premium users get access to 8 industrial engineering calculators (clamping tonnage, cooling cycle, shrinkage, runner pressure drop) and priority email support within 24 hours.'
+    a: `Premium users get access to ${PLATFORM_COUNTS.industrialCalculators} industrial engineering calculators (clamping tonnage, cooling cycle, shrinkage, runner pressure drop) and priority email support within 24 hours.`
   },
   {
-    q: 'Is this useful for GATE Polymer Science & Engineering (XE-F)?',
-    a: 'Yes. Our curriculum covers all GATE XE-F topics (IIT Madras 2027 cycle), 11-Year PYQ archive (2016–2026), official answer keys, full 30-question CBT mock tests with step-by-step LaTeX derivations, negative marking, and virtual scientific calculator.'
+    q: 'Is this useful for GATE XE5 (Polymer Science and Engineering)?',
+    a: 'Yes. Our curriculum covers GATE XE5 (Polymer Science and Engineering, formerly XE-F; IIT Madras 2027 cycle), 11-Year PYQ archive (2016–2026), official answer keys, full 30-question CBT mock tests with step-by-step LaTeX derivations, negative marking, and virtual scientific calculator.'
   },
 ]
-
-const SOCIAL_PROOF = {
-  students: '12,000+',
-  colleges: '150+',
-  label: 'engineering students across India'
-}
 
 export default function PricingPage() {
   const [billingPeriod, setBillingPeriod] = useState<'monthly' | 'annual'>('monthly')
@@ -212,14 +207,6 @@ export default function PricingPage() {
                   Save 20%
                 </span>
               </span>
-            </div>
-
-            {/* Social Proof */}
-            <div className="flex items-center justify-center gap-1.5 mt-5 text-xs text-white/50 font-mono">
-              <span className="font-bold text-white">{SOCIAL_PROOF.students}</span>
-              <span>students across</span>
-              <span className="font-bold text-white">{SOCIAL_PROOF.colleges}</span>
-              <span>colleges trust PolymerHub</span>
             </div>
           </motion.div>
         </div>

@@ -1,10 +1,11 @@
 import Link from 'next/link'
+import { PLATFORM_COUNTS } from '@/lib/config/platform-counts'
 import { BookOpen, GraduationCap, Calculator, Trophy, ArrowRight } from 'lucide-react'
 
 export default function ProofStrip() {
   const stats = [
     {
-      value: '216',
+      value: String(PLATFORM_COUNTS.lessons),
       label: 'Lessons',
       supporting: 'Structured Learning Content',
       detail: 'Comprehensive curriculum from step-growth kinetics to injection mould design & rheology.',
@@ -13,7 +14,7 @@ export default function ProofStrip() {
       href: '/subjects',
     },
     {
-      value: '19',
+      value: String(PLATFORM_COUNTS.subjects),
       label: 'Subjects',
       supporting: 'Breadth of Polymer Education',
       detail: 'Covers synthesis, characterization, testing standards, composites & recycling.',
@@ -22,7 +23,7 @@ export default function ProofStrip() {
       href: '/subjects',
     },
     {
-      value: '8',
+      value: String(PLATFORM_COUNTS.industrialCalculators),
       label: 'Calculators',
       supporting: 'Practical Engineering Tools',
       detail: 'Standard clamping force, cooling time, shrinkage & shear rate solvers.',
@@ -31,10 +32,10 @@ export default function ProofStrip() {
       href: '/calculators',
     },
     {
-      value: 'GATE XE-F',
+      value: 'GATE XE5',
       label: 'Preparation',
       supporting: 'Dedicated Examination Focus',
-      detail: 'Polymer science syllabus breakdown, derivations & timed CBT practice mocks.',
+      detail: 'Polymer science and engineering syllabus breakdown, derivations & timed CBT mocks.',
       icon: Trophy,
       color: '#7C3AED',
       href: '/gate-xe-f',
@@ -84,7 +85,7 @@ export default function ProofStrip() {
         </div>
 
         <div className="mt-8 text-center text-xs font-mono text-slate-500">
-          <span>Structured university curriculum, industrial standards &amp; dedicated GATE XE-F workspace &middot; Open to all learners</span>
+          <span>Structured university curriculum, industrial standards &amp; dedicated GATE XE5 workspace &middot; Open to all learners</span>
         </div>
 
       </div>

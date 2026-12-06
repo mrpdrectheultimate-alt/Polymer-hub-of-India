@@ -4,6 +4,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { ArrowLeft, Search, ChevronDown, HelpCircle, Sparkles, BookOpen, Calculator, ShieldCheck, Mail } from 'lucide-react'
 import Footer from '@/components/Footer'
+import { PLATFORM_COUNTS, PRICING_AMOUNTS } from '@/lib/config/platform-counts'
 
 interface FAQCategory {
   title: string
@@ -16,15 +17,15 @@ const FAQ_DATA: FAQCategory[] = [
     items: [
       {
         q: 'What is PolymerHub of India?',
-        a: 'PolymerHub of India is a dedicated digital learning and engineering platform connecting polymer science, plastics manufacturing technology, practical shop-floor calculators, and GATE XE-F examination preparation in one integrated ecosystem.'
+        a: 'PolymerHub of India is a dedicated digital learning and engineering platform connecting polymer science, plastics manufacturing technology, practical shop-floor calculators, and GATE XE5 (Polymer Science and Engineering) examination preparation in one integrated ecosystem.'
       },
       {
         q: 'Is PolymerHub free to use?',
-        a: 'Yes! The core learning platform is 100% free forever. All 19 subjects (216 lessons), the 3D molecular viewer, the defect troubleshooter, daily industry intelligence, and community channels are accessible at zero cost with no credit card required.'
+        a: `Yes! The core learning platform is 100% free forever. All ${PLATFORM_COUNTS.subjects} subjects (${PLATFORM_COUNTS.lessons} lessons), the 3D molecular viewer, the defect troubleshooter, daily industry intelligence, and community channels are accessible at zero cost with no credit card required.`
       },
       {
         q: 'Can I access PolymerHub on my mobile phone?',
-        a: 'Absolutely. PolymerHub is engineered mobile-first. Over 75% of our learners access lessons, formulas, and calculators directly from their smartphones via mobile web or as an installable PWA.'
+        a: 'Lessons, formulas and calculators work on mobile web and can be installed as an app (PWA).'
       },
       {
         q: 'Do I need to be a CIPET student to join?',
@@ -50,19 +51,19 @@ const FAQ_DATA: FAQCategory[] = [
     ]
   },
   {
-    title: 'GATE XE-F Preparation',
+    title: 'GATE XE5 (Polymer Science and Engineering) Preparation',
     items: [
       {
-        q: 'What is GATE XE-F?',
-        a: 'In the Graduate Aptitude Test in Engineering (GATE), Paper XE is Engineering Sciences. Section F is Polymer Science and Engineering (35 marks across 22 questions). It is one of the most predictable and high-scoring sections when prepared with structured derivations.'
+        q: 'What is GATE XE5?',
+        a: 'In the Graduate Aptitude Test in Engineering (GATE), Paper XE is Engineering Sciences, and XE5 is GATE XE5 (Polymer Science and Engineering, formerly XE-F; 35 marks across 22 questions). It is one of the most predictable and high-scoring sections when prepared with structured derivations.'
       },
       {
         q: 'How does the simulated mock test work?',
         a: 'The simulated mock test features a 60-minute strict countdown timer, question palette, virtual scientific calculator, and the official GATE marking scheme (+1/+2 marks with -0.33/-0.66 negative marking). At the end, you receive an instant score report with step-by-step mathematical derivations.'
       },
       {
-        q: 'Does PolymerHub cover Section A (Engineering Mathematics)?',
-        a: 'PolymerHub specializes strictly in Section F (Polymer Science & Engineering). We advise candidates to prepare General Aptitude (GA) and Engineering Mathematics (Section A) through dedicated mathematics practice.'
+        q: 'Does PolymerHub cover Engineering Mathematics?',
+        a: 'PolymerHub specializes strictly in GATE XE5 (Polymer Science and Engineering). We advise candidates to prepare General Aptitude (GA) and Engineering Mathematics through dedicated mathematics practice.'
       }
     ]
   },
@@ -70,7 +71,7 @@ const FAQ_DATA: FAQCategory[] = [
     title: 'Engineering Tools & Solvers',
     items: [
       {
-        q: 'What formulas do the 8 calculators use?',
+        q: `What formulas do the ${PLATFORM_COUNTS.industrialCalculators} calculators use?`,
         a: 'The solvers implement established ASTM, ISO, and standard manufacturing equations: ASTM D3641 / ISO 294 for clamping tonnage, Ballman-Dutton 1D Fourier transient conduction for cooling cycle times, ISO 294-4 for mould shrinkage, Euromap 12 for cycle breakdowns, and ASTM D3835 for screw shear rates.'
       },
       {
@@ -83,8 +84,8 @@ const FAQ_DATA: FAQCategory[] = [
     title: 'Subscriptions & Billing',
     items: [
       {
-        q: 'What does the ₹149/month Premium plan include?',
-        a: 'Premium gives serious engineers and GATE aspirants full access to all 8 industrial engineering solvers, the complete 98-formula library with mathematical derivations, 21 ASTM/ISO virtual testing simulators, full simulated GATE XE-F mock examinations, unlimited RAG AI queries, and downloadable PDF lesson notes.'
+        q: `What does the ₹${PRICING_AMOUNTS.monthlyInr}/month Premium plan include?`,
+        a: `Premium gives serious engineers and GATE aspirants full access to all ${PLATFORM_COUNTS.industrialCalculators} industrial engineering solvers, all ${PLATFORM_COUNTS.canonicalFormulas} canonical interactive formulas with mathematical derivations, ${PLATFORM_COUNTS.astmTestingBenches} ASTM/ISO testing benches, full simulated GATE XE5 mock examinations, unlimited RAG AI queries, and downloadable PDF lesson notes.`
       },
       {
         q: 'What is your refund policy?',
@@ -143,7 +144,7 @@ export default function FAQPage() {
             Frequently Asked Questions
           </h1>
           <p className="text-slate-300 text-sm sm:text-base max-w-2xl font-light leading-relaxed">
-            Find immediate answers regarding platform features, curriculum coverage, GATE XE-F preparation, solvers, and billing.
+            Find immediate answers regarding platform features, curriculum coverage, GATE XE5 (Polymer Science and Engineering) preparation, solvers, and billing.
           </p>
 
           {/* Search Bar */}

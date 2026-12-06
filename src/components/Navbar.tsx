@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 import { Logo } from './Logo'
 import { ADMIN_EMAILS } from '@/lib/admin'
+import { PLATFORM_COUNTS } from '@/lib/config/platform-counts'
 
 import {
   Menu, X, ChevronDown, BookOpen, Brain, Zap, Trophy,
@@ -18,9 +19,9 @@ const NAV = [
     label: 'Learn',
     items: [
       { label: 'Start Here 🗺️', href: '/start', icon: BookOpen, desc: 'Complete sitemap & learning guide', color: '#7C3AED' },
-      { label: 'All 19 Subjects', href: '/subjects', icon: BookOpen, desc: '19 subjects · 216 lessons', color: '#1D4ED8' },
-      { label: 'Reference Library', href: '/library', icon: BookOpen, desc: '20 curated reference books & guides', color: '#1D4ED8' },
-      { label: 'GATE XE-F Mock Test', href: '/gate-mock', icon: Trophy, desc: '30 questions · 60 min · negative marking', color: '#7C3AED' },
+      { label: `All ${PLATFORM_COUNTS.subjects} Subjects`, href: '/subjects', icon: BookOpen, desc: `${PLATFORM_COUNTS.subjects} subjects · ${PLATFORM_COUNTS.lessons} lessons`, color: '#1D4ED8' },
+      { label: 'Reference Library', href: '/library', icon: BookOpen, desc: `${PLATFORM_COUNTS.referenceBooks} curated reference books & guides`, color: '#1D4ED8' },
+      { label: 'GATE XE5 Mock Test', href: '/gate-mock', icon: Trophy, desc: '30 questions · 60 min · negative marking', color: '#7C3AED' },
       { label: 'Polymer AI Copilot', href: '/ai-tutor', icon: Brain, desc: 'RAG-grounded technical assistant', color: '#15803D' },
       { label: 'Practice Questions', href: '/practice', icon: Zap, desc: '50+ MCQs across all subjects', color: '#CA8A04' },
       { label: 'Student Forum', href: '/forum', icon: MessageCircle, desc: 'Ask classmates, get answers', color: '#7C3AED' },
@@ -41,13 +42,13 @@ const NAV = [
       { label: 'Education Hub', href: '/education', icon: GraduationCap, desc: '84 programs & 17 scholarships', color: '#7C3AED' },
       { label: 'Research Hub', href: '/research', icon: FlaskConical, desc: 'Academic papers & patent filing', color: '#1D4ED8' },
       { label: '3D Virtual Labs', href: '/simulations', icon: Zap, desc: 'Interactive polymer 3D simulations', color: '#CA8A04' },
-      { label: 'GATE XE-F Guide 🎯', href: '/gate-xe-f', icon: Trophy, desc: 'Paper syllabus, PYQs & strategy', color: '#2563EB' },
+      { label: 'GATE XE5 Guide 🎯', href: '/gate-xe-f', icon: Trophy, desc: 'GATE XE5 (formerly XE-F) syllabus & PYQs', color: '#2563EB' },
     ]
   },
   {
     label: 'Tools',
     items: [
-      { label: 'Master Formula Library', href: '/formulas', icon: BookOpen, desc: 'GATE 2027 XE-F & 19 subjects formula library', color: '#2563EB' },
+      { label: 'Master Formula Library', href: '/formulas', icon: BookOpen, desc: `GATE 2027 XE5 & ${PLATFORM_COUNTS.subjects} subjects formula library`, color: '#2563EB' },
       { label: 'Engineering Calculators', href: '/calculators', icon: Calculator, desc: 'Tonnage, cooling & shrinkage solvers', color: '#CA8A04' },
       { label: 'Defect Troubleshooter', href: '/troubleshooter', icon: Wrench, desc: 'Rosato injection & extrusion fixes', color: '#EA580C' },
       { label: 'Property Comparator', href: '/comparator', icon: Scale, desc: 'Compare 35+ polymers & ASTM properties', color: '#1D4ED8' },

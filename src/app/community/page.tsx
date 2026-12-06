@@ -769,7 +769,7 @@ function DiscussionTab() {
           Dedicated Technical Discussion Hubs
         </h2>
         <p className="text-slate-600 text-xs sm:text-sm mt-1 font-light">
-          Connect with 12,000+ plastic and polymer engineering peers across India. Choose a specialized domain board below:
+          Connect with polymer engineering peers across India. Choose a domain board below:
         </p>
       </div>
 
@@ -956,17 +956,9 @@ export default function CommunityPage() {
           </p>
 
           {/* Quick Stats Grid */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-3xl mx-auto pt-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-lg mx-auto pt-6">
             <div className="p-3 bg-white/5 backdrop-blur-md rounded-2xl border border-white/10 text-center">
-              <span className="font-display font-black text-amber-400 text-xl block">12,000+</span>
-              <span className="font-mono text-[10px] text-slate-300 uppercase tracking-wider">Active Peers</span>
-            </div>
-            <div className="p-3 bg-white/5 backdrop-blur-md rounded-2xl border border-white/10 text-center">
-              <span className="font-display font-black text-emerald-400 text-xl block">28+</span>
-              <span className="font-mono text-[10px] text-slate-300 uppercase tracking-wider">Industry Mentors</span>
-            </div>
-            <div className="p-3 bg-white/5 backdrop-blur-md rounded-2xl border border-white/10 text-center">
-              <span className="font-display font-black text-blue-400 text-xl block">14+</span>
+              <span className="font-display font-black text-blue-400 text-xl block">{industryEvents.length}</span>
               <span className="font-mono text-[10px] text-slate-300 uppercase tracking-wider">Trade Expos Tracked</span>
             </div>
             <div className="p-3 bg-white/5 backdrop-blur-md rounded-2xl border border-white/10 text-center">
@@ -1162,17 +1154,35 @@ export default function CommunityPage() {
           <div className="space-y-6">
             <div className="border-b-2 border-slate-200 pb-4">
               <h2 className="font-display text-2xl font-black text-slate-900">
-                Senior Industry Mentorship Directory
+                Industry Mentorship Directory
               </h2>
               <p className="text-slate-600 text-xs sm:text-sm mt-1 font-light">
-                Direct 1-on-1 guidance from polymer engineering veterans across Reliance, Tata Motors, Supreme, and CIPET faculty. Select a mentor to submit your inquiry (+25 XP).
+                1-on-1 guidance from verified, consenting polymer engineering practitioners and faculty.
               </p>
             </div>
 
             {loading ? (
               <div className="text-center py-16 space-y-3">
                 <div className="w-8 h-8 border-4 border-blue-600 border-t-transparent rounded-full animate-spin mx-auto" />
-                <p className="text-xs font-mono text-slate-500">Loading verified mentors...</p>
+                <p className="text-xs font-mono text-slate-500">Loading mentors...</p>
+              </div>
+            ) : mentors.length === 0 ? (
+              <div className="bg-white border-2 border-dashed border-slate-200 rounded-3xl p-10 text-center space-y-3">
+                <Users className="w-8 h-8 text-slate-400 mx-auto" />
+                <h3 className="font-display text-lg font-bold text-slate-900">
+                  Mentor Onboarding In Progress
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-600 max-w-md mx-auto">
+                  No mentors are publicly listed yet. Confirmed profiles will appear here once participating engineers and faculty opt in. Meanwhile, ask technical questions in the student forum.
+                </p>
+                <div className="pt-2">
+                  <Link
+                    href="/forum"
+                    className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-mono font-bold text-xs uppercase tracking-wider transition-colors"
+                  >
+                    Visit Student Forum &rarr;
+                  </Link>
+                </div>
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

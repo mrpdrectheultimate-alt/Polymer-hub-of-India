@@ -11,7 +11,6 @@ import FeatureShowcase from '@/components/landing/FeatureShowcase'
 import GateSection from '@/components/landing/GateSection'
 import ComparisonTable from '@/components/landing/ComparisonTable'
 import IndustrySection from '@/components/landing/IndustrySection'
-import StudentTestimonials from '@/components/landing/StudentTestimonials'
 import PricingSection from '@/components/landing/PricingSection'
 import CommunitySection from '@/components/landing/CommunitySection'
 import FounderSection from '@/components/landing/FounderSection'
@@ -19,13 +18,15 @@ import FAQSection from '@/components/landing/FAQSection'
 import FinalCTA from '@/components/landing/FinalCTA'
 import LandingFooter from '@/components/landing/LandingFooter'
 
+import { PLATFORM_COUNTS } from '@/lib/config/platform-counts'
+
 export const metadata: Metadata = {
   title: 'PolymerHub of India — Master Polymer Engineering | From Molecules to Manufacturing',
-  description: "Building India's dedicated, integrated learning and engineering platform for polymer science, plastics manufacturing technology, practical solvers, and GATE XE-F preparation.",
+  description: "Building India's dedicated, integrated learning and engineering platform for polymer science, plastics manufacturing technology, practical solvers, and GATE XE5 (Polymer Science and Engineering) preparation.",
   keywords: [
     'polymer engineering',
     'plastics technology',
-    'GATE XE-F',
+    'GATE XE5',
     'GATE polymer science',
     'CIPET learning',
     'injection moulding defect troubleshooting',
@@ -37,7 +38,7 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     title: 'PolymerHub of India — Master Polymer Engineering',
-    description: '19 subjects, 216 curriculum lessons, 8 industrial calculators, 100+ 3D models, and dedicated GATE XE-F preparation. 100% Free Core Access.',
+    description: `${PLATFORM_COUNTS.subjects} subjects, ${PLATFORM_COUNTS.lessons} curriculum lessons, ${PLATFORM_COUNTS.industrialCalculators} industrial calculators, 3D models, and dedicated GATE XE5 preparation. 100% Free Core Access.`,
     url: 'https://polymerhubofindia.com/launch',
     siteName: 'PolymerHub of India',
     images: [
@@ -91,19 +92,16 @@ export default async function LaunchLandingPage() {
       {/* 7. Full Ecosystem Feature Showcase */}
       <FeatureShowcase />
 
-      {/* 8. Dedicated GATE XE-F Section */}
+      {/* 8. Dedicated GATE XE5 Section */}
       <GateSection />
 
       {/* 9. Honest Category Comparison Table (AgentHub Matrix Style) */}
       <ComparisonTable realSignupCount={realSignupCount} />
 
-      {/* 10. Live Industry Intelligence & Spot Price Benchmarks */}
+      {/* 10. Live Industry Intelligence & Daily Dispatches */}
       <IndustrySection />
 
-      {/* 11. Student Feedback & Credibility */}
-      <StudentTestimonials />
-
-      {/* 12. Transparent Pricing (Free Forever vs ₹149/mo) */}
+      {/* 11. Transparent Pricing (Free Forever vs ₹149/mo) */}
       <PricingSection />
 
       {/* 13. Official Community Network (WhatsApp & Telegram) */}

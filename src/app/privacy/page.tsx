@@ -4,7 +4,7 @@ import { ShieldCheck, Lock, Eye, FileText, CheckCircle2, ArrowLeft } from 'lucid
 
 export const metadata = {
   title: 'Privacy Policy & Data Security Charter | PolymerHub',
-  description: 'Enterprise privacy and data security policies of PolymerHub, compliant with India DPDP Act 2023 and GDPR standards.',
+  description: 'Privacy and data handling policies of PolymerHub of India, detailing data collection, user rights, and contact channels.',
 }
 
 export default function PrivacyPolicyPage() {
@@ -14,11 +14,13 @@ export default function PrivacyPolicyPage() {
       {/* Header Banner */}
       <div className="bg-[#0A1628] text-white py-16 px-4 sm:px-6 border-b-2 border-slate-900">
         <div className="max-w-4xl mx-auto space-y-4">
-          <Link href="/" className="inline-flex items-center gap-1.5 text-xs font-mono text-slate-400 hover:text-white transition-colors">
-            <ArrowLeft className="w-3.5 h-3.5" /> Back to Home
-          </Link>
+          <div>
+            <Link href="/" className="inline-flex items-center gap-1.5 text-xs font-mono text-slate-400 hover:text-white transition-colors">
+              <ArrowLeft className="w-3.5 h-3.5" /> Back to Home
+            </Link>
+          </div>
           <div className="inline-flex items-center gap-2 bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider">
-            <ShieldCheck className="w-4 h-4" /> DPDP Act 2023 &middot; ISO 27001 Aligned
+            <ShieldCheck className="w-4 h-4" /> Privacy Policy
           </div>
           <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-black tracking-tight leading-tight">
             Privacy Policy &amp; Data Security Charter
@@ -112,7 +114,7 @@ export default function PrivacyPolicyPage() {
         {/* Section 3 */}
         <section className="bg-white border-2 border-slate-900 rounded-2xl p-6 sm:p-8 shadow-sm space-y-4">
           <h2 className="font-display text-xl sm:text-2xl font-black text-slate-900 flex items-center gap-2">
-            <span className="text-blue-600 font-mono text-base">03.</span> Student Rights &amp; Data Erasure (DPDP Compliance)
+            <span className="text-blue-600 font-mono text-base">03.</span> Student Rights &amp; Data Erasure
           </h2>
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
             Under India&apos;s Digital Personal Data Protection Act (DPDP Act 2023), you hold complete rights over your educational records:

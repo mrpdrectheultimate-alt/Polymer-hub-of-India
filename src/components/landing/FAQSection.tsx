@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { ChevronDown, HelpCircle } from 'lucide-react'
+import { PLATFORM_COUNTS, PRICING_AMOUNTS } from '@/lib/config/platform-counts'
 
 interface FAQItem {
   q: string
@@ -14,31 +15,31 @@ export default function FAQSection() {
   const faqs: FAQItem[] = [
     {
       q: 'What is PolymerHub of India?',
-      a: 'PolymerHub of India is a dedicated digital learning and engineering platform connecting polymer science, plastics manufacturing technology, practical shop-floor engineering calculators, and GATE XE-F examination preparation in one integrated ecosystem.',
+      a: 'PolymerHub of India is a dedicated digital learning and engineering platform connecting polymer science, plastics manufacturing technology, practical shop-floor engineering calculators, and GATE XE5 (Polymer Science and Engineering) examination preparation in one integrated ecosystem.',
     },
     {
       q: 'Who can use PolymerHub?',
-      a: 'PolymerHub is built for three primary groups: (1) B.Tech, M.Tech, and CIPET diploma students preparing for semester exams and vivas; (2) GATE Engineering Sciences (XE Paper F) aspirants; and (3) Shop-floor tooling, injection moulding, and quality engineers working in manufacturing plants.',
+      a: 'PolymerHub is built for three primary groups: (1) B.Tech, M.Tech, and CIPET diploma students preparing for semester exams and vivas; (2) GATE XE5 (Polymer Science and Engineering) aspirants; and (3) Shop-floor tooling, injection moulding, and quality engineers working in manufacturing plants.',
     },
     {
       q: 'Is PolymerHub free?',
-      a: 'Yes. Core learning access is 100% free forever. All 19 subjects (216 lessons), the 3D molecular viewer, the defect troubleshooter, daily industry intelligence, and our community channels on WhatsApp and Telegram are open to all registered learners at zero cost.',
+      a: `Yes. Core learning access is 100% free forever. All ${PLATFORM_COUNTS.subjects} subjects (${PLATFORM_COUNTS.lessons} lessons), the 3D molecular viewer, the defect troubleshooter, daily industry intelligence, and our community channels on WhatsApp and Telegram are open to all registered learners at zero cost.`,
     },
     {
       q: 'What is included in Premium?',
-      a: 'PolymerHub Premium includes full access to all 8 industrial engineering solvers (clamp force, cooling time, shrinkage, shear rate), the complete 98-formula library with mathematical derivations formatted in LaTeX, 21 ASTM/ISO virtual testing simulators, full simulated GATE XE-F mock examinations, and unlimited RAG AI Polymer Copilot queries.',
+      a: `PolymerHub Premium includes full access to all ${PLATFORM_COUNTS.industrialCalculators} industrial engineering solvers (clamp force, cooling time, shrinkage, shear rate), all ${PLATFORM_COUNTS.canonicalFormulas} canonical formulas with mathematical derivations formatted in LaTeX, all ${PLATFORM_COUNTS.astmTestingBenches} ASTM/ISO testing benches, full simulated GATE XE5 (Polymer Science and Engineering) mock examinations, and unlimited RAG AI Polymer Copilot queries.`,
     },
     {
       q: 'Is there only one Premium subscription?',
-      a: 'Yes. We maintain a simple, transparent business model: one single Premium plan at ₹149 per month (or ₹1,499 per year). We do not lock features behind multiple confusing enterprise tiers.',
+      a: `Yes. We maintain a simple, transparent business model: one single Premium plan at ₹${PRICING_AMOUNTS.monthlyInr} per month (or ₹${PRICING_AMOUNTS.annualInr.toLocaleString('en-IN')} per year). We do not lock features behind multiple confusing enterprise tiers.`,
     },
     {
-      q: 'How does PolymerHub help GATE XE-F aspirants?',
-      a: 'PolymerHub provides paper-specific preparation tailored strictly to GATE Engineering Sciences Paper F: official syllabus topic breakdown, mathematical derivations (Carothers equation, Flory-Huggins, rheology), daily numerical practice, and full 60-minute simulated CBT mock examinations with official negative marking (+1/+2, -0.33/-0.66).',
+      q: 'How does PolymerHub help GATE XE5 aspirants?',
+      a: 'PolymerHub provides paper-specific preparation tailored strictly to GATE XE5 (Polymer Science and Engineering): official syllabus topic breakdown, mathematical derivations (Carothers equation, Flory-Huggins, rheology), daily numerical practice, and full 60-minute simulated CBT mock examinations with official negative marking (+1/+2, -0.33/-0.66).',
     },
     {
       q: 'Does PolymerHub cover college and CIPET learning topics?',
-      a: 'Yes. The 19 subjects and 216 lessons align with curricula taught across CIPET centers (DPT, DPMT, PGD-PPT, B.Tech) and leading universities including ICT Mumbai, MIT-WPU Pune, Anna University, and HBTU Kanpur.',
+      a: `Yes. The ${PLATFORM_COUNTS.subjects} subjects and ${PLATFORM_COUNTS.lessons} lessons align with curricula taught across CIPET centers (DPT, DPMT, PGD-PPT, B.Tech) and leading universities including ICT Mumbai, MIT-WPU Pune, Anna University, and HBTU Kanpur.`,
     },
     {
       q: 'Are the lessons suitable for beginners?',
@@ -50,7 +51,7 @@ export default function FAQSection() {
     },
     {
       q: 'Does PolymerHub provide AI-assisted learning?',
-      a: 'Yes. The Polymer AI Copilot uses Retrieval-Augmented Generation (RAG) grounded strictly in our 216 lessons and 98 formulas. When you ask a technical question, it cites the exact lesson and mathematical formula rather than generating generic web hallucinations.',
+      a: `Yes. The Polymer AI Copilot uses Retrieval-Augmented Generation (RAG) grounded strictly in our ${PLATFORM_COUNTS.lessons} lessons and ${PLATFORM_COUNTS.canonicalFormulas} canonical formulas. When you ask a technical question, it cites the exact lesson and mathematical formula rather than generating generic web hallucinations.`,
     },
     {
       q: 'Is PolymerHub affiliated with any university or institute?',

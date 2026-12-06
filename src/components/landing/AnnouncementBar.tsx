@@ -17,7 +17,7 @@ export default function AnnouncementBar() {
             Launch Waitlist Live
           </span>
           <p className="font-sans text-[11px] sm:text-xs text-slate-700 truncate">
-            <strong className="font-semibold text-slate-900">Join India&apos;s Dedicated Polymer Engineering Platform:</strong> Exclusive Day-1 perks, GATE XE-F vault &amp; priority access.
+            <strong className="font-semibold text-slate-900">Join India&apos;s Dedicated Polymer Engineering Platform:</strong> Exclusive Day-1 perks, GATE XE5 vault &amp; priority access.
           </p>
         </div>
 

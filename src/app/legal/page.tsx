@@ -199,14 +199,14 @@ export default function LegalProvenancePage() {
           </ul>
         </section>
 
-        {/* Section 8: GATE XE-F Examination & Previous-Year Question Papers (PYQs) */}
+        {/* Section 8: GATE XE5 Examination & Previous-Year Question Papers (PYQs) */}
         <section className="bg-white border-2 border-slate-900 rounded-2xl p-6 sm:p-8 shadow-sm space-y-4">
           <h2 className="font-display text-xl sm:text-2xl font-black text-slate-900 flex items-center gap-2">
             <GraduationCap className="w-5 h-5 text-purple-600" />
-            <span className="text-blue-600 font-mono text-base">08.</span> GATE XE-F Non-Affiliation &amp; Previous-Year Papers Fair Dealing
+            <span className="text-blue-600 font-mono text-base">08.</span> GATE XE5 Non-Affiliation &amp; Previous-Year Papers Fair Dealing
           </h2>
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            PolymerHub publishes study materials, syllabi breakdowns, previous-year question papers (2016–2026), and simulated CBT mock exams for <strong>GATE Engineering Sciences Section F (Polymer Science &amp; Engineering)</strong>:
+            PolymerHub publishes study materials, syllabi breakdowns, previous-year question papers (2016–2026), and simulated CBT mock exams for <strong>GATE XE5 (Polymer Science and Engineering, formerly XE-F)</strong>:
           </p>
           <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs sm:text-sm text-slate-700 space-y-2">
             <p className="font-bold text-slate-900">Legal Provenance &amp; Institutional Separation:</p>

@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { PLATFORM_COUNTS } from '@/lib/config/platform-counts'
 import { GraduationCap, Trophy, Factory, ArrowRight, CheckCircle2 } from 'lucide-react'
 
 export default function AudienceCards() {
@@ -11,23 +12,23 @@ export default function AudienceCards() {
       iconColor: 'text-emerald-600',
       iconBg: 'bg-emerald-50 border-emerald-200',
       benefits: [
-        '19 Semester subjects & 216 structured university lessons',
+        `${PLATFORM_COUNTS.subjects} Semester subjects & ${PLATFORM_COUNTS.lessons} structured university lessons`,
         'Laboratory viva manuals, testing standards & 3D models',
-        'Master formula library with step-by-step derivations',
+        `${PLATFORM_COUNTS.canonicalFormulas} canonical formulas with step-by-step derivations`,
         'Student project ideas & technical career roadmaps',
       ],
       href: '/subjects',
       cta: 'Explore Student Resources',
     },
     {
-      title: 'GATE XE-F Aspirants',
+      title: 'GATE XE5 Aspirants',
       badge: 'Competitive Exam Focus',
       badgeColor: 'bg-purple-50 text-purple-800 border-purple-200',
       icon: Trophy,
       iconColor: 'text-purple-600',
       iconBg: 'bg-purple-50 border-purple-200',
       benefits: [
-        'Dedicated Engineering Sciences (Paper F) syllabus coverage',
+        'Dedicated GATE XE5 (Polymer Science and Engineering) syllabus coverage',
         'Daily morning numerical practice questions & formulas',
         'Timed 60-minute simulated CBT mock examination',
         'Dedicated peer study mastermind community on Telegram',
@@ -43,7 +44,7 @@ export default function AudienceCards() {
       iconColor: 'text-blue-600',
       iconBg: 'bg-blue-50 border-blue-200',
       benefits: [
-        '8 Shop-floor engineering calculators (tonnage, cooling, shrinkage)',
+        `${PLATFORM_COUNTS.industrialCalculators} Shop-floor engineering calculators (tonnage, cooling, shrinkage)`,
         'Rosato-grounded injection & extrusion defect troubleshooter',
         'Daily domestic polymer spot price benchmarks (PP, PE, PVC, PET)',
         'ASTM/ISO resin comparator & material property datasheets',

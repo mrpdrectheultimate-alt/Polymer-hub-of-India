@@ -37,17 +37,17 @@ export function SPECareerExplorer() {
         <div className="relative z-10 max-w-3xl space-y-3">
           <div className="flex items-center gap-2 flex-wrap">
             <span className="font-mono text-[9px] font-black uppercase px-2.5 py-0.5 bg-yellow-400 text-slate-950 border border-slate-900 rounded font-bold flex items-center gap-1">
-              <Award className="w-3 h-3" /> SPE Professional Pathways
+              <Award className="w-3 h-3" /> Industry Career Tracks
             </span>
             <span className="font-mono text-[9px] text-amber-300 font-bold uppercase">
-              Curriculum-to-Career Alignment
+              Polymer Engineering Pathways
             </span>
           </div>
           <h2 className="text-2xl sm:text-3xl font-black font-display uppercase tracking-tight">
-            🎓 SPE Industry Career Track Mapping
+            Career areas by industry division
           </h2>
           <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-            Aligned with the <strong>Society of Plastics Engineers (SPE)</strong> professional divisions. Master specific PolymerHub lessons, interactive simulations, and problem solvers to qualify for high-paying industry roles.
+            Career areas by industry division. Master specific PolymerHub lessons, interactive simulations, and problem solvers to qualify for high-paying industry roles.
           </p>
         </div>
       </div>

@@ -12,10 +12,9 @@ export default function LandingNavbar() {
     { label: 'Platform', href: '#why-polymerhub' },
     { label: 'Live Demo', href: '#interactive-demo' },
     { label: 'Ecosystem', href: '#ecosystem' },
-    { label: 'GATE XE-F', href: '#gate-xef' },
+    { label: 'GATE XE5', href: '#gate-xef' },
     { label: 'Comparison', href: '#comparison' },
     { label: 'Pricing', href: '#pricing' },
-    { label: 'Voices', href: '#testimonials' },
     { label: 'FAQ', href: '#faq' },
   ]
 

@@ -38,7 +38,7 @@ export default function Footer({ showTrustBar = false, theme = 'light' }: Footer
             </div>
             <div className={`flex items-center gap-2 ${isDark ? 'text-slate-200' : 'text-slate-900'}`}>
               <Layers className="w-4 h-4 text-amber-400" />
-              <span>ASTM &amp; ISO Standard Aligned</span>
+              <span>Virtual tests based on common ASTM/ISO methods</span>
             </div>
             <div className={`flex items-center gap-2 ${isDark ? 'text-slate-200' : 'text-slate-900'}`}>
               <CheckCircle2 className="w-4 h-4 text-blue-400" />
@@ -422,7 +422,7 @@ export default function Footer({ showTrustBar = false, theme = 'light' }: Footer
             <strong className={`${isDark ? 'text-slate-200' : 'text-slate-800'} font-semibold`}>Statutory Academic &amp; Legal Notice:</strong> PolymerHub of India (NextGen India) is an educational knowledge platform and engineering learning resource. All trademarks, brand names, ISBNs, patent numbers, standards designations (ASTM/ISO), and university titles referenced herein belong to their respective owners and are cited under fair dealing provisions of <strong className={isDark ? 'text-slate-300' : 'text-slate-700'}>Section 52 of the Indian Copyright Act 1957</strong> and <strong className={isDark ? 'text-slate-300' : 'text-slate-700'}>Section 79 of the Information Technology Act 2000</strong> for academic research, instruction, and educational indexing.
           </p>
           <p className={`text-[10px] font-mono ${isDark ? 'text-slate-400' : 'text-slate-400'}`}>
-            Compliant with DPDP Act 2023 &middot; Consumer Protection (E-Commerce) Rules 2020 &middot; Statutory Grievance Redressal: <a href="mailto:grievance@polymerhubofindia.com" className="text-blue-400 underline">grievance@polymerhubofindia.com</a> (Acknowledgment within 24h &middot; Resolution within 15d).
+            <Link href="/privacy" className="text-blue-400 underline">Privacy Policy</Link> &middot; <Link href="/terms" className="text-blue-400 underline">Terms of Service</Link> &middot; Statutory Grievance Redressal: <a href="mailto:grievance@polymerhubofindia.com" className="text-blue-400 underline">grievance@polymerhubofindia.com</a> (Acknowledgment within 24h &middot; Resolution within 15d).
           </p>
         </div>
 

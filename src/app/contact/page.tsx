@@ -5,7 +5,7 @@ import Footer from '@/components/Footer'
 
 export const metadata: Metadata = {
   title: 'Contact & Engineering Support Desk | PolymerHub India',
-  description: 'Reach our technical support desk, message the founder directly, or access statutory grievance redressal under the DPDP Act 2023.',
+  description: 'Reach our technical support desk, message the founder directly, or contact our grievance redressal desk.',
   openGraph: {
     title: 'Contact PolymerHub of India | Support & Founder Desk',
     description: 'Get support for lessons, calculators, institutional campus licenses, or grievance redressal.',
@@ -41,9 +41,9 @@ export default function ContactPage() {
     },
     {
       title: 'Statutory Grievance Redressal',
-      desc: 'Under DPDP Act 2023, IT Act 2000 (Section 79), and Consumer Protection Rules 2020. Statutory Redressal Officer.',
+      desc: 'Grievance redressal and privacy inquiries (privacy@polymerhubofindia.com). Statutory Redressal Officer.',
       email: 'grievance@polymerhubofindia.com',
-      badge: 'Legal & Compliance',
+      badge: 'Grievance Desk',
       sla: 'Acknowledgment in 24h · Resolution in 15d',
       color: 'purple',
     },

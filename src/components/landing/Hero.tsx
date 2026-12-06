@@ -2,7 +2,8 @@
 
 import Link from 'next/link'
 import WaitlistForm from './WaitlistForm'
-import { BookOpen, Calculator, Sparkles, MessageCircle, Trophy, TrendingUp, Atom, ArrowRight } from 'lucide-react'
+import { PLATFORM_COUNTS } from '@/lib/config/platform-counts'
+import { BookOpen, Calculator, Sparkles, MessageCircle, Trophy, Atom, ArrowRight, Wrench } from 'lucide-react'
 
 export default function Hero({ realSignupCount }: { realSignupCount?: number }) {
   return (
@@ -35,7 +36,7 @@ export default function Hero({ realSignupCount }: { realSignupCount?: number }) 
 
         {/* 3. Centered Subtitle */}
         <p className="text-base sm:text-lg md:text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed font-sans font-normal">
-          One connected digital platform for polymer science students, GATE XE-F aspirants, and plastics manufacturing engineers. 19 subjects, 216 curriculum lessons, shop-floor press solvers, and live petrochem intelligence.
+          One connected digital platform for polymer science students, GATE XE5 (Polymer Science and Engineering) aspirants, and plastics manufacturing engineers. {PLATFORM_COUNTS.subjects} subjects, {PLATFORM_COUNTS.lessons} curriculum lessons, shop-floor press solvers, and daily industry intelligence.
         </p>
 
         {/* 4. Pricing & Access Clarity Pill */}
@@ -98,20 +99,8 @@ export default function Hero({ realSignupCount }: { realSignupCount?: number }) 
                 <Trophy className="w-3.5 h-3.5" />
               </div>
               <div>
-                <div className="font-mono text-[9px] text-blue-700 font-bold uppercase">GATE XE-F Engine</div>
+                <div className="font-mono text-[9px] text-blue-700 font-bold uppercase">GATE XE5 Engine</div>
                 <div className="font-mono text-xs font-bold text-slate-900">Carothers Solved (p_c = 0.833)</div>
-              </div>
-            </div>
-          </div>
-
-          <div className="hidden sm:block absolute -bottom-5 -left-6 z-20 p-3 rounded-2xl bg-white/95 border-2 border-emerald-300/80 backdrop-blur-xl shadow-xl text-left transform rotate-1">
-            <div className="flex items-center gap-2">
-              <div className="w-6 h-6 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-xs border border-emerald-200">
-                <TrendingUp className="w-3.5 h-3.5" />
-              </div>
-              <div>
-                <div className="font-mono text-[9px] text-emerald-700 font-bold uppercase">Domestic Spot</div>
-                <div className="font-mono text-xs font-bold text-slate-900">Reliance PP: ₹101.20/kg (+0.4%)</div>
               </div>
             </div>
           </div>
@@ -195,26 +184,26 @@ export default function Hero({ realSignupCount }: { realSignupCount?: number }) 
                 </div>
               </div>
 
-              {/* Panel 3: Domestic Spot Benchmark */}
+              {/* Panel 3: Moulding Defect Diagnostic */}
               <div className="bg-white rounded-xl border border-slate-200 p-4 space-y-2 shadow-sm">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <div className="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center font-bold border border-emerald-200">
-                      <TrendingUp className="w-3.5 h-3.5" />
+                    <div className="w-7 h-7 rounded-lg bg-rose-50 text-rose-700 flex items-center justify-center font-bold border border-rose-200">
+                      <Wrench className="w-3.5 h-3.5" />
                     </div>
                     <div>
-                      <div className="font-mono text-[10px] text-emerald-700 font-bold uppercase">Spot Benchmark</div>
-                      <div className="font-display font-bold text-xs text-slate-900">Reliance PP Raffia</div>
+                      <div className="font-mono text-[10px] text-rose-700 font-bold uppercase">Diagnostics</div>
+                      <div className="font-display font-bold text-xs text-slate-900">Parting Line Flash</div>
                     </div>
                   </div>
-                  <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">
-                    +0.4% Firm
+                  <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-rose-100 text-rose-800 font-bold">
+                    24 Defects
                   </span>
                 </div>
                 <div className="p-2.5 bg-slate-50 rounded-lg border border-slate-200 font-mono text-[11px] text-slate-700 space-y-0.5">
-                  <div className="text-[10px] text-slate-500">Ex-Works Plant Gate:</div>
-                  <div className="font-bold text-slate-900 text-sm">₹100.80/kg</div>
-                  <div className="text-[10px] text-slate-500">Grade: H030SG &middot; Hazira</div>
+                  <div className="text-[10px] text-slate-500">Root Cause Check:</div>
+                  <div className="font-bold text-slate-900 text-xs">Clamp Force &lt; Cavity Force</div>
+                  <div className="text-[10px] text-slate-500">Verify parting vents &amp; tonnage</div>
                 </div>
               </div>
 
@@ -226,22 +215,22 @@ export default function Hero({ realSignupCount }: { realSignupCount?: number }) 
         {/* 8. Integrated Proof Strip at Base of Hero */}
         <div className="pt-8 border-t border-slate-200 flex flex-wrap items-center justify-center gap-6 sm:gap-10 text-xs sm:text-sm font-mono text-slate-600">
           <div className="flex items-center gap-2">
-            <span className="font-bold text-slate-950">216</span>
+            <span className="font-bold text-slate-950">{PLATFORM_COUNTS.lessons}</span>
             <span className="text-slate-500">Curriculum Lessons</span>
           </div>
           <span className="hidden sm:inline text-slate-300">&bull;</span>
           <div className="flex items-center gap-2">
-            <span className="font-bold text-slate-950">19</span>
+            <span className="font-bold text-slate-950">{PLATFORM_COUNTS.subjects}</span>
             <span className="text-slate-500">Academic Subjects</span>
           </div>
           <span className="hidden sm:inline text-slate-300">&bull;</span>
           <div className="flex items-center gap-2">
-            <span className="font-bold text-slate-950">8</span>
+            <span className="font-bold text-slate-950">{PLATFORM_COUNTS.industrialCalculators}</span>
             <span className="text-slate-500">Industrial Solvers</span>
           </div>
           <span className="hidden sm:inline text-slate-300">&bull;</span>
           <div className="flex items-center gap-2">
-            <span className="font-bold text-amber-700">GATE XE-F</span>
+            <span className="font-bold text-amber-700">GATE XE5</span>
             <span className="text-slate-500">CBT Workspace</span>
           </div>
         </div>

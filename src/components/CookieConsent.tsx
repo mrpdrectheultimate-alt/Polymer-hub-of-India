@@ -3,7 +3,7 @@
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
-import { ShieldCheck, Cookie, ChevronDown, ChevronUp, Check } from 'lucide-react'
+import { Cookie, ChevronDown, ChevronUp, Check } from 'lucide-react'
 
 export interface CookiePreferences {
   necessary: boolean
@@ -73,12 +73,9 @@ export default function CookieConsent() {
           <div>
             <div className="flex items-center gap-2">
               <h3 className="font-display font-black text-base text-white">Privacy &amp; Cookie Notice</h3>
-              <span className="inline-flex items-center gap-1 text-[9px] font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-2 py-0.5 rounded">
-                <ShieldCheck className="w-3 h-3" /> DPDP 2023
-              </span>
             </div>
             <p className="text-xs text-slate-300 leading-relaxed mt-1">
-              PolymerHub uses essential cookies and local tokens for secure sessions, waitlist queue position verification, and anonymous analytics under DPDP Act 2023.
+              PolymerHub uses essential cookies and local tokens for secure sessions, waitlist queue position verification, and anonymous analytics.
               <Link href="/privacy" className="text-blue-400 hover:underline ml-1 font-semibold">
                 Privacy Policy &rarr;
               </Link>

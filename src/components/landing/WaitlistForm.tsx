@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { ArrowRight, CheckCircle2, Sparkles, MessageCircle, Send, Loader2 } from 'lucide-react'
+import { PLATFORM_COUNTS } from '@/lib/config/platform-counts'
 
 interface WaitlistFormProps {
   source?: string
@@ -13,7 +14,7 @@ interface WaitlistFormProps {
 
 const PERSONAS = [
   { id: 'student', label: '🎓 Student (B.Tech / CIPET)' },
-  { id: 'gate', label: '🎯 GATE XE-F Aspirant' },
+  { id: 'gate', label: '🎯 GATE XE5 Aspirant' },
   { id: 'engineer', label: '🏭 Plant & Process Engineer' },
   { id: 'academician', label: '🔬 Academician / R&D' },
 ]
@@ -104,11 +105,11 @@ export default function WaitlistForm({
           </div>
           <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 flex items-center gap-2.5">
             <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0" />
-            <span className="font-medium">32 Interactive Formulas &amp; Sheet (PDF)</span>
+            <span className="font-medium">{PLATFORM_COUNTS.canonicalFormulas} Canonical Formulas &amp; Sheet (PDF)</span>
           </div>
           <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 flex items-center gap-2.5">
             <CheckCircle2 className="w-4 h-4 text-purple-600 shrink-0" />
-            <span className="font-medium">Early Access to GATE XE-F CBT Engine</span>
+            <span className="font-medium">Early Access to GATE XE5 CBT Engine</span>
           </div>
         </div>
 
@@ -210,7 +211,7 @@ export default function WaitlistForm({
       <div className={`flex flex-wrap items-center gap-3 text-xs font-mono text-slate-500 px-1 ${centered ? 'justify-center' : ''}`}>
         <span className="flex items-center gap-1.5 text-emerald-700 font-semibold">
           <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-          {typeof realSignupCount === 'number'
+          {typeof realSignupCount === 'number' && realSignupCount >= 1
             ? `${realSignupCount} registered signups · Priority access open`
             : 'Priority access queue open'}
         </span>

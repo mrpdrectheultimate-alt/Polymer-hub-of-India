@@ -1,8 +1,8 @@
 import { getAdminClient } from '@/lib/supabase/admin'
 import { ADMIN_EMAILS } from '@/lib/admin'
 
-// Verified non-admin real user signups baseline (used strictly as offline-build fallback)
-const VERIFIED_BASELINE_SIGNUPS = 15
+// Offline/error build fallback is 0 so the UI hides signup counters when live Supabase data is unavailable.
+const VERIFIED_BASELINE_SIGNUPS = 0
 
 /**
  * Fetches verified, non-admin real user signup count directly from Supabase.

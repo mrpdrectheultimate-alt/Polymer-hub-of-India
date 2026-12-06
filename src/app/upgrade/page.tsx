@@ -64,7 +64,7 @@ const PREMIUM_BENEFITS = [
   },
   {
     icon: Zap,
-    title: 'GATE XE-F Mock Simulator',
+    title: 'GATE XE5 Mock Simulator',
     desc: 'Timed computer-based test platform with negative marking & rankings.'
   }
 ]
