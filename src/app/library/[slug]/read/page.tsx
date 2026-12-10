@@ -16,7 +16,7 @@ import 'katex/dist/katex.min.css'
 import { ReaderControls } from '@/components/ReaderControls'
 import { GlossaryPopover } from '@/components/GlossaryPopover'
 import { BOOK_IMAGES } from '@/lib/book_images'
-import { getBookBySlug } from '@/lib/library_data'
+import { getBookBySlug, HIDDEN_LIBRARY_SLUGS } from '@/lib/library_data'
 import TechnicalMarkdownRenderer, { sanitizeLatex } from '@/components/TechnicalMarkdownRenderer'
 
 interface Book {
@@ -114,6 +114,10 @@ export default function ReadingRoomPage() {
   // 2. Load Book Profile
   useEffect(() => {
     async function loadBook() {
+      if (HIDDEN_LIBRARY_SLUGS.has(slug as string)) {
+        setLoading(false)
+        return
+      }
       const fallbackBook = getBookBySlug(slug as string)
 
       try {
@@ -182,14 +186,14 @@ export default function ReadingRoomPage() {
 
       if (isClassD) {
         // Class D: Zero AI filler text. Display clean External Reference Card markdown.
-        content = `# 🛡️ External Reference Catalog Card: ${book.title}\n*By ${book.authors}* — Published by ${book.publisher || 'Publisher'} (${book.publication_year || 'Academic Edition'})\n\n---\n\n> [!IMPORTANT]\n> **Class D Legal Classification Notice**\n> Full copyright and proprietary text rights for this commercial textbook belong strictly to the original authors and publisher (${book.publisher || 'Taylor & Francis / Wiley / Springer'}).\n> PolymerHub provides bibliographic indexing, ISBN (${book.isbn || 'N/A'}) and DOI (${book.doi || 'N/A'}) cataloging, and Table of Contents referencing for university coursework citation.\n> **Zero unauthorized AI-generated filler or copied body text is stored or displayed.**\n\n---\n\n## 🛒 Official Purchase & University Library Access\n\n* 👉 **[Buy Official Edition (${book.publisher || 'Publisher'})](${book.purchase_url || '#'})**\n* 🏛️ **[Search WorldCat Global University Library System](${book.worldcat_url || 'https://www.worldcat.org'})**\n* 📖 **[Find Title in Open Library Catalog](${book.openlibrary_url || 'https://openlibrary.org'})**\n\n---\n\n## 📚 Unabridged Table of Contents Reference\n\n${book.toc.map((t, idx) => `* **Module ${idx + 1}:** ${t.title}`).join('\n')}\n`
+        content = `# 🛡️ External Reference Catalog Card: ${book.title}\n*By ${book.authors}* — Published by ${book.publisher || 'Publisher'} (${book.publication_year || 'Academic Edition'})\n\n---\n\n> [!IMPORTANT]\n> **Class D Catalog Reference Notice**\n> Full copyright and proprietary text rights for this commercial textbook belong strictly to the original authors and publisher (${book.publisher || 'Taylor & Francis / Wiley / Springer'}).\n> PolymerHub provides bibliographic indexing, ISBN (${book.isbn || 'N/A'}) and DOI (${book.doi || 'N/A'}) cataloging, and Table of Contents referencing for university coursework citation.\n> **Zero unauthorized AI-generated filler or copied body text is stored or displayed.**\n\n---\n\n## 🛒 Official Purchase & University Library Access\n\n* 👉 **[Buy Official Edition (${book.publisher || 'Publisher'})](${book.purchase_url || '#'})**\n* 🏛️ **[Search WorldCat Global University Library System](${book.worldcat_url || 'https://www.worldcat.org'})**\n* 📖 **[Find Title in Open Library Catalog](${book.openlibrary_url || 'https://openlibrary.org'})**\n\n---\n\n## 📚 Unabridged Table of Contents Reference\n\n${book.toc.map((t, idx) => `* **Module ${idx + 1}:** ${t.title}`).join('\n')}\n`
       } else {
         content = book.chapters?.[currentChapterId] || fallbackBook?.chapters?.[currentChapterId] || ''
         
         if (!content && isClassB) {
           const matchingToc = book.toc.find(t => t.id === currentChapterId)
-          const chapterTitle = matchingToc ? matchingToc.title : `Chapter ${currentChapterId}`
-          content = `# 🟢 Open Access Reference: ${chapterTitle}\n*From "${book.title}" by ${book.authors}*\n\n---\n\n## 📄 Official Open Access Document\n> [!NOTE]\n> This title is classified under **Class B (Open Access / Public Domain)**. Access the complete official publication directly:\n> \n> 👉 **[Download / Read Full Official Publication (${book.file_url || '#'})](${book.file_url || '#'})**\n`
+          const chapterTitle = matchingToc ? matchingToc.title : `Reference Section ${currentChapterId}`
+          content = `# 📄 External Agency Reference: ${chapterTitle}\n*From "${book.title}" by ${book.authors}*\n\n---\n\n> [!NOTE]\n> External agency reference entry (source document number and PDF link pending primary verification).\n${book.file_url ? `\n👉 **[Open PDF (external) (${book.file_url})](${book.file_url})**\n` : ''}`
         }
       }
 

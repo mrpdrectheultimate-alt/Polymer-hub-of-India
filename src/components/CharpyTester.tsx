@@ -199,7 +199,7 @@ export function CharpyTester({ onComplete }: { onComplete?: () => void }) {
           <div className="p-4 rounded-2xl bg-purple-50/80 border border-purple-200 space-y-3 animate-in fade-in-50">
             <div className="flex items-center gap-1.5 text-xs font-mono font-bold text-purple-900">
               <Award className="w-4 h-4 text-purple-700" />
-              <span>OFFICIAL ASTM D6110 CHARPY IMPACT CERTIFICATE</span>
+              <span>SIMULATED ASTM D6110 CHARPY IMPACT SUMMARY (TRAINING ONLY)</span>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-center">

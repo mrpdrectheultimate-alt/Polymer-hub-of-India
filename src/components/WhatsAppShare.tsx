@@ -195,17 +195,16 @@ export function LessonShareBar({
   }
 
   return (
-    <div className="border-t-4 border-ink mt-8 pt-5">
-      <div className="flex items-center justify-between flex-wrap gap-3">
-        <div>
-          <div className="font-mono text-[9px] font-bold text-ink/40 uppercase tracking-widest mb-0.5">
-            Found this useful?
-          </div>
-          <div className="font-display text-base font-black text-ink">
-            Share with your batch
-          </div>
+    <div className="w-full flex items-center justify-between flex-wrap gap-3">
+      <div>
+        <div className="font-mono text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-0.5">
+          Found this useful?
         </div>
-        <div className="flex items-center gap-2">
+        <div className="font-display text-sm font-bold text-slate-900">
+          Share with your batch
+        </div>
+      </div>
+      <div className="flex items-center gap-2">
           {/* WhatsApp */}
           <a
             href={whatsappUrl}
@@ -226,7 +225,6 @@ export function LessonShareBar({
             {copied ? <Check className="w-3.5 h-3.5 text-green" /> : <Link2 className="w-3.5 h-3.5" />}
             {copied ? 'Copied!' : 'Copy Link'}
           </button>
-        </div>
       </div>
     </div>
   )

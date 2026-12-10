@@ -80,7 +80,7 @@ const LOCAL_MODELS: LocalModel[] = [
   { id: 'p20', name: 'PMMA Optical Lens',             category: 'Product', description: 'Precision-moulded PMMA convex lens for LED street lights.',                         model_type: 'product_lens' },
   { id: 'p21', name: 'PVC Electrical Conduit',       category: 'Product', description: '20 mm rigid PVC electrical conduit - IS 9537 Part 3.',                              model_type: 'product_conduit' },
   { id: 'p22', name: 'PP Disposable Syringe',        category: 'Product', description: '5 ml medical-grade PP syringe with latex-free plunger tip.',                         model_type: 'product_syringe' },
-  { id: 'p23', name: 'HDPE Jerry Can',               category: 'Product', description: '20-litre blow-moulded HDPE fuel can; UN-certified.',                                 model_type: 'product_jerrycan' },
+  { id: 'p23', name: 'HDPE Jerry Can',               category: 'Product', description: '20-litre blow-moulded HDPE industrial container.',                                   model_type: 'product_jerrycan' },
   { id: 'p24', name: 'ABS Helmet Shell',             category: 'Product', description: 'Single-piece ABS motorcycle helmet outer shell - IS 4151.',                          model_type: 'product_helmet' },
   { id: 'p25', name: 'PET Preform',                 category: 'Product', description: '28 g PET preform for 600 ml water bottle stretch-blow moulding.',                     model_type: 'product_preform' },
   { id: 'p26', name: 'PP Geo-textile Fabric',       category: 'Product', description: 'Non-woven spunbond PP fabric 200 g/m2 for road stabilisation.',                      model_type: 'product_geotextile' },
@@ -373,7 +373,7 @@ function MaterialRow({ material, expanded, onToggle, isUserPremium }: {
                 <Crown className="w-3 h-3 text-amber-600" /> Specialty High-Performance Resin
               </span>
             </div>
-            <p className="font-sans text-xs text-slate-500 mt-0.5">Specialized aerospace &amp; medical engineering polymer with verified ASTM TDS data</p>
+            <p className="font-sans text-xs text-slate-500 mt-0.5">Specialized aerospace &amp; medical engineering polymer with typical ASTM literature values</p>
           </div>
         </div>
         <Link
@@ -626,17 +626,6 @@ export default function MaterialsPage() {
             <span>Specs Database ({materials.length})</span>
           </button>
 
-          <button
-            onClick={() => setViewMode('commercial')}
-            className={`font-mono text-xs font-bold px-4 py-2.5 rounded-xl transition-all flex items-center gap-2 cursor-pointer shadow-xs ${
-              viewMode === 'commercial'
-                ? 'bg-[#2563EB] text-white shadow-md shadow-blue-600/20'
-                : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'
-            }`}
-          >
-            <Scale className="w-4 h-4" />
-            <span>Commercial Grades (TDS)</span>
-          </button>
         </div>
 
         {/* ─── 3D MODELS GRID VIEW (3D LEARNING LAB) ─── */}
@@ -832,12 +821,7 @@ export default function MaterialsPage() {
           </>
         )}
 
-        {/* ─── COMMERCIAL GRADE COMPARATOR VIEW ─── */}
-        {viewMode === 'commercial' && (
-          <div className="pt-2">
-            <CommercialGradeComparator />
-          </div>
-        )}
+        {/* Commercial grade comparator hidden until primary TDS datasheets are checked */}
 
       </div>
 

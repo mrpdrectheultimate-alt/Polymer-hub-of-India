@@ -35,17 +35,10 @@ const SUBJECT_FILTERS = [
   { slug: 'sustainable-plastics', label: 'Sustainability' },
 ]
 
-const LEGAL_CLASS_FILTERS = [
-  { id: 'all', label: 'All Books (40)' },
-  { id: 'Class A', label: '⭐ Class A: PolymerHub Originals (5)' },
-  { id: 'Class B', label: '🟢 Class B: Open Access / PDF (6)' },
-  { id: 'Class D', label: '📘 Class D: External Reference Cards (29)' },
-]
-
 const STATS = [
-  { value: '40', label: 'Curated Volumes', icon: BookOpen },
-  { value: '4 Classes', label: 'Strict Legal Classification', icon: ShieldCheck },
-  { value: '100%', label: 'Legally Audited & Partitioned', icon: Award },
+  { value: String(ALL_LIBRARY_BOOKS.length), label: 'Curated Volumes', icon: BookOpen },
+  { value: '2 Categories', label: 'Catalog Classification', icon: ShieldCheck },
+  { value: 'Open Index', label: 'Originals & External Catalog', icon: Award },
   { value: '5 Deep Guides', label: 'Full Interactive Books', icon: GraduationCap },
 ]
 
@@ -81,6 +74,13 @@ export default function DigitalLibraryPage() {
   const classBCount = useMemo(() => books.filter((b) => b.legal_class === 'Class B').length, [books])
   const classDCount = useMemo(() => books.filter((b) => b.legal_class === 'Class D').length, [books])
 
+  const legalClassFilters = useMemo(() => [
+    { id: 'all', label: `All Books (${books.length})` },
+    { id: 'Class A', label: `⭐ Class A: PolymerHub Originals (${classACount})` },
+    ...(classBCount > 0 ? [{ id: 'Class B', label: `🟢 Class B: External PDFs (${classBCount})` }] : []),
+    { id: 'Class D', label: `📘 Class D: External Reference Cards (${classDCount})` },
+  ], [books.length, classACount, classBCount, classDCount])
+
   return (
     <div className="min-h-screen bg-[#FAF8F5] text-slate-900 flex flex-col font-sans">
       
@@ -95,7 +95,7 @@ export default function DigitalLibraryPage() {
 
         <div className="max-w-6xl mx-auto space-y-6 relative z-10">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-300 font-mono text-xs font-bold uppercase tracking-wider shadow-sm">
-            <BookMarked className="w-4 h-4 text-amber-400" /> PolymerHub Digital Library &middot; 3-Tier Visual System
+            <BookMarked className="w-4 h-4 text-amber-400" /> PolymerHub Library &middot; Catalog Overview
           </div>
 
           <h1 className="font-display font-black text-3xl md:text-5xl text-white tracking-tight leading-tight uppercase">
@@ -106,7 +106,7 @@ export default function DigitalLibraryPage() {
           </h1>
 
           <p className="text-sm md:text-base text-slate-300 max-w-3xl leading-relaxed font-light">
-            Partitioned into <strong className="text-purple-300 font-semibold">Class A Originals</strong>, <strong className="text-emerald-300 font-semibold">Class B Open Access PDFs</strong>, and <strong className="text-sky-300 font-semibold">Class D Reference Cards</strong> for complete legal compliance and academic transparency.
+            Partitioned into <strong className="text-purple-300 font-semibold">Class A Originals</strong> and <strong className="text-sky-300 font-semibold">Class D Reference Cards</strong> for complete academic transparency.
           </p>
 
           {/* Quick Metrics Bar — Glassmorphic Dark Cards */}
@@ -133,21 +133,23 @@ export default function DigitalLibraryPage() {
         <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-[#FF9933] via-white to-[#138808]" />
       </section>
 
-      {/* ── 2. LEGAL PARTITIONING EXPLANATION BANNER ── */}
+      {/* ── 2. CATALOG CLASSIFICATION BANNER ── */}
       <section className="bg-slate-100/80 border-b border-slate-200 py-3.5 px-4 md:px-8">
         <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-4 text-xs font-mono">
           <div className="flex items-center gap-2 text-slate-700">
             <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-            <span>4-Class Legal Partitioning System Active:</span>
+            <span>Library Catalog Categories:</span>
           </div>
 
           <div className="flex items-center gap-3 flex-wrap text-[11px]">
             <span className="px-2.5 py-0.5 rounded bg-purple-100 text-purple-900 border border-purple-300 font-bold">
               Class A: Originals ({classACount})
             </span>
-            <span className="px-2.5 py-0.5 rounded bg-emerald-100 text-emerald-900 border border-emerald-300 font-bold">
-              Class B: Open Access ({classBCount})
-            </span>
+            {classBCount > 0 && (
+              <span className="px-2.5 py-0.5 rounded bg-emerald-100 text-emerald-900 border border-emerald-300 font-bold">
+                Class B: External PDFs ({classBCount})
+              </span>
+            )}
             <span className="px-2.5 py-0.5 rounded bg-blue-100 text-blue-900 border border-blue-300 font-bold">
               Class D: Reference Cards ({classDCount})
             </span>
@@ -174,9 +176,9 @@ export default function DigitalLibraryPage() {
               />
             </div>
 
-            {/* Legal Class Filter Buttons */}
+            {/* Catalog Category Filter Buttons */}
             <div className="flex items-center gap-1.5 overflow-x-auto w-full md:w-auto whitespace-nowrap mobile-touch-scroll">
-              {LEGAL_CLASS_FILTERS.map((f) => (
+              {legalClassFilters.map((f) => (
                 <button
                   key={f.id}
                   onClick={() => setSelectedLegalClass(f.id)}
@@ -264,7 +266,7 @@ export default function DigitalLibraryPage() {
                     {/* Book Text Details */}
                     <div className="p-5 space-y-3">
                       <div className="flex items-center justify-between text-[10px] font-mono text-slate-500">
-                        <span>{book.publisher || 'PolymerHub Academic'} &middot; {book.publication_year || 2026}</span>
+                        <span>{book.publisher || 'PolymerHub Library'} &middot; {book.publication_year || 2026}</span>
                         <span className="font-bold text-[#2563EB]">{book.difficulty}</span>
                       </div>
 
@@ -304,12 +306,12 @@ export default function DigitalLibraryPage() {
                       </Link>
                     )}
 
-                    {isClassB && (
+                    {isClassB && book.file_url && (
                       <Link
                         href={`/library/${book.slug}`}
                         className="inline-flex items-center gap-1 font-mono text-[10px] font-bold bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 rounded-lg transition-colors shadow-2xs"
                       >
-                        Read Open PDF <Download className="w-3 h-3" />
+                        Open PDF (external) <Download className="w-3 h-3" />
                       </Link>
                     )}
 

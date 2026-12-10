@@ -49,23 +49,23 @@ export async function POST(req: NextRequest) {
       // ── Check + enforce logged-in user query limit ───────────────────────────
       const { data: profile } = await supabase
         .from('profiles')
-        .select('ai_queries_today, ai_queries_reset_at, subscription_status')
+        .select('queries_used, queries_reset_at, total_ai_queries, subscription_status')
         .eq('id', user.id)
         .single()
 
       isPremium = profile?.subscription_status === 'premium' || profile?.subscription_status === 'active'
-      userQueriesToday = profile?.ai_queries_today ?? 0
+      userQueriesToday = profile?.queries_used ?? 0
 
       if (!isPremium) {
         const now = new Date()
-        const resetAt = profile?.ai_queries_reset_at ? new Date(profile.ai_queries_reset_at) : null
+        const resetAt = profile?.queries_reset_at ? new Date(profile.queries_reset_at) : null
         const needsReset = !resetAt || now.toDateString() !== resetAt.toDateString()
 
         if (needsReset) {
           userQueriesToday = 0
           await supabase.from('profiles').update({
-            ai_queries_today: 0,
-            ai_queries_reset_at: now.toISOString(),
+            queries_used: 0,
+            queries_reset_at: now.toISOString(),
           }).eq('id', user.id)
         } else if (userQueriesToday >= 15) {
           return NextResponse.json(
@@ -247,7 +247,7 @@ ${context ? `\nRELEVANT CURRICULUM CONTEXT:\n${context}` : ''}`
     if (!answer) {
       if (sources.length > 0 && context) {
         answer = `### 🎓 Technical Briefing: Polymer Engineering Analysis\n\n` +
-          `Based on the verified curriculum from **${sources.map(s => s.title).join(' & ')}**:\n\n` +
+          `Based on curriculum material from **${sources.map(s => s.title).join(' & ')}**:\n\n` +
           `${context.replace(/\[From.*?\]\n?/g, '').slice(0, 1200).trim()}...\n\n` +
           `#### ⚙️ Practical Industrial Principles & Best Practices:\n` +
           `- **Material Behavior & Rheology**: Ensure temperature control adheres to recommended melt temperature profiles and shear rate limits.\n` +
@@ -267,7 +267,7 @@ ${context ? `\nRELEVANT CURRICULUM CONTEXT:\n${context}` : ''}`
     if (user && !isPremium) {
       try {
         await supabase.from('profiles')
-          .update({ ai_queries_today: userQueriesToday + 1 })
+          .update({ queries_used: userQueriesToday + 1 })
           .eq('id', user.id)
       } catch (profileErr) {
         console.warn('Profile query count update skipped:', profileErr)

@@ -259,7 +259,7 @@ function LoginContent({ initialMode }: LoginPageProps) {
               {authMode === 'forgot'
                 ? 'Enter your registered email address and we will dispatch a password recovery link.'
                 : authMode === 'login' 
-                ? 'Sign in to access accredited lessons, simulators, and AI copilot.' 
+                ? 'Sign in to access polymer lessons, simulators, and AI copilot.' 
                 : 'Create your free engineering account to unlock all syllabus modules & tools.'}
             </p>
           </div>
@@ -536,10 +536,10 @@ function LoginContent({ initialMode }: LoginPageProps) {
         {/* ===== Compliance & Trust Strip Box ===== */}
         <div className="mt-5 bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
           <div className="grid grid-cols-2 gap-y-2.5 gap-x-4 text-xs font-mono text-slate-900">
-            <div className="flex items-center gap-2 font-medium">
+            <Link href="/privacy" className="flex items-center gap-2 font-medium hover:text-[#2563EB] transition-colors">
               <Shield className="w-4 h-4 text-emerald-600 shrink-0" />
-              <span>Privacy-First Architecture</span>
-            </div>
+              <span>Privacy Policy</span>
+            </Link>
             <div className="flex items-center gap-2 font-medium">
               <BookOpen className="w-4 h-4 text-[#2563EB] shrink-0" />
               <span>19 Subjects &middot; 216 Lessons</span>

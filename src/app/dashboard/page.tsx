@@ -40,7 +40,8 @@ type Profile = {
   education_level: string | null
   target_path: string | null
   subscription_status: string | null
-  ai_queries_today: number | null
+  ai_queries_today?: number | null
+  queries_used?: number | null
   xp_points: number
   current_streak: number
   longest_streak: number
@@ -244,7 +245,7 @@ export default function DashboardPage() {
   const quizzesPassed = quizzesPassedCount
   const allScores = subjectStats.filter(s => s.avgScore !== null).map(s => s.avgScore!)
   const avgScore = allScores.length > 0 ? Math.round(allScores.reduce((a, b) => a + b, 0) / allScores.length) : null
-  const aiQueriesLeft = Math.max(0, 10 - (profile.ai_queries_today ?? 0))
+  const aiQueriesLeft = Math.max(0, 15 - (profile.queries_used ?? profile.ai_queries_today ?? 0))
 
   return (
     <div className="min-h-screen bg-slate-50 pb-16">
@@ -342,7 +343,7 @@ export default function DashboardPage() {
                     Start Polymer Chemistry &amp; Synthesis
                   </h2>
                   <p className="text-xs text-slate-600 font-sans leading-relaxed">
-                    Begin Lesson 1 of 19 accredited subjects. Explore step-growth kinetics, molecular weight distribution, and Ziegler-Natta catalysis.
+                    Begin Lesson 1 of 19 core subjects. Explore step-growth kinetics, molecular weight distribution, and Ziegler-Natta catalysis.
                   </p>
                 </div>
                 <Link
@@ -410,9 +411,9 @@ export default function DashboardPage() {
                     <Sparkles className="w-6 h-6 text-[#F59E0B]" />
                   </div>
                   <div>
-                    <span className="text-[10px] font-mono uppercase text-[#2563EB] font-bold tracking-wider">Adaptive Exam Engine</span>
-                    <h3 className="text-base font-bold text-slate-900 font-display">Generate Custom GATE &amp; College Mock Exams</h3>
-                    <p className="text-xs text-slate-500 font-sans mt-0.5">Instant difficulty tuning and technical step derivations.</p>
+                    <span className="text-[10px] font-mono uppercase text-[#2563EB] font-bold tracking-wider">AI Practice Question Generator</span>
+                    <h3 className="text-base font-bold text-slate-900 font-display">Generate Custom Practice MCQs</h3>
+                    <p className="text-xs text-slate-500 font-sans mt-0.5">AI-generated questions (not yet expert-reviewed — verify answers against your textbook).</p>
                   </div>
                 </div>
                 <Link
@@ -433,8 +434,8 @@ export default function DashboardPage() {
                       Daily Technical Challenge
                     </span>
                   </div>
-                  <span className="text-[11px] font-mono text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">
-                    +15 XP Reward
+                  <span className="text-[11px] font-mono text-slate-600 font-bold bg-slate-100 px-2 py-0.5 rounded-md border border-slate-200">
+                    Warm-up Problem
                   </span>
                 </div>
 
@@ -446,7 +447,7 @@ export default function DashboardPage() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
                     {[
                       { id: 0, text: '148 Tonnes' },
-                      { id: 1, text: '184 Tonnes (Correct: F = A × P × S / 1000)' },
+                      { id: 1, text: '188 Tonnes' },
                       { id: 2, text: '210 Tonnes' },
                       { id: 3, text: '92 Tonnes' },
                     ].map((opt) => {
@@ -484,7 +485,7 @@ export default function DashboardPage() {
                         {dailyAnswer === 1 ? '✅ Correct derivation!' : '💡 Formula Derivation:'}
                       </p>
                       <p className="text-slate-600 leading-relaxed font-mono text-[11px]">
-                        Clamping Force (Tons) = (Projected Area cm² × Cavity Pressure bar × 1.15) / 1000 = (320 × 500 × 1.15) / 1000 = 184 Tonnes.
+                        Using SI units and 1 tf = 9.81 kN: Force = (320 cm² × 500 bar) / 100 = 1,600 kN. With 1.15 safety factor = 1,840 kN. Dividing by 9.81 kN/tf gives 187.6 tf ≈ 188 Tonnes.
                       </p>
                     </div>
                   )}
@@ -605,7 +606,7 @@ export default function DashboardPage() {
 
                 {badges.length === 0 ? (
                   <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-center text-xs font-mono text-slate-500">
-                    Complete lessons and quizzes to unlock accredited badges.
+                    Complete lessons and quizzes to unlock progress badges.
                   </div>
                 ) : (
                   <div className="grid grid-cols-2 gap-2.5">

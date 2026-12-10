@@ -315,7 +315,7 @@ function IndustryEventCard({
           >
             <CheckCircle size={12} className="text-emerald-600 shrink-0" /> Source: {event.sourceName.split('/')[0].trim()}
           </a>
-          <span className="shrink-0 text-slate-500">Verified: {event.lastVerified}</span>
+          <span className="shrink-0 text-slate-500">Last updated: {event.lastVerified}</span>
         </div>
 
         <div className="flex items-center gap-2">
@@ -653,7 +653,7 @@ function MentorCard({
         <div className="pt-4 border-t-2 border-amber-200 space-y-4 animate-in fade-in duration-200 bg-amber-50/40 p-5 rounded-2xl border">
           <div className="flex items-center justify-between">
             <div className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-amber-900 uppercase">
-              <Star size={14} className="text-amber-500 fill-amber-500" /> Verified Mentor Guidance Form
+              <Star size={14} className="text-amber-500 fill-amber-500" /> Mentor Guidance Request Form
             </div>
             <button
               type="button"
@@ -1028,13 +1028,13 @@ export default function CommunityPage() {
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b-2 border-slate-200">
               <div>
                 <div className="inline-flex items-center gap-2 font-mono text-xs font-bold text-emerald-800 bg-emerald-50 px-3 py-1 rounded-full uppercase tracking-wider border border-emerald-300 mb-2 shadow-xs">
-                  <CheckCircle size={13} className="text-emerald-600" /> Verified Industry Calendar &middot; Real-Time Dynamic Scheduling (Nov 2026)
+                  <CheckCircle size={13} className="text-emerald-600" /> Industry calendar &middot; Upcoming Expos (2026–2027)
                 </div>
                 <h2 className="font-display text-2xl sm:text-3xl font-black text-slate-900">
                   Plastics &amp; Polymer Industry Exhibitions (2026 – 2027)
                 </h2>
                 <p className="text-slate-600 text-xs sm:text-sm mt-1 max-w-2xl leading-relaxed font-light">
-                  Hand-curated, verifiable events from official organizers (AIPMA, AIRIA, TAPMA, IPF, PMMAI, GSPMA). Includes direct source URLs, verified dates, and 1-click Google Calendar integration.
+                  Hand-curated events from official organizers (AIPMA, AIRIA, TAPMA, IPF, PMMAI, GSPMA), with direct organizer links and 1-click Google Calendar integration.
                 </p>
               </div>
 
@@ -1157,7 +1157,7 @@ export default function CommunityPage() {
                 Industry Mentorship Directory
               </h2>
               <p className="text-slate-600 text-xs sm:text-sm mt-1 font-light">
-                1-on-1 guidance from verified, consenting polymer engineering practitioners and faculty.
+                1-on-1 guidance from consenting polymer engineering practitioners and faculty.
               </p>
             </div>
 

@@ -281,7 +281,7 @@ export default function CalculatorsPage() {
             >
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0284C7]/20 border border-[#0284C7]/40 text-[#38BDF8] text-xs font-mono font-bold tracking-wider uppercase shadow-sm">
                 <Gauge className="h-3.5 w-3.5" />
-                ASTM &middot; ISO Verified Engineering Calculators
+                Engineering calculators based on standard formulae
               </div>
 
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white leading-[1.15] pb-1 tracking-tight">
@@ -378,7 +378,7 @@ export default function CalculatorsPage() {
           </div>
 
           <div className="text-[11px] font-mono text-emerald-700 font-bold bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200 shrink-0">
-            ✓ Formula Engines Verified
+            Standard Engineering Formulae
           </div>
         </div>
       </section>
@@ -635,7 +635,7 @@ function LockedCalculatorCard({ meta }: { meta: CalculatorMeta }) {
 
       <div className="flex items-center gap-2 text-[11px] font-mono text-slate-400 pt-2 border-t border-white/10">
         <span className="w-2 h-2 rounded-full bg-emerald-400" />
-        <span>Free Tools Available: Clamping Force, Shrinkage Sizing, and Cycle Time are 100% Free Forever.</span>
+        <span>Free Tools Available: Clamping Force, Shrinkage Sizing, and Cycle Time are open on the Free tier.</span>
       </div>
     </div>
   )
@@ -971,7 +971,7 @@ function TonnageEngine({ onSave, onCopy }: {
               <Check className="h-3.5 w-3.5 shrink-0" /> Uniform cavity pressure distribution across parting plane.
             </p>
             <p className="flex items-center gap-1.5 text-emerald-700">
-              <Check className="h-3.5 w-3.5 shrink-0" /> Machine platen parallelism verified to SPI Class 1.
+              <Check className="h-3.5 w-3.5 shrink-0" /> Check platen parallelism against the machine maker&apos;s spec.
             </p>
             <p className="flex items-center gap-1.5 text-slate-500">
               <Info className="h-3.5 w-3.5 shrink-0" /> For hot runners, add runner manifold projected area.

@@ -28,7 +28,7 @@ export async function POST(request: Request) {
       supabase.from('quiz_questions').select('*').eq('quiz_id', quizId)
     ])
 
-    if (quizError || !quiz) {
+    if (quizError || !quiz || !quiz.is_published) {
       return NextResponse.json({ error: 'Quiz not found' }, { status: 404 })
     }
     if (qError || !questions || questions.length === 0) {

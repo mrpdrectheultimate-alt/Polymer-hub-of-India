@@ -1,6 +1,7 @@
 // src/app/refund/page.tsx — Enterprise Cancellation, Refund & Digital Delivery Policy
 import Link from 'next/link'
 import { ShieldCheck, ArrowLeft, RefreshCw, Clock, CheckCircle2, AlertCircle, CreditCard, Mail, Sparkles, HelpCircle } from 'lucide-react'
+import { LEGAL_PREMIUM_SUMMARY } from '@/lib/config/premium-features'
 
 export const metadata = {
   title: 'Cancellation, Refund & Digital Delivery Policy | PolymerHub',
@@ -74,7 +75,7 @@ export default function RefundPolicyPage() {
             </li>
             <li className="flex items-start gap-2">
               <CheckCircle2 className="w-4 h-4 text-emerald-600 mt-0.5 flex-shrink-0" />
-              <span><strong>Accessible Features:</strong> Instant access to unlimited AI Polymer Copilot queries, downloadable offline PDF study packs, interactive simulator calculators, and verified completion certificates.</span>
+              <span><strong>Accessible Features:</strong> {LEGAL_PREMIUM_SUMMARY}</span>
             </li>
             <li className="flex items-start gap-2">
               <CheckCircle2 className="w-4 h-4 text-emerald-600 mt-0.5 flex-shrink-0" />

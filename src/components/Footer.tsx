@@ -28,10 +28,10 @@ export default function Footer({ showTrustBar = false, theme = 'light' }: Footer
       {showTrustBar && (
         <div className={`${isDark ? 'bg-[#0B101D] border-slate-800 text-slate-300' : 'bg-slate-50 border-slate-200 text-slate-900'} border-b py-3.5 px-4 sm:px-6`}>
           <div className="max-w-7xl 2xl:max-w-[1600px] 3xl:max-w-[1850px] 4xl:max-w-[2400px] mx-auto flex flex-wrap items-center justify-between gap-y-2.5 gap-x-6 text-xs font-mono font-medium">
-            <div className={`flex items-center gap-2 ${isDark ? 'text-slate-200' : 'text-slate-900'}`}>
+            <Link href="/privacy" className={`flex items-center gap-2 ${isDark ? 'text-slate-200 hover:text-blue-400' : 'text-slate-900 hover:text-blue-600'} transition-colors`}>
               <Shield className="w-4 h-4 text-emerald-500" />
-              <span>Privacy-First Architecture</span>
-            </div>
+              <span>Privacy Policy</span>
+            </Link>
             <div className={`flex items-center gap-2 ${isDark ? 'text-slate-200' : 'text-slate-900'}`}>
               <BookOpen className="w-4 h-4 text-blue-400" />
               <span>19 Subjects &middot; 216 Curriculum Lessons</span>
@@ -64,7 +64,7 @@ export default function Footer({ showTrustBar = false, theme = 'light' }: Footer
             {/* Interactive In-App Contact Gateway Channels (Expand Inline in Footer) */}
             <div id="footer-contact-channels" className="pt-1 space-y-2.5 text-xs">
               <span className="font-mono text-[10px] font-bold text-slate-400 uppercase tracking-widest block">
-                Instant In-App Contact Channels:
+                Support &amp; Contact Channels:
               </span>
 
               {/* Support Channel */}
@@ -360,7 +360,7 @@ export default function Footer({ showTrustBar = false, theme = 'light' }: Footer
               </li>
               <li>
                 <Link href="/legal" className="text-amber-500 hover:text-amber-400 font-bold transition-colors">
-                  Legal &amp; Provenance Charter
+                  Legal &amp; Attribution Notice
                 </Link>
               </li>
               <li>
@@ -408,7 +408,6 @@ export default function Footer({ showTrustBar = false, theme = 'light' }: Footer
                   className={`${isDark ? 'text-slate-400 hover:text-blue-400' : 'text-slate-700 hover:text-[#2563EB]'} font-medium transition-colors cursor-pointer text-left flex items-center gap-1.5`}
                 >
                   <span>Contact &amp; Support Desk</span>
-                  <span className={`text-[10px] font-mono font-bold px-1.5 py-0.2 rounded border ${isDark ? 'text-blue-400 bg-blue-950 border-blue-800' : 'text-blue-600 bg-blue-50 border-blue-200'}`}>Instant</span>
                 </button>
               </li>
             </ul>
@@ -416,13 +415,13 @@ export default function Footer({ showTrustBar = false, theme = 'light' }: Footer
 
         </div>
 
-        {/* Legal Fair Dealing Disclaimer Banner */}
+        {/* Notice Banner */}
         <div className={`mt-8 pt-6 border-t ${isDark ? 'border-slate-800/80 text-slate-400' : 'border-slate-200/80 text-slate-500'} text-[11px] font-sans leading-relaxed space-y-2`}>
           <p>
-            <strong className={`${isDark ? 'text-slate-200' : 'text-slate-800'} font-semibold`}>Statutory Academic &amp; Legal Notice:</strong> PolymerHub of India (NextGen India) is an educational knowledge platform and engineering learning resource. All trademarks, brand names, ISBNs, patent numbers, standards designations (ASTM/ISO), and university titles referenced herein belong to their respective owners and are cited under fair dealing provisions of <strong className={isDark ? 'text-slate-300' : 'text-slate-700'}>Section 52 of the Indian Copyright Act 1957</strong> and <strong className={isDark ? 'text-slate-300' : 'text-slate-700'}>Section 79 of the Information Technology Act 2000</strong> for academic research, instruction, and educational indexing.
+            Trademarks belong to their owners; PolymerHub links to official sources.
           </p>
           <p className={`text-[10px] font-mono ${isDark ? 'text-slate-400' : 'text-slate-400'}`}>
-            <Link href="/privacy" className="text-blue-400 underline">Privacy Policy</Link> &middot; <Link href="/terms" className="text-blue-400 underline">Terms of Service</Link> &middot; Statutory Grievance Redressal: <a href="mailto:grievance@polymerhubofindia.com" className="text-blue-400 underline">grievance@polymerhubofindia.com</a> (Acknowledgment within 24h &middot; Resolution within 15d).
+            <Link href="/privacy" className="text-blue-400 underline">Privacy Policy</Link> &middot; <Link href="/terms" className="text-blue-400 underline">Terms of Service</Link> &middot; <Link href="/refund" className="text-blue-400 underline">7-Day Refund Policy</Link>
           </p>
         </div>
 
@@ -432,7 +431,7 @@ export default function Footer({ showTrustBar = false, theme = 'light' }: Footer
       <div className={`${isDark ? 'bg-[#04060A] border-slate-800 text-slate-400' : 'bg-slate-50 border-slate-200 text-slate-600'} border-t pt-4 pb-[calc(1rem+env(safe-area-inset-bottom,0px))] px-4 sm:px-6`}>
         <div className="max-w-7xl 2xl:max-w-[1600px] 3xl:max-w-[1850px] 4xl:max-w-[2400px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono font-medium">
           <p>
-            &copy; 2026 PolymerHub &middot; Precision Knowledge Platform for Polymer Science &amp; Engineering &middot; <Link href="/legal" className="text-blue-400 hover:underline">Legal &amp; Provenance</Link> &middot; <Link href="/admin/feedback" className={`${isDark ? 'text-slate-400 hover:text-white' : 'text-slate-500 hover:text-slate-800'} transition-colors`}>Admin Desk</Link>
+            &copy; 2026 PolymerHub &middot; Precision Knowledge Platform for Polymer Science &amp; Engineering &middot; <Link href="/legal" className="text-blue-400 hover:underline">Legal &amp; Attribution Notice</Link> &middot; <Link href="/admin/feedback" className={`${isDark ? 'text-slate-400 hover:text-white' : 'text-slate-500 hover:text-slate-800'} transition-colors`}>Admin Desk</Link>
           </p>
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-[#0B132B]" title="Deep Navy" />

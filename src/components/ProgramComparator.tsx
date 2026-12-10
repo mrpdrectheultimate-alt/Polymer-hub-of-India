@@ -414,7 +414,7 @@ export default function ProgramComparator({ programs }: Props) {
             <div className="grid grid-cols-12 py-5 px-4 divide-y divide-slate-100 md:divide-y-0 md:divide-x md:divide-slate-100 bg-slate-50/80">
               <div className="col-span-12 md:col-span-4 font-mono text-xs font-bold text-slate-900 uppercase tracking-wider flex flex-col justify-center space-y-1 bg-slate-100 md:bg-transparent p-2 md:p-0 rounded-lg md:rounded-none">
                 <span>🔗 Program Action</span>
-                <span className="text-[10px] font-mono text-slate-500 font-normal">Data verified: Sept 2026</span>
+                <span className="text-[10px] font-mono text-slate-500 font-normal">Last updated: Sep 2026</span>
               </div>
               <div className="col-span-12 md:col-span-4 py-2 md:py-0 md:px-5 flex flex-col sm:flex-row gap-2">
                 {polyA ? (

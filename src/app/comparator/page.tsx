@@ -600,40 +600,15 @@ export default function ComparatorPage() {
               </h1>
 
               <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-light max-w-2xl">
-                Compare 16 base polymer families and 25+ commercial TDS grades using Prof. Mike Ashby&apos;s 
-                systematic constraints-objective optimization and CAMPUS multipoint rheological curves.
+                Compare 16 base polymer families using systematic constraints-objective optimization and indicative multipoint property comparisons.
               </p>
             </motion.div>
 
-            {/* Mode Switcher */}
+            {/* Commercial TDS comparator hidden until primary datasheets are checked */}
             <div className="bg-white/10 backdrop-blur-md rounded-2xl p-1.5 border border-white/15 shrink-0 flex items-center gap-1">
-              <button
-                type="button"
-                onClick={() => setActiveTab('base')}
-                className={`
-                  px-4 py-2 rounded-xl text-xs font-mono font-bold transition-all flex items-center gap-2
-                  ${activeTab === 'base'
-                    ? 'bg-[#10B981] text-slate-950 shadow-md'
-                    : 'text-slate-300 hover:text-white'
-                  }
-                `}
-              >
+              <div className="px-4 py-2 rounded-xl text-xs font-mono font-bold bg-[#10B981] text-slate-950 shadow-md flex items-center gap-2">
                 <Layers className="h-3.5 w-3.5" /> 16 Base Families
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setActiveTab('commercial')}
-                className={`
-                  px-4 py-2 rounded-xl text-xs font-mono font-bold transition-all flex items-center gap-2
-                  ${activeTab === 'commercial'
-                    ? 'bg-[#10B981] text-slate-950 shadow-md'
-                    : 'text-slate-300 hover:text-white'
-                  }
-                `}
-              >
-                <Building2 className="h-3.5 w-3.5" /> Commercial TDS Grades
-              </button>
+              </div>
             </div>
 
           </div>
@@ -646,9 +621,11 @@ export default function ComparatorPage() {
       {/* Main Container */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
 
-        {/* ── COMMERCIAL COMPARATOR MODE ── */}
+        {/* Commercial comparator hidden until primary TDS datasheets are checked */}
         {activeTab === 'commercial' ? (
-          <CommercialGradeComparator />
+          <div className="bg-white rounded-3xl border border-slate-200 p-8 text-center text-sm text-slate-600">
+            Commercial resin grade comparison is temporarily unavailable while primary datasheets are being checked.
+          </div>
         ) : (
           <>
             {/* ============================================================ */}
@@ -1085,7 +1062,7 @@ export default function ComparatorPage() {
                     Step 5: Full Engineering Property Matrix
                   </span>
                   <h3 className="text-xl sm:text-2xl font-black text-[#111827]">
-                    Brandrup &amp; CAMPUS Verified Technical Data
+                    Typical Literature Values
                   </h3>
                 </div>
               </div>

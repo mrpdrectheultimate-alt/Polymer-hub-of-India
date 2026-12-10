@@ -62,7 +62,7 @@ export default function PrivacyPolicyPage() {
             </div>
             <h3 className="font-display font-bold text-base mb-1">Student Data Ownership</h3>
             <p className="text-xs text-slate-600 leading-relaxed font-medium">
-              Export your certificates, quiz notes, and portfolio anytime with one click.
+              Export your study progress, quiz notes, and portfolio anytime with one click.
             </p>
           </div>
         </div>
@@ -73,7 +73,7 @@ export default function PrivacyPolicyPage() {
             <span className="text-blue-600 font-mono text-base">01.</span> Information We Collect
           </h2>
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            We collect the minimum amount of personal data necessary to deliver your polymer engineering curriculum, verify certificates, and provide AI Tutor services:
+            We collect the minimum amount of personal data necessary to deliver your polymer engineering curriculum and provide AI Tutor services:
           </p>
           <ul className="space-y-2 text-xs sm:text-sm text-slate-700">
             <li className="flex items-start gap-2">
@@ -134,7 +134,7 @@ export default function PrivacyPolicyPage() {
             </li>
             <li className="flex items-start gap-2">
               <CheckCircle2 className="w-4 h-4 text-blue-600 mt-0.5 flex-shrink-0" />
-              <span><strong>Right to Data Portability:</strong> Request an export of your learning trajectory and course certificates in machine-readable JSON format.</span>
+              <span><strong>Right to Data Portability:</strong> Request an export of your learning trajectory and saved study notes in machine-readable JSON format.</span>
             </li>
             <li className="flex items-start gap-2">
               <CheckCircle2 className="w-4 h-4 text-blue-600 mt-0.5 flex-shrink-0" />
@@ -217,7 +217,7 @@ export default function PrivacyPolicyPage() {
                 <tr>
                   <td className="p-2 font-mono font-semibold text-slate-900">ph_waitlist_pos</td>
                   <td className="p-2">Waitlist Engine</td>
-                  <td className="p-2">Stores verified algorithmic queue position and early-bird discount token for landing page participants (30 Days).</td>
+                  <td className="p-2">Stores algorithmic queue position and early-bird discount token for landing page participants (30 Days).</td>
                 </tr>
                 <tr>
                   <td className="p-2 font-mono font-semibold text-slate-900">polymerhub_launch_session</td>

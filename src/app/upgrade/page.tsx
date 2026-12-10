@@ -35,37 +35,39 @@ import { Input } from '@/components/ui/input'
 import { useToast } from '@/hooks/use-toast'
 import Footer from '@/components/Footer'
 import RazorpayCheckout from '@/components/RazorpayCheckout'
+import { PLATFORM_COUNTS } from '@/lib/config/platform-counts'
+import { AI_TUTOR_DISCLAIMER } from '@/lib/config/premium-features'
 
 const PREMIUM_BENEFITS = [
   {
+    icon: FileText,
+    title: `${PLATFORM_COUNTS.premiumLessons} Advanced & Specialty Lessons`,
+    desc: `Unlock all ${PLATFORM_COUNTS.lessons} lessons across ${PLATFORM_COUNTS.subjects} subjects (${PLATFORM_COUNTS.coreFreeLessons} core lessons & printable notes are free for everyone).`
+  },
+  {
     icon: Cpu,
     title: 'Unlimited AI Tutor Queries',
-    desc: 'No daily limits. Instant answers grounded in CIPET & B.Tech PPE curricula.'
+    desc: `No daily cap. ${AI_TUTOR_DISCLAIMER}`
   },
   {
     icon: Database,
-    title: '1,000+ Polymer TDS & Chemical Charts',
-    desc: 'Full access to mechanical, thermal, electrical data and resistance tables.'
-  },
-  {
-    icon: FileText,
-    title: 'LaTeX PDF Lesson Downloads',
-    desc: 'Download printable offline study guides for all 216 syllabus lessons.'
+    title: 'Specialty Polymer Property Charts',
+    desc: 'Access PEEK, PTFE, PVDF, PEI specs alongside base engineering property and resistance charts.'
   },
   {
     icon: Calculator,
-    title: '8 Industrial Calculators',
+    title: `${PLATFORM_COUNTS.industrialCalculators} Industrial Calculators`,
     desc: 'Clamping force, cooling time, shrinkage allowance, and runner pressure drop.'
   },
   {
     icon: FlaskConical,
-    title: 'ASTM Virtual Testing Lab',
-    desc: 'Simulate Tensile, HDT/Vicat, DSC, MFI, and Izod impact experiments.'
+    title: `${PLATFORM_COUNTS.astmTestingBenches} Virtual ASTM Testing Benches`,
+    desc: 'Interactive simulations for Tensile, HDT/Vicat, DSC, MFI, and Izod impact experiments.'
   },
   {
     icon: Zap,
-    title: 'GATE XE5 Mock Simulator',
-    desc: 'Timed computer-based test platform with negative marking & rankings.'
+    title: '30-Q GATE XE5 MCQ Rationales',
+    desc: 'Step-by-step rationales on Q6–Q30 (practice questions not yet expert-reviewed).'
   }
 ]
 
@@ -260,10 +262,10 @@ export default function UpgradePage() {
                 ✓ Active Membership
               </span>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display">
-                You are a Verified Premium Member!
+                You are a Premium Member!
               </h2>
               <p className="text-slate-600 text-sm max-w-md mx-auto leading-relaxed">
-                You have full, unrestricted access to the complete polymer engineering platform, 1,000+ TDS sheets, and unlimited AI Copilot queries.
+                You have full, unrestricted access to the complete polymer engineering platform, 50 polymer property specs, and unlimited AI Copilot queries.
               </p>
               {profile?.subscription_end_date && (
                 <div className="text-xs font-mono text-slate-500 pt-1">

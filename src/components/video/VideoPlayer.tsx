@@ -47,7 +47,7 @@ export function VideoPlayer({ video, autoplay = true, className = '' }: VideoPla
       type: 'youtube',
       url: `https://www.youtube.com/watch?v=${fallbackId}`,
       embedUrl: `https://www.youtube-nocookie.com/embed/${fallbackId}?autoplay=1&enablejsapi=1&rel=0&modestbranding=1`,
-      label: 'Verified Academic Mirror'
+      label: 'Backup Academic Stream'
     },
     {
       type: 'youtube',
@@ -136,10 +136,10 @@ export function VideoPlayer({ video, autoplay = true, className = '' }: VideoPla
             <AlertCircle className="h-7 w-7" />
           </div>
           <h4 className="text-white font-display font-bold text-base mb-1">
-            {errorMessage || 'Switching to verified mirror stream...'}
+            {errorMessage || 'Switching to backup lecture stream...'}
           </h4>
           <p className="text-slate-400 text-xs max-w-md mb-4 leading-relaxed font-light">
-            Some academic institutions restrict embedded playback outside YouTube. You can watch the verified lecture directly on YouTube or retry.
+            Some academic institutions restrict embedded playback outside YouTube. You can watch the lecture directly on YouTube or retry.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3">
             <button
@@ -176,10 +176,10 @@ export function VideoPlayer({ video, autoplay = true, className = '' }: VideoPla
         />
       </div>
 
-      {/* Verified Education Badge & Stream Selector */}
+      {/* Lecture Source & Stream Selector */}
       <div className="p-3 bg-slate-900 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400 flex-wrap gap-2">
         <span className="flex items-center gap-1.5 text-emerald-400 font-medium font-mono text-[11px]">
-          <ShieldCheck className="w-4 h-4" /> Verified Academic Source &middot; {currentSource.label}
+          <ShieldCheck className="w-4 h-4" /> Academic Lecture Stream &middot; {currentSource.label}
         </span>
         <div className="flex items-center gap-3">
           {sources.length > 1 && (

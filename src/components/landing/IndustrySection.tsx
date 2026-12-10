@@ -37,7 +37,7 @@ export default function IndustrySection() {
         <div className="space-y-4">
           <div className="flex items-center justify-between pb-2 border-b border-slate-200">
             <span className="font-mono text-xs font-bold uppercase tracking-wider text-slate-900 flex items-center gap-2">
-              <Newspaper className="w-4 h-4 text-blue-600" /> Verified Policy &amp; Processing Dispatches
+              <Newspaper className="w-4 h-4 text-blue-600" /> Policy &amp; Processing Dispatches
             </span>
             <span className="text-[11px] font-mono text-slate-500">
               Curriculum Mapped &middot; Date &amp; Source Listed

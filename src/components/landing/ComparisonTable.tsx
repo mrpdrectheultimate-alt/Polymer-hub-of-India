@@ -61,7 +61,7 @@ export default function ComparisonTable({ realSignupCount }: { realSignupCount?:
     },
     {
       name: 'Zero-Cost Core Learning Access',
-      desc: 'Curriculum lessons, formulas, troubleshooter, and community free forever',
+      desc: 'Core curriculum lessons, formula sheet, troubleshooter, and community at zero cost',
       youtube: 'Free with ads',
       textbooks: '₹1,500+ per textbook',
       coaching: '₹15,000–₹45,000 fees',

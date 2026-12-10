@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { ArrowLeft, Search, ChevronDown, HelpCircle, Sparkles, BookOpen, Calculator, ShieldCheck, Mail } from 'lucide-react'
 import Footer from '@/components/Footer'
 import { PLATFORM_COUNTS, PRICING_AMOUNTS } from '@/lib/config/platform-counts'
+import { ACCESS_PROMISE, CORE_FREE_LESSONS } from '@/lib/config/premium-features'
 
 interface FAQCategory {
   title: string
@@ -21,7 +22,7 @@ const FAQ_DATA: FAQCategory[] = [
       },
       {
         q: 'Is PolymerHub free to use?',
-        a: `Yes! The core learning platform is 100% free forever. All ${PLATFORM_COUNTS.subjects} subjects (${PLATFORM_COUNTS.lessons} lessons), the 3D molecular viewer, the defect troubleshooter, daily industry intelligence, and community channels are accessible at zero cost with no credit card required.`
+        a: `${ACCESS_PROMISE.short} ${CORE_FREE_LESSONS} core lessons across all ${PLATFORM_COUNTS.subjects} subjects, printable A4 notes, the ${PLATFORM_COUNTS.canonicalFormulas}-formula revision sheet, the 3D molecular viewer, the defect troubleshooter, and community channels are accessible at zero cost with no credit card required.`
       },
       {
         q: 'Can I access PolymerHub on my mobile phone?',
@@ -45,8 +46,8 @@ const FAQ_DATA: FAQCategory[] = [
         a: 'Yes. The 216 lessons directly map to AICTE Model Guidelines and the standardized curricula used across CIPET centers (DPT, DPMT, PGD-PPT, B.Tech) as well as university departments such as ICT Mumbai, MIT-WPU, Anna University, and HBTU Kanpur.'
       },
       {
-        q: 'Are the end-of-lesson quizzes graded?',
-        a: 'Yes. Each lesson concludes with an interactive knowledge check. Passing quizzes awards XP points, maintains study streaks, and updates your personal learning progress dashboard.'
+        q: 'How is lesson completion tracked?',
+        a: 'Each lesson includes a Mark as Read completion control that records your curriculum progress in your study tracker. Selected topics also include an optional self-assessment quiz (not yet expert-reviewed) while the full quiz bank is being rebuilt.'
       }
     ]
   },
@@ -59,7 +60,7 @@ const FAQ_DATA: FAQCategory[] = [
       },
       {
         q: 'How does the simulated mock test work?',
-        a: 'The simulated mock test features a 60-minute strict countdown timer, question palette, virtual scientific calculator, and the official GATE marking scheme (+1/+2 marks with -0.33/-0.66 negative marking). At the end, you receive an instant score report with step-by-step mathematical derivations.'
+        a: 'The practice set features a 60-minute countdown timer, question palette, virtual scientific calculator, and the GATE MCQ marking scheme (+1/+2 marks with −1/3 and −2/3 negative marking). This practice set covers MCQs only (not yet expert-reviewed; the real GATE exam is 3 hours and also includes NAT and MSQ questions).'
       },
       {
         q: 'Does PolymerHub cover Engineering Mathematics?',
@@ -85,15 +86,15 @@ const FAQ_DATA: FAQCategory[] = [
     items: [
       {
         q: `What does the ₹${PRICING_AMOUNTS.monthlyInr}/month Premium plan include?`,
-        a: `Premium gives serious engineers and GATE aspirants full access to all ${PLATFORM_COUNTS.industrialCalculators} industrial engineering solvers, all ${PLATFORM_COUNTS.canonicalFormulas} canonical interactive formulas with mathematical derivations, ${PLATFORM_COUNTS.astmTestingBenches} ASTM/ISO testing benches, full simulated GATE XE5 mock examinations, unlimited RAG AI queries, and downloadable PDF lesson notes.`
+        a: `Premium gives serious engineers and GATE aspirants full access to all ${PLATFORM_COUNTS.premiumLessons} advanced/specialty Premium lessons, all ${PLATFORM_COUNTS.industrialCalculators} industrial engineering solvers, ${PLATFORM_COUNTS.astmTestingBenches} virtual ASTM/ISO testing benches, specialty polymer data, step-by-step GATE XE5 Q6–Q30 rationales (not yet expert-reviewed), and unlimited AI Copilot queries.`
       },
       {
         q: 'What is your refund policy?',
-        a: 'Under our statutory policy compliant with the Consumer Protection (E-Commerce) Rules, 2020, you can request a 100% refund within 7 days of subscribing to Premium if you are not completely satisfied. No questions asked.'
+        a: 'Under our policy, you can request a 100% refund within 7 calendar days of your initial ₹149 (30-day) or ₹1,429 (365-day) Premium pass payment if you are not satisfied.'
       },
       {
         q: 'Can our college or department purchase institutional access?',
-        a: 'Yes. We offer Institutional Campus Licences with dedicated HOD analytics dashboards, seat allocations, and custom syllabus mapping starting at ₹99/seat/month. Contact enterprise@polymerhubofindia.com.'
+        a: 'Yes. We offer Institutional Campus Licences with dedicated HOD seat allocations and department progress analytics starting at ₹99/seat/month (minimum 30 seats). Contact enterprise@polymerhubofindia.com.'
       }
     ]
   }

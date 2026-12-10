@@ -58,12 +58,8 @@ export function sanitizeLatex(text: string): string {
   // so they do not render as raw bullet text in body, since InteractiveKnowledgeCheck handles quizzes at the bottom.
   str = str.replace(/##\s*\d*\.?\s*(Quiz|Self-Assessment Quiz|Practice Quiz)[\s\S]*?(?=(##\s*\d*\.|\s*$))/gi, '')
 
-  // Transform raw leaked HTML/JSX div tags into clean Markdown blockquote callouts so code never leaks onscreen
-  str = str.replace(/<div\s+class(?:Name)?=["']problem-statement["']\s*>/gi, '\n\n> **Problem Statement:**\n>')
-  str = str.replace(/<div\s+class(?:Name)?=["']solution-step["']\s*>/gi, '\n\n> **Solution Step:**\n>')
-  str = str.replace(/<div\s+class(?:Name)?=["']solution-box["']\s*>/gi, '\n\n> **Solution:**\n>')
-  str = str.replace(/<div\s+class(?:Name)?=["']callout["']\s*>/gi, '\n\n> **Engineering Callout:**\n>')
-  str = str.replace(/<div\s+class(?:Name)?=["'][^"']*["']\s*>/gi, '\n\n')
+  // Strip raw HTML/JSX div wrapper tags (balanced or unbalanced) so empty callout boxes never render
+  str = str.replace(/<div\b[^>]*>/gi, '\n\n')
   str = str.replace(/<\/div>/gi, '\n\n')
 
   // Auto-wrap un-delimited Flory-Huggins, thermodynamics, or bare math expressions
@@ -86,6 +82,111 @@ export function sanitizeLatex(text: string): string {
   })
 
   return str
+}
+
+// ─── Lightweight Flowchart Renderer for Mermaid `graph TD` / `graph LR` ─────
+function parseMermaidToken(raw: string): { id: string; label?: string; shape: 'rect' | 'diamond' | 'round' } {
+  const s = raw.trim()
+  const diamond = s.match(/^([A-Za-z0-9_]+)\s*\{\s*"?([^"{}]+)"?\s*\}$/)
+  if (diamond) return { id: diamond[1], label: diamond[2].trim(), shape: 'diamond' }
+  const round = s.match(/^([A-Za-z0-9_]+)\s*\(\s*"?([^"()]+)"?\s*\)$/)
+  if (round) return { id: round[1], label: round[2].trim(), shape: 'round' }
+  const rect = s.match(/^([A-Za-z0-9_]+)\s*\[\s*"?([^"\[\]]+)"?\s*\]$/)
+  if (rect) return { id: rect[1], label: rect[2].trim(), shape: 'rect' }
+  return { id: s.replace(/[^A-Za-z0-9_]/g, '') || s, shape: 'rect' }
+}
+
+function MermaidFlowchartBlock({ code }: { code: string }) {
+  const lines = code.split(/\r?\n/).map((l) => l.trim()).filter(Boolean)
+  const isLR = /^graph\s+LR\b/i.test(lines[0] || '')
+  const nodeMap = new Map<string, { id: string; label: string; shape: 'rect' | 'diamond' | 'round' }>()
+  const edges: { from: string; to: string; edgeLabel?: string; dashed?: boolean }[] = []
+
+  const registerNode = (tok: ReturnType<typeof parseMermaidToken>) => {
+    if (!tok.id) return
+    const existing = nodeMap.get(tok.id)
+    if (!existing) {
+      nodeMap.set(tok.id, { id: tok.id, label: tok.label || tok.id, shape: tok.shape })
+    } else if (tok.label && existing.label === existing.id) {
+      nodeMap.set(tok.id, { id: tok.id, label: tok.label, shape: tok.shape })
+    }
+  }
+
+  for (const line of lines.slice(1)) {
+    if (/^(%%|subgraph\b|end\b|style\b|classDef\b)/i.test(line)) continue
+    const edgeMatch = line.match(/^(.+?)\s*(-->|-.->|==>)\s*(?:\|([^|]+)\|\s*)?(.+)$/)
+    if (edgeMatch) {
+      const left = parseMermaidToken(edgeMatch[1])
+      const dashed = edgeMatch[2] === '-.->'
+      const edgeLabel = edgeMatch[3]?.trim()
+      const right = parseMermaidToken(edgeMatch[4])
+      registerNode(left)
+      registerNode(right)
+      edges.push({ from: left.id, to: right.id, edgeLabel, dashed })
+    } else {
+      const single = parseMermaidToken(line)
+      if (single.label) registerNode(single)
+    }
+  }
+
+  const nodes = Array.from(nodeMap.values())
+  if (nodes.length === 0) return null
+
+  return (
+    <figure className="my-6 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-xs">
+      <div className="flex items-center justify-between border-b border-slate-100 pb-2.5 mb-4">
+        <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#2563EB]">
+          Process &amp; Mechanism Flowchart
+        </span>
+        <span className="font-mono text-[10px] text-slate-400 uppercase">
+          {isLR ? 'Left-to-Right Sequence' : 'Top-Down Sequence'}
+        </span>
+      </div>
+      <div className={isLR ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3' : 'flex flex-col items-stretch gap-2.5'}>
+        {nodes.map((node, idx) => {
+          const outgoing = edges.filter((e) => e.from === node.id)
+          const showArrowDown = !isLR && idx < nodes.length - 1
+          return (
+            <div key={node.id} className="flex flex-col items-center">
+              <div
+                className={`w-full px-4 py-3 border text-xs sm:text-sm font-sans leading-snug text-slate-900 shadow-2xs ${
+                  node.shape === 'diamond'
+                    ? 'bg-amber-50 border-amber-300 rounded-xl font-semibold text-center'
+                    : node.shape === 'round'
+                    ? 'bg-emerald-50 border-emerald-200 rounded-full text-center font-medium'
+                    : 'bg-slate-50 border-slate-200 rounded-xl'
+                }`}
+              >
+                <span className="font-mono text-[10px] font-bold text-[#2563EB] mr-2">
+                  {String(idx + 1).padStart(2, '0')}
+                </span>
+                <span>{node.label}</span>
+                {outgoing.some((e) => e.edgeLabel) && (
+                  <div className="mt-1.5 flex flex-wrap gap-1.5">
+                    {outgoing
+                      .filter((e) => e.edgeLabel)
+                      .map((e, eIdx) => (
+                        <span
+                          key={eIdx}
+                          className="inline-block font-mono text-[10px] px-2 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200"
+                        >
+                          &rarr; {e.edgeLabel}: {nodeMap.get(e.to)?.label || e.to}
+                        </span>
+                      ))}
+                  </div>
+                )}
+              </div>
+              {showArrowDown && (
+                <div className="text-slate-400 font-mono text-xs leading-none py-1 select-none" aria-hidden="true">
+                  &#8595;
+                </div>
+              )}
+            </div>
+          )
+        })}
+      </div>
+    </figure>
+  )
 }
 
 export default function TechnicalMarkdownRenderer({ content, domainColor = '#2563EB' }: Props) {
@@ -189,11 +290,27 @@ export default function TechnicalMarkdownRenderer({ content, domainColor = '#256
             ),
 
             // ── Paragraphs & Math Containers ────────────────────────────────────
-            p: ({ children }) => {
-              const hasMath = React.Children.toArray(children).some(child => 
-                typeof child === 'string' && (child.includes('$') || child.includes('\\('))
+            p: ({ node, children }) => {
+              const hastChildren = (node as { children?: Array<{ tagName?: string }> } | undefined)?.children
+              const hasHastBlockOrImg = hastChildren?.some(
+                (c) => c.tagName === 'img' || c.tagName === 'pre' || c.tagName === 'div' || c.tagName === 'table' || c.tagName === 'section'
               )
-              if (hasMath) {
+              const childArr = React.Children.toArray(children)
+              const hasBlockOrMath =
+                Boolean(hasHastBlockOrImg) ||
+                childArr.some((child) => {
+                  if (typeof child === 'string' && (child.includes('$') || child.includes('\\('))) return true
+                  if (React.isValidElement(child)) {
+                    const t = child.type
+                    if (t === 'div' || t === 'pre' || t === 'table' || t === 'section' || t === 'figure') return true
+                    const props = child.props as { className?: string; src?: string }
+                    if (props?.src) return true
+                    const cn = props?.className || ''
+                    if (cn.includes('formula-block') || cn.includes('katex-display') || cn.includes('math-display')) return true
+                  }
+                  return false
+                })
+              if (hasBlockOrMath) {
                 return (
                   <div className="math-paragraph my-4 w-full max-w-full overflow-x-auto mobile-touch-scroll py-1">
                     {children}
@@ -247,9 +364,10 @@ export default function TechnicalMarkdownRenderer({ content, domainColor = '#256
             code: ({ className, children }) => {
               const isBlock = className?.includes('language-')
               const rawCode = String(children).trim()
-              const isMath = className?.includes('math') || className?.includes('katex')
+              const isDisplayMath = className?.includes('math-display')
+              const isInlineMath = (className?.includes('math') || className?.includes('katex')) && !isDisplayMath
 
-              if (isMath) {
+              if (isDisplayMath) {
                 return (
                   <div className="formula-block my-5 w-full max-w-full overflow-x-auto py-2 px-1 mobile-touch-scroll">
                     <div className="katex-display-wrapper text-center">
@@ -259,8 +377,16 @@ export default function TechnicalMarkdownRenderer({ content, domainColor = '#256
                 )
               }
 
+              if (isInlineMath) {
+                return <span className="math-inline">{children}</span>
+              }
+
               if (isBlock && className) {
                 const lang = className.replace('language-', '').trim().toLowerCase()
+
+                if (lang === 'mermaid') {
+                  return <MermaidFlowchartBlock code={rawCode} />
+                }
 
                 // Dynamic 8-Layer Visual Renderer (Visual 1, 2, 3, 4 standard code blocks)
                 if (

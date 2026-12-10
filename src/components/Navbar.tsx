@@ -35,7 +35,7 @@ const NAV = [
   {
     label: 'Explore',
     items: [
-      { label: 'Today in Plastics', href: '/today', icon: Flame, desc: 'Daily market benchmarks & verified news', color: '#EA580C' },
+      { label: 'Today in Plastics', href: '/today', icon: Flame, desc: 'Daily market benchmarks & industry news', color: '#EA580C' },
       { label: 'History of Plastics', href: '/history', icon: BookOpen, desc: '162 years that remade civilization', color: '#1D4ED8' },
       { label: 'World of Plastic', href: '/world', icon: FlaskConical, desc: '7 major polymer manufacturing sectors', color: '#15803D' },
       { label: 'Video Library', href: '/videos', icon: Play, desc: 'NPTEL & industry lecture videos', color: '#1D4ED8' },

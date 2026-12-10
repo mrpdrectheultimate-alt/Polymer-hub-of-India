@@ -158,7 +158,7 @@ function MessageBubble({
                   Polymer Copilot
                 </span>
                 <span className="w-1 h-1 rounded-full bg-[#404040]" />
-                <span className="text-[10px] text-[#8a8a8a] font-mono">Verified Grounding</span>
+                <span className="text-[10px] text-[#8a8a8a] font-mono">Syllabus Grounding</span>
               </div>
               <span className="text-[10px] text-[#737373] font-mono">
                 {message.timestamp.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })}

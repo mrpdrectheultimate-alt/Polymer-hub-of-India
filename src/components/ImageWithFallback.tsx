@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useState, useRef, useEffect } from 'react'
 import { NewsVisualTemplateDispatcher, VisualTemplateType } from '@/components/NewsVisualTemplates'
 
 export interface ImageWithFallbackProps {
@@ -47,8 +47,15 @@ export default function ImageWithFallback({
   isFeatured = false,
   className = ''
 }: ImageWithFallbackProps) {
-  const [imgLoaded, setImgLoaded] = useState(false)
   const [imgError, setImgError] = useState(false)
+  const imgRef = useRef<HTMLImageElement | null>(null)
+
+  useEffect(() => {
+    const el = imgRef.current
+    if (el && el.complete && el.naturalWidth === 0) {
+      setImgError(true)
+    }
+  }, [src])
 
   const showFallback = !src || imgError
 
@@ -63,24 +70,20 @@ export default function ImageWithFallback({
         />
       ) : (
         <>
-          {/* Skeleton/Placeholder background while image loads */}
-          {!imgLoaded && (
-            <div className="absolute inset-0 bg-slate-900 animate-pulse z-0 flex items-center justify-center">
-              <span className="font-mono text-[10px] text-slate-500 font-bold uppercase">Loading Visual...</span>
-            </div>
-          )}
+          {/* Fallback background while image streams in */}
+          <div className="absolute inset-0 bg-slate-900 z-0 flex items-center justify-center">
+            <span className="font-mono text-[10px] text-slate-600 font-bold uppercase">Polymer Visual</span>
+          </div>
 
-          {/* Actual Verified Image */}
+          {/* Actual Image (always opacity-90 at z-10 to avoid SSR hydration onLoad race) */}
           <img
+            ref={imgRef}
             src={src}
             alt={alt}
             referrerPolicy="no-referrer"
             loading={isFeatured ? 'eager' : 'lazy'}
-            onLoad={() => setImgLoaded(true)}
             onError={() => setImgError(true)}
-            className={`absolute inset-0 w-full h-full object-cover transition-all duration-700 group-hover:scale-105 z-10 ${
-              imgLoaded ? 'opacity-90' : 'opacity-0'
-            }`}
+            className="absolute inset-0 w-full h-full object-cover opacity-90 transition-transform duration-700 group-hover:scale-105 z-10"
           />
 
           {/* High-Contrast Editorial Scrim */}

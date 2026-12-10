@@ -111,8 +111,7 @@ export default function AIGeneratorPage() {
                 AI Mock Exam Generator
               </h1>
               <p className="text-blue-100 mt-3 text-base md:text-lg max-w-2xl leading-relaxed">
-                Generate 5 custom, high-fidelity multiple-choice questions on any custom topic. 
-                Pass with &ge; 70% to earn up to <span className="font-black text-slate-900 bg-amber-400 px-1.5 py-0.5 rounded-sm">+50 XP</span>.
+                Generate 5 AI-authored multiple-choice questions on any custom topic (not yet expert-reviewed — verify answers against your textbook). Pass with &ge; 70% to earn up to <span className="font-black text-slate-900 bg-amber-400 px-1.5 py-0.5 rounded-sm">+50 XP</span>.
               </p>
             </div>
           </div>

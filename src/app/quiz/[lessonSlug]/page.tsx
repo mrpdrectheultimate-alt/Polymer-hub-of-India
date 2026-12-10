@@ -172,12 +172,13 @@ export default function QuizPage({ params }: { params?: Promise<{ lessonSlug: st
       if (!lessonData) { setError('Lesson not found'); setLoading(false); return }
       setLesson(lessonData as unknown as Lesson)
 
-      // Get quiz
+      // Get quiz (only published curriculum quizzes)
       const { data: quizData } = await supabase
         .from('quizzes')
         .select('*')
         .eq('lesson_id', lessonData.id)
-        .single()
+        .eq('is_published', true)
+        .maybeSingle()
 
       if (!quizData) { setError('Quiz not available yet for this lesson. Check back soon.'); setLoading(false); return }
       setQuiz(quizData)
@@ -189,7 +190,13 @@ export default function QuizPage({ params }: { params?: Promise<{ lessonSlug: st
         .eq('quiz_id', quizData.id)
         .order('order_index')
 
-      setQuestions((questionsData as Question[]) ?? [])
+      if (!questionsData || questionsData.length === 0) {
+        setError('Quiz not available yet for this lesson. Check back soon.')
+        setLoading(false)
+        return
+      }
+
+      setQuestions(questionsData as Question[])
 
       // Get next lesson
       const { data: nextLessonData } = await supabase
@@ -356,9 +363,9 @@ export default function QuizPage({ params }: { params?: Promise<{ lessonSlug: st
         {/* Quiz intro */}
         {!submitted && (
           <div className="border-4 border-ink overflow-hidden" style={{ boxShadow: '4px 4px 0px 0px #EA580C' }}>
-            <div className="border-b-4 border-ink px-5 py-3 bg-orange flex items-center justify-between">
+            <div className="border-b-4 border-ink px-5 py-3 bg-orange flex items-center justify-between gap-2">
               <span className="font-mono text-[10px] font-black text-white uppercase tracking-widest">
-                Topic Self-Assessment
+                Topic Self-Assessment · Not Yet Expert-Reviewed
               </span>
               <span className="font-mono text-[9px] text-white/70 border border-white/30 px-2 py-0.5 uppercase">
                 {questions.length} Questions · Target: {quiz?.passing_score}%
@@ -366,7 +373,7 @@ export default function QuizPage({ params }: { params?: Promise<{ lessonSlug: st
             </div>
             <div className="px-5 py-3 bg-orange/10">
               <p className="text-sm text-ink font-medium">
-                Test your understanding of this topic with a quick 5-question practice quiz (Optional).
+                Test your understanding of this topic with a quick practice quiz (Optional · Not yet expert-reviewed).
               </p>
             </div>
           </div>

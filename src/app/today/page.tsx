@@ -42,8 +42,8 @@ interface MarketSnapshotPayload {
   executiveDigest?: ExecutiveDigestInfo
 }
 
-// Revalidate every hour
-export const revalidate = 3600
+// Always fetch latest daily_updates and market snapshot live
+export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
   title: 'Daily Polymer Intelligence & Market Spot Benchmarks | PolymerHub India',
@@ -209,7 +209,7 @@ export default async function TodayPage() {
             </div>
             <div className="bg-white/10 border border-white/15 px-4 py-2.5 rounded-2xl text-center flex-1 md:flex-initial">
               <span className="font-display text-2xl font-bold text-emerald-400 block">24/7</span>
-              <span className="text-[10px] font-mono text-slate-300 uppercase tracking-wider">Verified News</span>
+              <span className="text-[10px] font-mono text-slate-300 uppercase tracking-wider">Industry news</span>
             </div>
           </div>
         </div>

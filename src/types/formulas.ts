@@ -47,10 +47,10 @@ export interface FormulaSource {
   publisher: string
   edition: string
   year: number
-  page: string
+  page?: string
   isbn?: string
   doi?: string
-  verified_at: string
+  verified_at?: string
 }
 
 export interface LessonLink {
@@ -133,6 +133,6 @@ export interface Formula {
 
   // Metadata
   status: 'draft' | 'reviewed' | 'published' | 'deprecated'
-  verified_at: string
+  verified_at?: string
   reviewed_by: string
 }

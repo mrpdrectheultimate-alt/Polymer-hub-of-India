@@ -87,7 +87,7 @@ function DomainTechnicalDiagram({ id, color }: { id: string; color: string }) {
             Medical Catheter Micro-Extrusion Layering
           </span>
           <span className="text-[10px] font-mono text-slate-600 bg-pink-50 px-2.5 py-1 rounded-full border border-pink-200 font-bold">
-            ISO 10993 Biocompatibility Certified
+            ISO 10993 is the usual biocompatibility requirement
           </span>
         </div>
         <div className="space-y-1.5 text-xs font-mono">
@@ -617,7 +617,7 @@ const INDUSTRIES = [
         tag: 'Jal Jeevan Water Grid'
       }
     ],
-    indianContext: 'Astral Pipes, Finolex Industries, Supreme Industries & Supreme Petrochem anchor national water grids, with the Jal Jeevan Mission deploying millions of kilometers of certified HDPE/CPVC piping.',
+    indianContext: 'National piped-water programmes rely heavily on HDPE and PVC pipe for potable water distribution grids.',
     aiPrompts: [
       'Why does PE100 HDPE pipe last 50+ years without corrosion in soil?',
       'How does CPVC withstand hot water up to 93°C compared to standard PVC?',
@@ -678,7 +678,7 @@ export default function WorldAtlasPage() {
               </div>
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[11px] font-mono">
                 <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
-                <span>Last Verified: Sep 2026 &middot; CPCB &amp; CPMA Data</span>
+                <span>Last updated: Sep 2026 &middot; CPCB &amp; CPMA Data</span>
               </div>
             </div>
 

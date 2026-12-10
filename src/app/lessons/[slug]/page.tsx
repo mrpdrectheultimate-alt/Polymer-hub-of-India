@@ -4,7 +4,6 @@ import { cookies } from 'next/headers'
 import { unstable_cache } from 'next/cache'
 import { createClient } from '@/lib/supabase/server'
 import { createPublicClient } from '@/lib/supabase/public'
-import { awardUserXP } from '@/lib/xp'
 
 import {
   ArrowLeft,
@@ -16,7 +15,6 @@ import {
   BookOpen,
   Target,
   FlaskConical,
-  Lightbulb,
   FileCheck,
   Share2
 } from 'lucide-react'
@@ -24,12 +22,13 @@ import { LessonShareBar } from '@/components/WhatsAppShare'
 import DownloadNotes from '@/components/DownloadNotes'
 import TechnicalMarkdownRenderer from '@/components/TechnicalMarkdownRenderer'
 import { LessonNotes } from '@/components/LessonNotes'
-import InteractiveKnowledgeCheck from '@/components/InteractiveKnowledgeCheck'
+import LessonCompletionButton from '@/components/LessonCompletionButton'
 import MaterialMachineProductTriad from '@/components/MaterialMachineProductTriad'
 
 import LessonReadingProgress from '@/components/LessonReadingProgress'
 
 type UserProgressRow = {
+  status?: string | null
   quiz_passed?: boolean | null
   quiz_score?: number | null
 }
@@ -84,6 +83,29 @@ const getCachedSubjectLessons = unstable_cache(
   { revalidate: 3600 }
 )
 
+const getCachedLessonHasActiveQuiz = unstable_cache(
+  async (lessonId: string): Promise<boolean> => {
+    const supabase = createPublicClient()
+    const { data: quiz } = await supabase
+      .from('quizzes')
+      .select('id')
+      .eq('lesson_id', lessonId)
+      .eq('is_published', true)
+      .maybeSingle()
+
+    if (!quiz?.id) return false
+
+    const { count } = await supabase
+      .from('quiz_questions')
+      .select('id', { count: 'exact', head: true })
+      .eq('quiz_id', quiz.id)
+
+    return (count ?? 0) > 0
+  },
+  ['lesson-has-active-quiz'],
+  { revalidate: 300 }
+)
+
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
 export default async function LessonPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -131,7 +153,7 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
       .single()
     userProgress = prog
 
-    // Mark as reading if not already started
+    // Mark as reading if not already started (no passive XP award on page view)
     if (!userProgress) {
       await supabase.from('user_progress').upsert({
         user_id: session.user.id,
@@ -140,23 +162,16 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
         started_at: new Date().toISOString(),
         last_active_at: new Date().toISOString(),
       }, { onConflict: 'user_id,lesson_id' })
-
-      try {
-        await awardUserXP(supabase, {
-          userId: session.user.id,
-          action: 'lesson_start',
-          reference: lesson.slug,
-        })
-      } catch (err) {
-        console.error('Failed to award lesson start XP:', err)
-      }
     }
   }
 
   const isContentLocked = lesson.is_premium && !isPremium && !session
 
-  // Adjacent lessons (cached)
-  const allLessons = await getCachedSubjectLessons(lesson.subject_id)
+  // Adjacent lessons & active quiz availability (cached)
+  const [allLessons, hasActiveQuiz] = await Promise.all([
+    getCachedSubjectLessons(lesson.subject_id),
+    getCachedLessonHasActiveQuiz(lesson.id),
+  ])
 
   const currentIndex = allLessons?.findIndex(l => l.id === lesson.id) ?? -1
   const prevLesson = currentIndex > 0 ? allLessons![currentIndex - 1] : null
@@ -165,7 +180,7 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
   // Format lesson index uniformly (e.g. Lesson 03)
   const displayLessonNumber = String(Math.max(1, (lesson.order_index ?? 0) + 1)).padStart(2, '0')
 
-  const quizPassed = userProgress?.quiz_passed === true
+  const isCompleted = userProgress?.status === 'completed' || userProgress?.quiz_passed === true
 
   return (
     <div className="min-h-screen bg-[#FAF8F5]">
@@ -194,7 +209,7 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
             isPremium={isPremium}
             compact={true}
           />
-          {quizPassed && (
+          {isCompleted && (
             <span className="inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-mono font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
               <CheckCircle2 className="w-3 h-3 text-emerald-600" />
               <span className="hidden sm:inline">Completed</span>
@@ -286,7 +301,7 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
                 <div>
                   <h3 className="font-display text-xl font-bold text-slate-900">Full Lesson Access</h3>
                   <p className="text-xs text-slate-600 mt-1 max-w-md mx-auto leading-relaxed">
-                    Sign in to access complete lesson text, formulas, video explanations, and interactive quizzes across all 216 curriculum lessons.
+                    Sign in to access complete lesson text, formulas, and curriculum progress tracking across all 216 lessons.
                   </p>
                 </div>
                 <div className="flex justify-center gap-3 pt-2">
@@ -322,47 +337,24 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
                   />
                 </section>
 
-                {/* ── CARD 04: VERIFIED MATERIAL · MACHINE · PRODUCT BLUEPRINT (0% MISMATCH) ── */}
+                {/* ── CARD 04: MATERIAL · MACHINE · PRODUCT BLUEPRINT ── */}
                 <MaterialMachineProductTriad
                   subjectSlug={subjectSlug}
+                  lessonSlug={lesson.slug}
                   lessonTitle={lesson.title}
                 />
 
-                {/* ── CARD 06: INTERACTIVE SELF-ASSESSMENT KNOWLEDGE CHECK ── */}
-                <InteractiveKnowledgeCheck
+                {/* ── CARD 06: LESSON COMPLETION ("MARK AS READ") & OPTIONAL QUIZ LINK ── */}
+                <LessonCompletionButton
+                  lessonId={lesson.id}
                   lessonSlug={lesson.slug}
-                  quizPassed={quizPassed}
-                  quizScore={userProgress?.quiz_score}
+                  initialCompleted={isCompleted}
+                  isSignedIn={Boolean(session)}
+                  hasActiveQuiz={hasActiveQuiz}
                 />
 
-                {/* ── CARD 07: KEY TAKEAWAYS CHEAT SHEET ── */}
-                <div className="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-6 shadow-xs space-y-3">
-                  <div className="flex items-center gap-2 text-emerald-900 font-display font-bold text-sm">
-                    <Lightbulb className="w-4 h-4 text-emerald-700" />
-                    <span>Summary Cheat Sheet &amp; GATE Takeaways</span>
-                  </div>
-                  <ul className="space-y-2 text-xs sm:text-sm text-emerald-950 font-sans leading-relaxed">
-                    <li className="flex items-start gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 mt-2 flex-shrink-0" />
-                      <span>Always evaluate molecular weight distribution (MWD) alongside zero-shear viscosity when calculating mold shear rates.</span>
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 mt-2 flex-shrink-0" />
-                      <span>Differential Scanning Calorimetry (DSC) provides $T_g$, $T_c$, and $T_m$ to define optimal processing temperatures.</span>
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 mt-2 flex-shrink-0" />
-                      <span>Comply with ASTM D638 / ISO 527 tensile specimen sizing to prevent premature necking artifacts.</span>
-                    </li>
-                  </ul>
-                </div>
-
-                {/* ── CARD 08: SHARE & DOWNLOAD TOOLS ── */}
-                <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs flex items-center justify-between flex-wrap gap-4">
-                  <div className="flex items-center gap-3">
-                    <Share2 className="w-4 h-4 text-[#2563EB]" />
-                    <span className="text-xs font-mono font-bold text-slate-800">Share with Study Group:</span>
-                  </div>
+                {/* ── CARD 07: SHARE TOOLS ── */}
+                <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs">
                   <LessonShareBar
                     lessonTitle={lesson.title}
                     lessonUrl={`https://polymerhubofindia.com/lessons/${lesson.slug}`}

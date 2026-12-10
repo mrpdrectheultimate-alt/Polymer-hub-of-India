@@ -140,7 +140,7 @@ function FormulasContent() {
           </h1>
 
           <p className="max-w-3xl mx-auto text-sm sm:text-base text-slate-600 leading-relaxed mb-8 font-normal">
-            Every mathematical relation, kinetic equation, rheological model, and shop-floor parameter mapped across all 216 curriculum lessons. KaTeX rendered, dimensionally verified, and backed by industrial worked examples.
+            Every mathematical relation, kinetic equation, rheological model, and shop-floor parameter mapped across all 216 curriculum lessons. KaTeX rendered and backed by textbook &amp; industrial worked examples.
           </p>
 
           {/* Quick Metrics Bar */}

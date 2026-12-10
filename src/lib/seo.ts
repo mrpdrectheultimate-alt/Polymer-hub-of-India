@@ -150,8 +150,8 @@ export const PAGE_METADATA = {
     description: 'Career paths for PPE graduates: Process Engineer, R&D Engineer, QA/QC, Sustainability Engineer, Medical Device, and Entrepreneurship. Salary bands, GATE prep, and learning roadmap.',
   },
   practice: {
-    title: 'Practice MCQs — Polymer Engineering Quiz',
-    description: 'Practice MCQ questions across all 15 subjects. GATE-mapped questions with detailed explanations. Test yourself on Polymer Chemistry, Processing, Rubber Technology, and more.',
+    title: 'Practice MCQs — Polymer Engineering Practice Suite',
+    description: 'Practice MCQ questions across core polymer engineering subjects. GATE-mapped questions covering Polymer Chemistry, Processing, Rubber Technology, and more.',
   },
   history: {
     title: 'History of Plastics — 162 Years That Remade Civilization',

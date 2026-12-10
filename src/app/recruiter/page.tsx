@@ -289,7 +289,7 @@ export default function RecruiterPage() {
           <ShieldAlert className="w-12 h-12 text-blue-600 mx-auto mb-4" />
           <h2 className="font-display text-2xl font-black text-ink mb-2">Recruiter Access Required</h2>
           <p className="text-sm text-ink/70 leading-relaxed mb-6">
-            Access to the Recruiter Talent search and Sponsored Challenges is restricted to verified industry hiring managers.
+            Access to Recruiter Talent search and Sponsored Challenges requires a recruiter account (preview mode available below).
           </p>
           <div className="border-4 border-blue-200 bg-blue-50 p-4 mb-6 text-left">
             <p className="font-mono text-[9px] font-black text-blue-700 uppercase mb-1">💡 Sandbox Testing Mode</p>

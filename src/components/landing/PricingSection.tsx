@@ -1,5 +1,6 @@
-import { Check, Crown, ShieldCheck, ArrowRight, Sparkles } from 'lucide-react'
+import { Check, Crown, ArrowRight, Sparkles } from 'lucide-react'
 import { PLATFORM_COUNTS, PRICING_AMOUNTS } from '@/lib/config/platform-counts'
+import { ACCESS_PROMISE, FREE_FEATURES, PREMIUM_FEATURES } from '@/lib/config/premium-features'
 
 export default function PricingSection() {
   return (
@@ -15,14 +16,14 @@ export default function PricingSection() {
             One platform. One simple plan.
           </h2>
           <p className="text-slate-600 text-base sm:text-lg mt-3 font-sans leading-relaxed">
-            Core learning is free forever. Unlock advanced shop-floor press solvers, full LaTeX formula derivations, and unlimited simulated GATE mock examinations with one transparent subscription.
+            {ACCESS_PROMISE.short} Unlock the {PLATFORM_COUNTS.premiumLessons} advanced Premium lessons, all shop-floor press solvers, and full virtual ASTM benches with one transparent subscription.
           </p>
         </div>
 
         {/* Pricing Cards Grid — Both in Matching Black with Premium Highlighted */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto items-stretch">
           
-          {/* Plan 1: Free Forever (Normal Black Card) */}
+          {/* Plan 1: Free Tier */}
           <div className="bg-gradient-to-b from-[#0B132B] to-[#090F20] text-white rounded-3xl border border-slate-800 p-8 flex flex-col justify-between shadow-xl hover:border-slate-700 transition-all relative">
             <div>
               <div className="flex items-center justify-between mb-4">
@@ -30,7 +31,7 @@ export default function PricingSection() {
                   Essential Learning
                 </span>
                 <span className="text-[10px] font-mono font-bold px-2.5 py-1 rounded-full bg-slate-800/80 text-slate-300 border border-slate-700">
-                  Free Forever
+                  {ACCESS_PROMISE.freeTierPeriod}
                 </span>
               </div>
 
@@ -40,23 +41,14 @@ export default function PricingSection() {
               </div>
 
               <p className="text-xs text-slate-300 font-sans mb-6 leading-relaxed">
-                Complete access to the curriculum, core 3D molecular viewer, and shop-floor defect diagnostics for all students.
+                {ACCESS_PROMISE.freeTierTagline}
               </p>
 
               <div className="space-y-3 pt-4 border-t border-slate-800 mb-8">
-                {[
-                  `All ${PLATFORM_COUNTS.subjects} core subjects & ${PLATFORM_COUNTS.lessons} curriculum lessons online`,
-                  '3 Core shop-floor press solvers (Tonnage, Shrinkage, Cycle Time)',
-                  '3 Foundational ASTM testing labs (Tensile, MFI, Izod Impact)',
-                  '20+ Base & engineering polymers property specs (PP, HDPE, PC, PA66)',
-                  '15 AI Polymer Copilot queries per day',
-                  'GATE 2025–2026 PYQ papers & 5-question demo CBT mock test',
-                  'Interactive 3D molecular viewer (100+ models)',
-                  '3 Offline A4 PDF lesson notes per month',
-                ].map((feat) => (
-                  <div key={feat} className="flex items-start gap-2.5 text-xs text-slate-200 font-sans">
+                {FREE_FEATURES.map((feat) => (
+                  <div key={feat.id} className="flex items-start gap-2.5 text-xs text-slate-200 font-sans">
                     <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                    <span>{feat}</span>
+                    <span>{feat.label}</span>
                   </div>
                 ))}
               </div>
@@ -66,7 +58,7 @@ export default function PricingSection() {
               href="#waitlist"
               className="w-full py-4 rounded-xl font-mono font-bold text-slate-200 bg-slate-800/90 hover:bg-slate-700 hover:text-white text-xs uppercase tracking-wider transition-all text-center flex items-center justify-center gap-2 border border-slate-700 shadow-md"
             >
-              <span>Get Free Day-1 Access</span>
+              <span>Get Free Access</span>
               <ArrowRight className="w-4 h-4" />
             </a>
           </div>
@@ -76,7 +68,7 @@ export default function PricingSection() {
             
             {/* Top Luminous Badge */}
             <div className="absolute top-0 right-0 bg-gradient-to-l from-amber-500 to-amber-600 text-slate-950 font-mono font-black text-[10px] uppercase px-4 py-1.5 rounded-bl-xl tracking-wider shadow-md">
-              Waitlist 50% Off Perks
+              Premium Plan
             </div>
 
             <div>
@@ -85,7 +77,7 @@ export default function PricingSection() {
                   <Crown className="w-4 h-4 text-amber-400" /> Complete Engineering Suite
                 </span>
                 <span className="text-[10px] font-mono font-bold px-2.5 py-1 rounded-full bg-blue-500/20 text-blue-300 border border-blue-400/30">
-                  Early-Bird Lock
+                  Full Library
                 </span>
               </div>
 
@@ -93,39 +85,29 @@ export default function PricingSection() {
                 <span className="text-4xl sm:text-5xl font-extrabold font-display text-white">₹{PRICING_AMOUNTS.monthlyInr}</span>
                 <span className="text-xs font-mono text-slate-400 uppercase">/ Month</span>
                 <span className="text-[11px] font-mono text-amber-400 font-bold ml-1">
-                  (₹74/mo with Waitlist Pass)
+                  (or ₹{PRICING_AMOUNTS.annualInr.toLocaleString('en-IN')}/yr)
                 </span>
               </div>
 
               <p className="text-xs text-slate-300 font-sans mb-6 leading-relaxed">
-                Full industrial engineering calculators, {PLATFORM_COUNTS.astmTestingBenches} ASTM testing benches, complete 11-year GATE XE5 (formerly XE-F) archive, and 30-question CBT mock exam with derivations.
+                {ACCESS_PROMISE.premiumTierTagline}
               </p>
 
               <div className="space-y-3 pt-4 border-t border-slate-800 mb-8">
-                {[
-                  'Everything in Free Core Access included',
-                  `All ${PLATFORM_COUNTS.industrialCalculators} industrial shop-floor press calculators (Cooling, Shear, Gate Freeze)`,
-                  `All ${PLATFORM_COUNTS.astmTestingBenches} ASTM virtual testing benches with virtual physics simulations`,
-                  'Full 11-Year GATE XE5 (formerly XE-F) PYQs (2016–2026) with official keys',
-                  'Full 30-Question timed GATE CBT mock test with step-by-step LaTeX derivations',
-                  'Specialty high-performance aerospace resins (PEEK, PTFE, PVDF, PEI)',
-                  'Unlimited AI Polymer Copilot queries & document RAG',
-                  'Unlimited offline A4 PDF lesson booklet exports',
-                  'Priority member engineering support within 24h',
-                ].map((feat) => (
-                  <div key={feat} className="flex items-start gap-2.5 text-xs text-slate-200 font-sans">
+                {PREMIUM_FEATURES.map((feat) => (
+                  <div key={feat.id} className="flex items-start gap-2.5 text-xs text-slate-200 font-sans">
                     <Check className="w-4 h-4 text-blue-400 shrink-0 mt-0.5" />
-                    <span>{feat}</span>
+                    <span>{feat.label}</span>
                   </div>
                 ))}
               </div>
             </div>
 
             <a
-              href="#waitlist"
+              href="/pricing"
               className="w-full py-4 rounded-xl font-mono font-bold text-white bg-blue-600 hover:bg-blue-500 shadow-xl shadow-blue-600/35 text-xs uppercase tracking-wider transition-all text-center flex items-center justify-center gap-2 group-hover:shadow-2xl"
             >
-              <span>Lock Early-Bird Rate on Waitlist</span>
+              <span>View Premium Options</span>
               <ArrowRight className="w-4 h-4" />
             </a>
 

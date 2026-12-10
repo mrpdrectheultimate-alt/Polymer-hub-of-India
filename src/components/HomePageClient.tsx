@@ -468,7 +468,7 @@ export default function HomePageClient({ realSignupCount }: { realSignupCount: n
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
             <div>
               <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-mono font-bold uppercase tracking-wider mb-2">
-                <Building2 className="w-3.5 h-3.5 text-emerald-600" /> Industry Connection &middot; Verified Schedule
+                <Building2 className="w-3.5 h-3.5 text-emerald-600" /> Industry Connection &middot; Industry Calendar
               </div>
               <h2 className="text-2xl sm:text-3xl font-bold font-display text-slate-900">
                 The Polymer Industry &mdash; Live
@@ -560,7 +560,7 @@ export default function HomePageClient({ realSignupCount }: { realSignupCount: n
               {
                 icon: <Target className="h-7 w-7 text-[#2563EB]" />,
                 title: '🎯 GATE XE5 Aspirant',
-                description: 'Prepare systematically with topic-wise quizzes, formula flashcards, and full-length simulated mock tests.',
+                description: 'Prepare systematically with official GATE XE paper links, formula flashcards, and a 30-question MCQ practice set.',
                 path: '/gate-mock'
               }
             ].map((path) => (

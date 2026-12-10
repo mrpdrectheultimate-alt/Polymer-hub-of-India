@@ -37,7 +37,7 @@ export default function HodDashboardPage() {
     try {
       const res = await fetch('/api/hod/seats')
       if (res.status === 401) {
-        setError('Please log in with your verified institutional account.')
+        setError('Please log in with your institutional account.')
         setLoading(false)
         return
       }

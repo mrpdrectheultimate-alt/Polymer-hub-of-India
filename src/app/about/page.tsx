@@ -104,7 +104,7 @@ export default function AboutPage() {
               <div className="font-mono text-xs font-bold text-emerald-600 uppercase">Principle 02</div>
               <h4 className="font-display font-bold text-base text-slate-900">100% Free Core Access</h4>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Every student in India deserves access to foundational education regardless of finances. The core curriculum remains free forever.
+                Every student in India deserves access to foundational education regardless of finances. Core curriculum lessons are free to read; any change will be announced in advance.
               </p>
             </div>
             <div className="bg-white p-6 rounded-2xl border-2 border-slate-200 shadow-xs space-y-2">

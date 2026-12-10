@@ -265,7 +265,7 @@ export default function SubjectPracticePage() {
 
           <div className="flex items-center gap-3">
             <div className="px-4 py-2 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-xs font-mono text-xs text-white">
-              <span className="text-slate-400 uppercase text-[10px] block">Verified Score</span>
+              <span className="text-slate-400 uppercase text-[10px] block">Practice Score</span>
               <span className="text-base font-bold text-emerald-400">{correctCount}</span>
               <span className="text-slate-400"> / {questions.length}</span>
             </div>

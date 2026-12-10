@@ -40,6 +40,30 @@ export interface AwardXPResult {
   error?: string
 }
 
+export const CLIENT_BLOCKED_XP_ACTIONS = new Set([
+  'premium_upgrade',
+  'challenge_accepted',
+  'badge_earned',
+  'lesson_complete',
+  'lesson_start',
+])
+
+const VALID_SIMULATION_IDS = new Set([
+  'charpy_tester',
+  'dsc_analyzer',
+  'flexural_tester',
+  'hardness_tester',
+  'haze_tester',
+  'hdt_tester',
+  'izod_tester',
+  'mfi_tester',
+  'mvr-iso-1133',
+  'mvr_tester',
+  'tensile_tester',
+  'tga_analyzer',
+  'vicat_tester',
+])
+
 export async function awardUserXP(
   supabase: SupabaseClient,
   { userId, action, reference }: AwardXPParams
@@ -56,14 +80,47 @@ export async function awardUserXP(
     }
   }
 
-  // 1. Check idempotency if a unique reference (e.g. payment ID or attempt ID) is provided
-  if (reference) {
+  const today = new Date().toISOString().split('T')[0]
+
+  // Normalize reference to enforce per-action caps and prevent replay / arbitrary-ref farming
+  let effectiveReference = reference ? String(reference).trim() : null
+  if (action === 'simulation_run') {
+    if (!effectiveReference || !VALID_SIMULATION_IDS.has(effectiveReference)) {
+      return {
+        success: false,
+        xp_earned: 0,
+        total_xp: 0,
+        new_badges: [],
+        streak: 0,
+        error: 'Invalid or missing simulation identifier.'
+      }
+    }
+    effectiveReference = `${effectiveReference}:${today}`
+  } else if (action === 'gate_pass' || action === 'gate_top') {
+    effectiveReference = `gate-mock-${today}`
+  } else if (action === 'profile_complete') {
+    effectiveReference = 'profile_complete'
+  } else if (action === 'streak_day') {
+    effectiveReference = today
+  } else if (!effectiveReference) {
+    return {
+      success: false,
+      xp_earned: 0,
+      total_xp: 0,
+      new_badges: [],
+      streak: 0,
+      error: `Reference identifier is required for XP action "${action}".`
+    }
+  }
+
+  // 1. Check idempotency against xp_log using the normalized reference
+  if (effectiveReference) {
     const { data: existingLog } = await supabase
       .from('xp_log')
       .select('id')
       .eq('user_id', userId)
       .eq('action', action)
-      .eq('reference', reference)
+      .eq('reference', effectiveReference)
       .limit(1)
 
     if (existingLog && existingLog.length > 0) {
@@ -88,7 +145,7 @@ export async function awardUserXP(
     user_id: userId,
     action,
     xp_earned: xp,
-    reference: reference ?? null
+    reference: effectiveReference
   })
 
   // 3. Fetch current profile
@@ -126,7 +183,6 @@ export async function awardUserXP(
   }
 
   // 3. Streak calculation logic
-  const today = new Date().toISOString().split('T')[0]
   const lastActive = profile.last_active_date
   let newStreak = profile.current_streak ?? 0
 

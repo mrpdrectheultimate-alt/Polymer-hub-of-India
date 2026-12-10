@@ -1,6 +1,7 @@
 // src/app/terms/page.tsx — Enterprise Terms of Service & Educational Use Agreement
 import Link from 'next/link'
 import { ShieldCheck, Scale, CheckCircle2, ArrowLeft, AlertCircle, Sparkles } from 'lucide-react'
+import { ACCESS_PROMISE, AI_TUTOR_DISCLAIMER, LEGAL_PREMIUM_SUMMARY } from '@/lib/config/premium-features'
 
 export const metadata = {
   title: 'Terms of Service & User Agreement | PolymerHub',
@@ -56,7 +57,7 @@ export default function TermsPage() {
           <ul className="space-y-2 text-xs sm:text-sm text-slate-700">
             <li className="flex items-start gap-2">
               <CheckCircle2 className="w-4 h-4 text-emerald-600 mt-0.5 flex-shrink-0" />
-              <span><strong>Allowed:</strong> Studying course modules, saving formula notes, sharing verified project links, and taking practice GATE mock exams.</span>
+              <span><strong>Allowed:</strong> Studying course modules, saving formula notes, sharing project links, and taking practice GATE mock exams.</span>
             </li>
             <li className="flex items-start gap-2">
               <AlertCircle className="w-4 h-4 text-rose-600 mt-0.5 flex-shrink-0" />
@@ -87,7 +88,7 @@ export default function TermsPage() {
             <span className="text-blue-600 font-mono text-base">03.</span> AI Tutor &amp; Interactive Tools Fair Use
           </h2>
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Our AI Tutor utilizes retrieval-augmented generation (RAG) to ground answers in verified polymer science literature. Users agree to use the AI Tutor responsibly:
+            {AI_TUTOR_DISCLAIMER} Users agree to use the AI Tutor responsibly:
           </p>
           <ul className="space-y-2 text-xs sm:text-sm text-slate-700">
             <li className="flex items-start gap-2">
@@ -107,7 +108,7 @@ export default function TermsPage() {
             <span className="text-blue-600 font-mono text-base">04.</span> Subscriptions, Payments &amp; Cancellation
           </h2>
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            All core curriculum lessons remain permanently free. Premium subscriptions (₹149/mo or ₹1,429/yr) unlock unlimited AI tutoring, downloadable offline PDF study packs, and verified completion certificates.
+            {LEGAL_PREMIUM_SUMMARY} {ACCESS_PROMISE.noCertificatesNote}
           </p>
           <div className="bg-emerald-50 border border-emerald-200 p-4 rounded-xl text-xs sm:text-sm text-emerald-950 space-y-2">
             <p className="font-bold flex items-center gap-1.5 text-emerald-800">
@@ -131,7 +132,7 @@ export default function TermsPage() {
             <span className="text-blue-600 font-mono text-base">05.</span> Examination Non-Affiliation Disclaimer (GATE XE5 &amp; PYQs)
           </h2>
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            PolymerHub of India provides practice mock exams, question sets, previous-year question papers (2016–2026), and syllabus guidance for competitive examinations including <strong>GATE XE5 (Polymer Science and Engineering, formerly XE-F)</strong>.
+            PolymerHub of India provides practice mock exams, question sets, links to official previous-year question papers (2016–2026 where available), and syllabus guidance for competitive examinations including <strong>GATE XE5 (Polymer Science and Engineering, formerly XE-F)</strong>.
           </p>
           <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs sm:text-sm text-slate-700 space-y-2">
             <p className="font-bold text-slate-900">Nominative Fair Use &amp; Educational Fair Dealing Notice:</p>
@@ -166,7 +167,7 @@ export default function TermsPage() {
             </li>
             <li className="flex items-start gap-2">
               <AlertCircle className="w-4 h-4 text-amber-600 mt-0.5 flex-shrink-0" />
-              <span><strong>Critical Applications:</strong> In safety-critical sectors (aerospace, medical polymers, automotive structural components), formulas must be validated by certified laboratory testing under ASTM/ISO standards and licensed professional engineering personnel.</span>
+              <span><strong>Critical Applications:</strong> In safety-critical sectors (aerospace, medical polymers, automotive structural components), platform outputs and formulas are based on ASTM/ISO methods; not a substitute for physical laboratory testing by qualified engineering personnel.</span>
             </li>
           </ul>
         </section>
@@ -186,7 +187,7 @@ export default function TermsPage() {
             </li>
             <li className="flex items-start gap-2">
               <CheckCircle2 className="w-4 h-4 text-emerald-600 mt-0.5 flex-shrink-0" />
-              <span><strong>Algorithmic Queue Positions:</strong> Queue numbers are allocated chronologically based on verified registration timestamp to coordinate phased platform onboarding.</span>
+              <span><strong>Algorithmic Queue Positions:</strong> Queue numbers are allocated chronologically based on registration timestamp to coordinate phased platform onboarding.</span>
             </li>
             <li className="flex items-start gap-2">
               <CheckCircle2 className="w-4 h-4 text-blue-600 mt-0.5 flex-shrink-0" />
@@ -198,7 +199,7 @@ export default function TermsPage() {
             </li>
             <li className="flex items-start gap-2">
               <CheckCircle2 className="w-4 h-4 text-emerald-600 mt-0.5 flex-shrink-0" />
-              <span><strong>Core Access Guarantee:</strong> PolymerHub guarantees that upon full release, access to all 19 core academic subjects (216 curriculum lessons), the 3D molecular viewer, and basic defect troubleshooting remains 100% free forever for all verified students.</span>
+              <span><strong>Core Access Notice:</strong> {ACCESS_PROMISE.short}</span>
             </li>
           </ul>
         </section>
@@ -224,7 +225,7 @@ export default function TermsPage() {
             </Link>
             <span>&bull;</span>
             <Link href="/legal" className="text-amber-400 font-bold hover:underline">
-              Legal &amp; Provenance Charter &rarr;
+              Legal &amp; Attribution Notice &rarr;
             </Link>
             <span>&bull;</span>
             <Link href="/privacy" className="text-blue-400 hover:underline">

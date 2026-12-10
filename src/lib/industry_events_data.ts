@@ -119,7 +119,7 @@ export const VERIFIED_INDUSTRY_EVENTS: IndustryEvent[] = [
     state: 'Maharashtra',
     venue: 'Nehru Centre, Dr. Annie Besant Road, Worli, Mumbai, Maharashtra 400018',
     focus: 'Biodegradable polymers, PLA, PHA, bio-PBS, compostable carry bags, industrial composting standards, and bio-based packaging solutions.',
-    focusTags: ['Bio-Plastics', 'PLA & PHA', 'Compostable Materials', 'Sustainable Packaging', 'CPCB Certified'],
+    focusTags: ['Bio-Plastics', 'PLA & PHA', 'Compostable Materials', 'Sustainable Packaging'],
     organizer: 'BIOPLASTEX Secretariat & Bioplastics Council India',
     sourceName: 'BIOPLASTEX Official Portal',
     sourceUrl: 'https://www.bioplastex.com',
@@ -598,7 +598,7 @@ export const VERIFIED_INDUSTRY_EVENTS: IndustryEvent[] = [
       { step: '03', title: 'Smart Factory & Mould Sensors', desc: 'IoT cavity pressure sensors, automated robotic demolding arms, and energy monitoring dashboards.' }
     ],
     studentMode: {
-      advice: 'Official dates verified on BIEC/Triune portal: July 9–12, 2027 at BIEC Bengaluru. Excellent show for composite materials and additive manufacturing.',
+      advice: 'Dates per organiser\'s site as of Dec 2026 (July 9–12, 2027 at BIEC Bengaluru); confirm before planning. Useful show for composite materials and additive manufacturing.',
       keyPavilions: ['Advanced Composites & 3D Printing Hall', 'Precision Machinery Hall', 'Smart Factory & Automation Zone'],
       networkingTip: 'Visit composite prepreg stalls and ask application specialists about classical lamination theory matrix validation.'
     }

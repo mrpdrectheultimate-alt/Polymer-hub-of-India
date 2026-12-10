@@ -1,6 +1,7 @@
 // src/app/legal/page.tsx — Enterprise Legal, Copyright & Academic Provenance Charter
 import Link from 'next/link'
 import { Scale, ShieldCheck, CheckCircle2, ArrowLeft, AlertTriangle, BookOpen, Mail, Share2, Database, Calculator, GraduationCap, Users, Cpu, Layers } from 'lucide-react'
+import { PLATFORM_COUNTS } from '@/lib/config/platform-counts'
 
 export const metadata = {
   title: 'Legal, Copyright & Academic Provenance Charter | PolymerHub',
@@ -145,7 +146,7 @@ export default function LegalProvenancePage() {
             <span className="text-blue-600 font-mono text-base">05.</span> Education Hub, College Data, Fees &amp; Scholarships
           </h2>
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Our Education Hub catalogs 84 degree/diploma programs across institutions (CIPET, ICT Mumbai, IIT Delhi, Anna University) alongside 17 verified government and private scholarship opportunities:
+            Our Education Hub catalogs {PLATFORM_COUNTS.educationPrograms} degree/diploma programs across institutions (CIPET, ICT Mumbai, IIT Delhi, Anna University) alongside {PLATFORM_COUNTS.scholarships} listed government and private scholarship opportunities:
           </p>
           <div className="bg-purple-50/60 border border-purple-200 p-4 rounded-xl text-xs sm:text-sm text-purple-950 space-y-1">
             <p className="font-bold flex items-center gap-1.5 text-purple-900">
@@ -206,7 +207,7 @@ export default function LegalProvenancePage() {
             <span className="text-blue-600 font-mono text-base">08.</span> GATE XE5 Non-Affiliation &amp; Previous-Year Papers Fair Dealing
           </h2>
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            PolymerHub publishes study materials, syllabi breakdowns, previous-year question papers (2016–2026), and simulated CBT mock exams for <strong>GATE XE5 (Polymer Science and Engineering, formerly XE-F)</strong>:
+            PolymerHub publishes study materials, syllabi breakdowns, links to official previous-year question papers (2016–2026 where available), and MCQ practice sets for <strong>GATE XE5 (Polymer Science and Engineering, formerly XE-F)</strong>:
           </p>
           <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs sm:text-sm text-slate-700 space-y-2">
             <p className="font-bold text-slate-900">Legal Provenance &amp; Institutional Separation:</p>

@@ -1,6 +1,6 @@
 import { createClient } from '@/lib/supabase/server'
 import { NextRequest, NextResponse } from 'next/server'
-import { awardUserXP } from '@/lib/xp'
+import { awardUserXP, CLIENT_BLOCKED_XP_ACTIONS } from '@/lib/xp'
 
 export async function POST(req: NextRequest) {
   try {
@@ -9,8 +9,12 @@ export async function POST(req: NextRequest) {
     if (!user) return NextResponse.json({ error: 'Not authenticated' }, { status: 401 })
 
     const body = await req.json()
-    const action = body.action
+    const action = typeof body.action === 'string' ? body.action : ''
     const reference = body.reference ?? body.referenceId ?? body.simulationId ?? null
+
+    if (CLIENT_BLOCKED_XP_ACTIONS.has(action)) {
+      return NextResponse.json({ error: `Action "${action}" cannot be self-awarded.` }, { status: 403 })
+    }
 
     const result = await awardUserXP(supabase, {
       userId: user.id,

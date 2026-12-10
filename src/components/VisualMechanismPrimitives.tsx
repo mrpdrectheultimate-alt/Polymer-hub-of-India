@@ -50,7 +50,7 @@ export function ROMPMechanismSVG({ title = 'Ring-Opening Metathesis Polymerizati
         </g>
       </svg>
       <figcaption className="mt-3 text-xs font-mono text-slate-500 text-center">
-        IUPAC Verified Metathesis Cycle: Coordination of olefin to Ruthenium alkylidene followed by formal [2+2] cycloaddition to yield a ruthenacyclobutane, which undergoes cycloreversion relieving ring strain to drive living chain growth.
+        Chauvin mechanism: Coordination of olefin to Ruthenium alkylidene followed by formal [2+2] cycloaddition to yield a ruthenacyclobutane, which undergoes cycloreversion relieving ring strain to drive living chain growth.
       </figcaption>
     </figure>
   )

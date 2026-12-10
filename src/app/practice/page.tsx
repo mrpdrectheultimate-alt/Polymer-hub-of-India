@@ -257,7 +257,7 @@ export default function PracticePage() {
           type: q.type || 'mcq',
           options: q.options || (q.option_a ? [`A. ${q.option_a}`, `B. ${q.option_b}`, `C. ${q.option_c}`, `D. ${q.option_d}`] : null),
           correct_answer: q.correct_answer || q.correct_option || 'A',
-          explanation: q.explanation || 'Detailed chemical engineering derivation verified by PolymerHub.',
+          explanation: q.explanation || 'Detailed chemical engineering explanation.',
           difficulty: q.difficulty || 'medium',
           topic: q.topic || 'Core Engineering Unit',
           is_gate_relevant: q.is_gate_relevant ?? true,
@@ -991,7 +991,7 @@ export default function PracticePage() {
               </h3>
               <p className="text-slate-300 text-xs sm:text-sm mt-2 max-w-xl font-light leading-relaxed">
                 Ask our AI Tutor to break down any step-growth kinetics, WLF temperature shift equation, 
-                or composite stress-strain matrix with verified derivations.
+                or composite stress-strain matrix with step-by-step derivations.
               </p>
 
               <div className="flex flex-wrap gap-2 mt-4">

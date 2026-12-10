@@ -18,7 +18,7 @@ import {
   AlertCircle
 } from 'lucide-react'
 
-import { getBookBySlug, LibraryBook } from '@/lib/library_data'
+import { getBookBySlug, HIDDEN_LIBRARY_SLUGS, LibraryBook } from '@/lib/library_data'
 import LibraryBookCover from '@/components/LibraryBookCover'
 
 export default function BookDetailPage() {
@@ -28,6 +28,10 @@ export default function BookDetailPage() {
 
   useEffect(() => {
     async function loadBook() {
+      if (HIDDEN_LIBRARY_SLUGS.has(slug as string)) {
+        setLoading(false)
+        return
+      }
       const fallbackBook = getBookBySlug(slug as string)
 
       try {
@@ -113,7 +117,7 @@ export default function BookDetailPage() {
             )}
             {isClassB && (
               <span className="px-2.5 py-1 rounded bg-emerald-100 text-emerald-900 border border-emerald-300 text-[10px] font-mono font-bold uppercase">
-                🟢 Class B: Open Access PDF
+                Class B: External PDF
               </span>
             )}
             {isClassD && (
@@ -193,7 +197,7 @@ export default function BookDetailPage() {
                   rel="noopener noreferrer"
                   className="w-full flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-mono font-bold text-xs uppercase py-3 rounded-xl shadow-xs transition-all"
                 >
-                  <Download className="w-4 h-4" /> Download / Open Verified PDF
+                  <Download className="w-4 h-4" /> Open PDF (external)
                 </a>
               )}
 
@@ -242,7 +246,7 @@ export default function BookDetailPage() {
               <p className="text-sm text-slate-600 mt-2 font-medium">by {book.authors}</p>
             </div>
 
-            {/* Legal Class Partition Warning / Notice */}
+            {/* Catalog Category Notice */}
             <div className={`p-4 rounded-xl border text-xs font-mono leading-relaxed ${
               isClassA ? 'bg-purple-50 border-purple-200 text-purple-950' :
               isClassB ? 'bg-emerald-50 border-emerald-200 text-emerald-950' :
@@ -250,7 +254,7 @@ export default function BookDetailPage() {
             }`}>
               <div className="flex items-center gap-2 font-bold mb-1 uppercase tracking-wider">
                 <CheckCircle2 className="w-4 h-4 text-[#2563EB]" />
-                Legal Partition Status: {book.legal_class}
+                Catalog Category: {book.legal_class}
               </div>
               <p>{book.notice}</p>
             </div>
@@ -280,6 +284,7 @@ export default function BookDetailPage() {
           </div>
 
           {/* Table of Contents / Chapter Syllabus Overview */}
+          {book.toc.length > 0 && (
           <div className="bg-white rounded-2xl border border-slate-200/90 p-6 md:p-8 shadow-xs space-y-4">
             <h3 className="font-display font-bold text-lg text-slate-900 flex items-center justify-between">
               <span>Table of Contents / Chapter Index</span>
@@ -309,6 +314,7 @@ export default function BookDetailPage() {
               ))}
             </div>
           </div>
+          )}
 
         </div>
       </div>

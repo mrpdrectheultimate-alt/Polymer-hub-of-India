@@ -68,6 +68,12 @@ export function MvrTester({ onComplete }: { onComplete?: () => void }) {
         setResults(finalResults)
         setRunning(false)
 
+        fetch('/api/xp/award', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'simulation_run', simulationId: 'mvr_tester' })
+        }).catch(err => console.error(err))
+
         fetch('/api/simulations/sessions', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },

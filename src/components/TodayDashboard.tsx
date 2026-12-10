@@ -80,6 +80,7 @@ export default function TodayDashboard({
   const [selectedRegion, setSelectedRegion] = useState<string>('all')
   const [selectedCategory, setSelectedCategory] = useState<string>('all')
   const [searchQuery, setSearchQuery] = useState<string>('')
+  const [visibleCount, setVisibleCount] = useState<number>(12)
 
   // Filter items based on active tabs & search
   const filteredItems = useMemo(() => {
@@ -102,6 +103,10 @@ export default function TodayDashboard({
   const standardItems = useMemo(() => {
     return filteredItems.filter((i) => i.id !== featured?.id)
   }, [filteredItems, featured])
+
+  const visibleStandardItems = useMemo(() => {
+    return standardItems.slice(0, visibleCount)
+  }, [standardItems, visibleCount])
 
   // Compute insights
   const indiaCount = initialItems.filter((i) => i.region === 'India').length
@@ -287,7 +292,7 @@ export default function TodayDashboard({
 
               {/* 📰 Standard Stories Grid (2 Columns) */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                {standardItems.map((item) => {
+                {visibleStandardItems.map((item) => {
                   const catConfig = LOCKED_CATEGORY_MAP[item.category]
                   return (
                     <article
@@ -357,6 +362,18 @@ export default function TodayDashboard({
                   )
                 })}
               </div>
+
+              {standardItems.length > visibleStandardItems.length && (
+                <div className="flex justify-center pt-2">
+                  <button
+                    type="button"
+                    onClick={() => setVisibleCount((prev) => prev + 12)}
+                    className="px-6 py-3 bg-white hover:bg-slate-900 hover:text-white text-slate-900 border-2 border-slate-900 rounded-xl font-mono text-xs font-bold uppercase tracking-wider transition-colors shadow-xs cursor-pointer"
+                  >
+                    Load Earlier Stories ({standardItems.length - visibleStandardItems.length} remaining)
+                  </button>
+                </div>
+              )}
 
             </div>
           )}

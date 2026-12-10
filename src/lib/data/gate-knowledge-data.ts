@@ -38,12 +38,14 @@ export interface GatePyqPaperItem {
   legacySectionCode: string
   canonicalSectionCode: string
   sectionName: string
-  marksTotal: number
-  questionsCount: number
-  officialQuestionPaperPdfUrl: string
-  officialAnswerKeyPdfUrl: string
+  marksTotal: number | null
+  questionsCount: number | null
+  officialQuestionPaperPdfUrl: string | null
+  officialAnswerKeyPdfUrl: string | null
+  polymerSectionStartPage: number | null
+  answerKeyStartPage: number | null
   keyFocusAreas: string[]
-  verifiedStatus: 'official_verified'
+  verifiedStatus: 'official_verified' | 'paper_only' | 'not_on_portal'
 }
 
 export interface GateAdmissionProgram {
@@ -78,13 +80,15 @@ export const GATE_PYQ_ARCHIVE: GatePyqPaperItem[] = [
     sectionName: 'Polymer Science and Engineering',
     marksTotal: 35,
     questionsCount: 22,
-    officialQuestionPaperPdfUrl: 'https://gate2026.iitg.ac.in/doc/QP/XE_2026.pdf',
-    officialAnswerKeyPdfUrl: 'https://gate2026.iitg.ac.in/doc/AnswerKeys/XE_Key_2026.pdf',
+    officialQuestionPaperPdfUrl: 'https://gate2026.iitg.ac.in/doc/download/2026/QPs/XE.pdf',
+    officialAnswerKeyPdfUrl: 'https://gate2026.iitg.ac.in/doc/download/2026/Keys/XE_Keys.pdf',
+    polymerSectionStartPage: 73,
+    answerKeyStartPage: 3,
     keyFocusAreas: [
-      'Carothers equation stoichiometry & gel point math',
-      'Non-Newtonian shear-thinning power law flow in extrusion dies',
-      'ASTM D638 tensile engineering yield vs ultimate strength',
-      'Differential Scanning Calorimetry (DSC) cold crystallization exothermic peak'
+      'Butyl rubber synthesis & Norrish-Smith (Trommsdorff) gel effect',
+      'Step-growth polyester molar mass at 99.6% conversion & Mark-Houwink constant',
+      'PVC plasticization, Fox Tg equation, and PP/Nylon 66 compatibilizers',
+      'Maxwell viscoelastic stress relaxation & single-screw open-discharge throughput'
     ],
     verifiedStatus: 'official_verified'
   },
@@ -96,13 +100,15 @@ export const GATE_PYQ_ARCHIVE: GatePyqPaperItem[] = [
     sectionName: 'Polymer Science and Engineering',
     marksTotal: 35,
     questionsCount: 22,
-    officialQuestionPaperPdfUrl: 'https://gate2027.iitm.ac.in/download?paper=XE&year=2025',
-    officialAnswerKeyPdfUrl: 'https://gate2027.iitm.ac.in/download?paper=XE_KEY&year=2025',
+    officialQuestionPaperPdfUrl: 'https://gate2027.iitm.ac.in/static/doc/download/2025/XE2025.pdf',
+    officialAnswerKeyPdfUrl: 'https://gate2027.iitm.ac.in/static/doc/download/2025_Key/XE_Keys.pdf',
+    polymerSectionStartPage: 70,
+    answerKeyStartPage: 4,
     keyFocusAreas: [
-      'Mayo-Lewis copolymerization azeotropic composition',
-      'Free volume theory and Fox equation for miscible blends',
-      'Notched Izod (ASTM D256) cantilever striking geometry',
-      'Resin Transfer Moulding (RTM) Darcy preform permeability'
+      'Dilute solution viscometry, Mark-Houwink law, & unperturbed chain dimensions',
+      'PET glycolysis depolymerization & monomer reactivity ratios (r1, r2)',
+      'Semi-crystalline density fraction & sulfur vulcanization crosslink stoichiometry',
+      'Injection moulding gate pressure profiles & extruder zone functions'
     ],
     verifiedStatus: 'official_verified'
   },
@@ -114,13 +120,15 @@ export const GATE_PYQ_ARCHIVE: GatePyqPaperItem[] = [
     sectionName: 'Polymer Science and Engineering',
     marksTotal: 35,
     questionsCount: 22,
-    officialQuestionPaperPdfUrl: 'https://gate2027.iitm.ac.in/download?paper=XE&year=2024',
-    officialAnswerKeyPdfUrl: 'https://gate2027.iitm.ac.in/download?paper=XE_KEY&year=2024',
+    officialQuestionPaperPdfUrl: 'https://gate2027.iitm.ac.in/static/doc/download/2024/XE24S6.pdf',
+    officialAnswerKeyPdfUrl: 'https://gate2027.iitm.ac.in/static/doc/download/2024/XEFinalAnswerKey.pdf',
+    polymerSectionStartPage: 72,
+    answerKeyStartPage: 3,
     keyFocusAreas: [
-      'Living anionic polymerization Poisson MWD & PDI ~ 1.0',
-      'Voigt longitudinal vs Reuss transverse Rule of Mixtures',
-      'Melt Flow Index (ASTM D1238) inverse viscosity relationship',
-      'Sulfur vulcanization zinc oxide accelerator activation'
+      'Free-radical copolymerization kinetics & polyamide-66 reaction stoichiometry',
+      'Three-parameter Carreau shear-thinning model & Kelvin-Voigt viscoelasticity',
+      'Die swell elastic recovery, MFI vs MW/viscosity, & PVC stabilizer compounding',
+      'Fox miscible blend Tg (PPO/PS) & unidirectional CFRP elastic modulus'
     ],
     verifiedStatus: 'official_verified'
   },
@@ -132,13 +140,15 @@ export const GATE_PYQ_ARCHIVE: GatePyqPaperItem[] = [
     sectionName: 'Polymer Science and Engineering',
     marksTotal: 35,
     questionsCount: 22,
-    officialQuestionPaperPdfUrl: 'https://gate2027.iitm.ac.in/download?paper=XE&year=2023',
-    officialAnswerKeyPdfUrl: 'https://gate2027.iitm.ac.in/download?paper=XE_KEY&year=2023',
+    officialQuestionPaperPdfUrl: 'https://gate2027.iitm.ac.in/static/doc/download/2023/xe_2023.pdf',
+    officialAnswerKeyPdfUrl: 'https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2023/XE_ANS_GATE2023.pdf',
+    polymerSectionStartPage: 66,
+    answerKeyStartPage: 3,
     keyFocusAreas: [
-      'Williams-Landel-Ferry (WLF) shift factor limits (Tg to Tg+100°C)',
-      'Single-screw extruder drag flow vs pressure back-flow',
-      'Heat Deflection Temperature (ASTM D648) 0.455 vs 1.82 MPa',
-      'PET stretch blow moulding biaxial strain crystallization'
+      'Ziegler-Natta catalysts, atactic polystyrene synthesis, & lipase ester cleavage',
+      'Melt creep recovery, single-screw extruder mass output, & PVDF cooling crystallinity',
+      'Rubber curatives (dicumyl peroxide), PVDF/ABS compatibilization, & Tg ranking',
+      'Mark-Houwink viscometry, bimodal Mw calculation, & unidirectional GFRP modulus'
     ],
     verifiedStatus: 'official_verified'
   },
@@ -150,13 +160,15 @@ export const GATE_PYQ_ARCHIVE: GatePyqPaperItem[] = [
     sectionName: 'Polymer Science and Engineering',
     marksTotal: 35,
     questionsCount: 22,
-    officialQuestionPaperPdfUrl: 'https://gate2027.iitm.ac.in/download?paper=XE&year=2022',
-    officialAnswerKeyPdfUrl: 'https://gate2027.iitm.ac.in/download?paper=XE_KEY&year=2022',
+    officialQuestionPaperPdfUrl: 'https://gate2027.iitm.ac.in/static/doc/download/2022/xe_2022.pdf',
+    officialAnswerKeyPdfUrl: 'https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2022/xe_2022.pdf',
+    polymerSectionStartPage: 84,
+    answerKeyStartPage: 3,
     keyFocusAreas: [
-      'Flory-Huggins lattice thermodynamics of mixing (chi parameter)',
-      'Isotactic PP stereoregularity Tm vs atactic PP',
-      'Thermogravimetric Analysis (TGA) filler burnout residue',
-      'Hot runner valve gating vs cold runner balancing'
+      'Interfacial Nylon-66 synthesis, redox initiation at 5°C, & adipic acid functionality',
+      'DMA phase angle modulus relation, relaxation time (η/G), & DSC crystallinity',
+      'Fox plasticizer Tg lowering, composite thermal conductivity, & rule of mixtures',
+      'Discontinuous vs continuous processing & characteristic polymer IR stretches'
     ],
     verifiedStatus: 'official_verified'
   },
@@ -166,16 +178,13 @@ export const GATE_PYQ_ARCHIVE: GatePyqPaperItem[] = [
     legacySectionCode: 'XE-F',
     canonicalSectionCode: 'XE5',
     sectionName: 'Polymer Science and Engineering',
-    marksTotal: 35,
-    questionsCount: 22,
-    officialQuestionPaperPdfUrl: 'https://gate2027.iitm.ac.in/download?paper=XE&year=2021',
-    officialAnswerKeyPdfUrl: 'https://gate2027.iitm.ac.in/download?paper=XE_KEY&year=2021',
-    keyFocusAreas: [
-      'Carothers equation degree of polymerization Xn = 1 / (1 - p)',
-      'Multiple select questions (MSQ) introduced without negative marking',
-      'NBR nitrile group polarity for petroleum hydrocarbon resistance',
-      'Injection moulding V-P switchover optimization (95-98%)'
-    ],
+    marksTotal: null,
+    questionsCount: null,
+    officialQuestionPaperPdfUrl: 'https://gate2027.iitm.ac.in/static/doc/download/2021/xe_2021.pdf',
+    officialAnswerKeyPdfUrl: 'https://gate2027.iitm.ac.in/static/doc/download/Answer_keys2021/xe_2021_merged.pdf',
+    polymerSectionStartPage: 65,
+    answerKeyStartPage: 7,
+    keyFocusAreas: [],
     verifiedStatus: 'official_verified'
   },
   {
@@ -184,17 +193,14 @@ export const GATE_PYQ_ARCHIVE: GatePyqPaperItem[] = [
     legacySectionCode: 'XE-F',
     canonicalSectionCode: 'XE5',
     sectionName: 'Polymer Science and Engineering',
-    marksTotal: 35,
-    questionsCount: 22,
-    officialQuestionPaperPdfUrl: 'https://gate2027.iitm.ac.in/download?paper=XE&year=2020',
-    officialAnswerKeyPdfUrl: 'https://gate2027.iitm.ac.in/download?paper=XE_KEY&year=2020',
-    keyFocusAreas: [
-      'Ziegler-Natta titanium tetrachloride coordination mechanism',
-      'Halpin-Tsai composite micromechanics aspect ratio',
-      'HALS photostabilizer nitroxyl radical regenerative cycle',
-      'Dynamic Mechanical Analysis (DMA) tan delta glass transition peak'
-    ],
-    verifiedStatus: 'official_verified'
+    marksTotal: null,
+    questionsCount: null,
+    officialQuestionPaperPdfUrl: 'https://gate2027.iitm.ac.in/static/doc/download/2020/xe_2020.pdf',
+    officialAnswerKeyPdfUrl: null,
+    polymerSectionStartPage: 29,
+    answerKeyStartPage: null,
+    keyFocusAreas: [],
+    verifiedStatus: 'paper_only'
   },
   {
     year: 2019,
@@ -202,17 +208,14 @@ export const GATE_PYQ_ARCHIVE: GatePyqPaperItem[] = [
     legacySectionCode: 'XE-F',
     canonicalSectionCode: 'XE5',
     sectionName: 'Polymer Science and Engineering',
-    marksTotal: 35,
-    questionsCount: 22,
-    officialQuestionPaperPdfUrl: 'https://gate2027.iitm.ac.in/download?paper=XE&year=2019',
-    officialAnswerKeyPdfUrl: 'https://gate2027.iitm.ac.in/download?paper=XE_KEY&year=2019',
-    keyFocusAreas: [
-      'Mark-Houwink-Sakurada intrinsic viscosity theta conditions',
-      'CFRP specific strength vs structural steel comparison',
-      'Vacuum thermoforming 0.1 MPa atmospheric pressure limit',
-      'Caprolactam ring-opening hydrolytic polymerization for Nylon 6'
-    ],
-    verifiedStatus: 'official_verified'
+    marksTotal: null,
+    questionsCount: null,
+    officialQuestionPaperPdfUrl: 'https://gate2027.iitm.ac.in/static/doc/download/2019/xe_2019.pdf',
+    officialAnswerKeyPdfUrl: null,
+    polymerSectionStartPage: 28,
+    answerKeyStartPage: null,
+    keyFocusAreas: [],
+    verifiedStatus: 'paper_only'
   },
   {
     year: 2018,
@@ -220,17 +223,14 @@ export const GATE_PYQ_ARCHIVE: GatePyqPaperItem[] = [
     legacySectionCode: 'XE-F',
     canonicalSectionCode: 'XE5',
     sectionName: 'Polymer Science and Engineering',
-    marksTotal: 35,
-    questionsCount: 22,
-    officialQuestionPaperPdfUrl: 'https://gate2027.iitm.ac.in/download?paper=XE&year=2018',
-    officialAnswerKeyPdfUrl: 'https://gate2027.iitm.ac.in/download?paper=XE_KEY&year=2018',
-    keyFocusAreas: [
-      'Free radical polymerization initiation rate determining step',
-      'ABS terpolymer rubber particle cavitation mechanism',
-      'Flory-Rehner equilibrium swelling crosslink density in elastomers',
-      'Extrusion die swell elastic recovery Rabinowitsch correction'
-    ],
-    verifiedStatus: 'official_verified'
+    marksTotal: null,
+    questionsCount: null,
+    officialQuestionPaperPdfUrl: null,
+    officialAnswerKeyPdfUrl: null,
+    polymerSectionStartPage: null,
+    answerKeyStartPage: null,
+    keyFocusAreas: [],
+    verifiedStatus: 'not_on_portal'
   },
   {
     year: 2017,
@@ -238,17 +238,14 @@ export const GATE_PYQ_ARCHIVE: GatePyqPaperItem[] = [
     legacySectionCode: 'XE-F',
     canonicalSectionCode: 'XE5',
     sectionName: 'Polymer Science and Engineering',
-    marksTotal: 35,
-    questionsCount: 22,
-    officialQuestionPaperPdfUrl: 'https://gate2027.iitm.ac.in/download?paper=XE&year=2017',
-    officialAnswerKeyPdfUrl: 'https://gate2027.iitm.ac.in/download?paper=XE_KEY&year=2017',
-    keyFocusAreas: [
-      'Avrami crystallization kinetics half-time equation',
-      'Epoxy resin bisphenol-A epichlorohydrin curing with amines',
-      'NIR automated optical sorting of post-consumer PET bottles',
-      'Injection moulding clamping tonnage projected area math'
-    ],
-    verifiedStatus: 'official_verified'
+    marksTotal: null,
+    questionsCount: null,
+    officialQuestionPaperPdfUrl: null,
+    officialAnswerKeyPdfUrl: null,
+    polymerSectionStartPage: null,
+    answerKeyStartPage: null,
+    keyFocusAreas: [],
+    verifiedStatus: 'not_on_portal'
   },
   {
     year: 2016,
@@ -256,17 +253,14 @@ export const GATE_PYQ_ARCHIVE: GatePyqPaperItem[] = [
     legacySectionCode: 'XE-F',
     canonicalSectionCode: 'XE5',
     sectionName: 'Polymer Science and Engineering',
-    marksTotal: 35,
-    questionsCount: 22,
-    officialQuestionPaperPdfUrl: 'https://gate2027.iitm.ac.in/download?paper=XE&year=2016',
-    officialAnswerKeyPdfUrl: 'https://gate2027.iitm.ac.in/download?paper=XE_KEY&year=2016',
-    keyFocusAreas: [
-      'Carothers extent of reaction p required for high molecular weight',
-      'Maxwell vs Kelvin-Voigt viscoelastic mechanical models',
-      'Melt fracture, sharkskin, and die entrance vortex dissipation',
-      'ISO 14040 Life Cycle Assessment (LCA) GWP unit definition'
-    ],
-    verifiedStatus: 'official_verified'
+    marksTotal: null,
+    questionsCount: null,
+    officialQuestionPaperPdfUrl: null,
+    officialAnswerKeyPdfUrl: null,
+    polymerSectionStartPage: null,
+    answerKeyStartPage: null,
+    keyFocusAreas: [],
+    verifiedStatus: 'not_on_portal'
   }
 ]
 
@@ -394,70 +388,49 @@ export const GATE_PSYCHOMETRICS_GUIDE = {
 // ─── 4. STATUTORY & LEGAL COMPLIANCE POSITION ─────────────────────────────────
 
 export const GATE_LEGAL_COMPLIANCE = {
-  publicExaminationsAct: {
-    title: 'Public Examinations (Prevention of Unfair Means) Act, 2024 & Amendment Act, 2026',
-    enactmentDate: 'June 21, 2024 (Presidential Assent for Amendment: July 31, 2026)',
-    penalties: [
-      'Individual malpractice offences: 5 to 10 years imprisonment; fine up to ₹50 Lakh.',
-      'Organized paper leak syndicates: 7 to 10 years imprisonment; minimum fine of ₹10 Crore.',
-      'Examination service providers: Debarment up to 8 years; fine up to ₹5 Crore.'
-    ],
-    proceduralFastTracking: 'Special Task Forces, 2-month investigation timeline, Special Fast-Track Courts targeting 3-month trial conclusion.',
-    statutoryScopeNote: 'Applies strictly to unfair means in national public tests. PolymerHub operates purely as an open academic preparation portal.'
-  },
   copyrightAct1957Policy: {
-    title: 'Copyright Act, 1957 Compliance & Fair Dealing Doctrine',
-    policyStatement: 'PolymerHub respects the intellectual property rights of NCB-GATE and the Indian Institutes of Technology. PolymerHub DOES NOT re-host, mirror, or sell original question paper PDFs. We provide verified canonical links to official government repositories while publishing 100% original, copyrighted step-by-step mathematical derivations, free-body diagrams, and interactive test simulators.'
+    policyStatement: 'PolymerHub does not host or sell the papers.'
   }
 }
 
-// ─── 5. ADMISSION MATRIX: PREMIER IIT M.TECH & PH.D. PROGRAMS ─────────────────
+// ─── 5. ADMISSION MATRIX: PREMIER IIT & ICT POLYMER PROGRAMS ─────────────────
 
 export const GATE_ADMISSIONS_DIRECTORY: GateAdmissionProgram[] = [
   {
     institute: 'IIT Delhi',
-    department: 'Department of Materials Science and Engineering',
+    department: 'Department of Materials Science and Engineering (DMSE)',
     degree: 'M.Tech / Ph.D.',
     programName: 'Polymer Science and Technology',
-    acceptedGatePapers: ['XE5 (formerly XE-F)', 'CH', 'CY', 'ME'],
-    monthlyStipend: '₹12,400 / month (MHRD MoE Fellowship)',
-    websiteUrl: 'https://mse.iitd.ac.in'
-  },
-  {
-    institute: 'IIT Bombay',
-    department: 'Centre for Research in Nanotechnology & Science (CRNTS) / MEMS',
-    degree: 'M.Tech / Dual Degree Ph.D.',
-    programName: 'Polymer Engineering & Nanocomposites',
-    acceptedGatePapers: ['XE5 (formerly XE-F)', 'CH', 'ME', 'MT'],
-    monthlyStipend: '₹12,400 / month (MoE Fellowship)',
-    websiteUrl: 'https://www.iitb.ac.in'
+    acceptedGatePapers: [],
+    monthlyStipend: 'Check official department & PG admissions page',
+    websiteUrl: 'https://mse.iitd.ac.in/'
   },
   {
     institute: 'IIT Kharagpur',
     department: 'Rubber Technology Centre (RTC)',
-    degree: 'M.Tech',
-    programName: 'Rubber Technology & Polymer Science',
-    acceptedGatePapers: ['XE5 (formerly XE-F)', 'CH', 'ME'],
-    monthlyStipend: '₹12,400 / month (MoE Fellowship)',
+    degree: 'M.Tech / Ph.D.',
+    programName: 'Rubber Technology',
+    acceptedGatePapers: [],
+    monthlyStipend: 'Check official department & PG admissions page',
     websiteUrl: 'https://www.iitkgp.ac.in/department/RT'
   },
   {
     institute: 'IIT Roorkee',
-    department: 'Department of Chemical Engineering',
+    department: 'Department of Polymer and Process Engineering (Saharanpur Campus)',
     degree: 'M.Tech',
     programName: 'Polymer Science and Engineering',
-    acceptedGatePapers: ['XE5 (formerly XE-F)', 'CH'],
-    monthlyStipend: '₹12,400 / month (MoE Fellowship)',
-    websiteUrl: 'https://ch.iitr.ac.in'
+    acceptedGatePapers: [],
+    monthlyStipend: 'Check official department portal',
+    websiteUrl: 'https://ppe.iitr.ac.in/'
   },
   {
     institute: 'ICT Mumbai',
     department: 'Department of Polymer and Surface Engineering',
-    degree: 'M.Tech / Ph.D. Tech',
+    degree: 'M.Tech / M.E. / Ph.D. Tech',
     programName: 'Polymer Engineering and Technology',
-    acceptedGatePapers: ['XE5 (formerly XE-F)', 'CH'],
-    monthlyStipend: '₹12,400 / month (AICTE / UGC Fellowship)',
-    websiteUrl: 'https://www.ictmumbai.edu.in'
+    acceptedGatePapers: [],
+    monthlyStipend: 'Check official department page',
+    websiteUrl: 'https://www.ictmumbai.edu.in/dept_polymer.aspx'
   }
 ]
 

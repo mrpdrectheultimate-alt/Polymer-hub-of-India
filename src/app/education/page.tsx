@@ -417,7 +417,7 @@ const SEED_PROGRAMS: ProgramData[] = [
     description: "Ranked #1 polymer academic center in North America with the iconic Conte National Center for Polymer Research.",
     ranking: 'US News #1 Polymer Program',
     featured: true,
-    accreditation: 'NECHE Accredited',
+    accreditation: 'US University Program',
     slug: 'umass-amherst-polymer-ms'
   },
   {
@@ -434,7 +434,7 @@ const SEED_PROGRAMS: ProgramData[] = [
     duration: '2 Years',
     description: 'Located in the Rubber Capital of the World; deep industrial links with Goodyear, Bridgestone, and Lubrizol.',
     ranking: 'Top Tier US Polymer Hub',
-    accreditation: 'HLC Accredited',
+    accreditation: 'US Research University',
     slug: 'univ-akron-polymer-ms'
   },
   {
@@ -487,7 +487,7 @@ const SEED_PROGRAMS: ProgramData[] = [
     duration: '1 Year',
     description: 'Intensive 12-month program focused on aerospace carbon composites, tissue engineering scaffolds, and circular economy.',
     ranking: 'QS World #6',
-    accreditation: 'IOM3 Accredited',
+    accreditation: 'UK Research University',
     slug: 'imperial-college-advanced-materials-msc'
   },
   {
@@ -1263,7 +1263,7 @@ export default function EducationPage() {
           <div>
             <span className="text-xs font-mono font-bold text-[#10B981] uppercase tracking-wider">Complete Catalog</span>
             <h2 className="text-2xl font-black text-[#111827]">Academic Directory</h2>
-            <p className="text-xs font-mono text-slate-500 mt-0.5">Showing {filteredPrograms.length} verified programs</p>
+            <p className="text-xs font-mono text-slate-500 mt-0.5">Showing {filteredPrograms.length} programs</p>
           </div>
         </div>
 

@@ -62,20 +62,21 @@ export default function CookieConsent() {
   if (!showBanner) return null
 
   return (
-    <div className="fixed bottom-4 left-4 right-4 md:left-auto md:right-6 md:bottom-6 z-50 max-w-lg w-full animate-in fade-in slide-in-from-bottom-4 duration-300">
-      <div className="bg-[#0A1628] text-white border-2 border-slate-700 rounded-2xl shadow-2xl p-5 md:p-6 backdrop-blur-xl space-y-4">
+    <div className="fixed bottom-0 left-0 right-0 md:left-auto md:right-6 md:bottom-6 z-50 md:max-w-lg w-full animate-in fade-in slide-in-from-bottom-4 duration-300">
+      <div className="bg-[#0A1628] text-white border-t-2 md:border-2 border-slate-700 rounded-t-2xl md:rounded-2xl shadow-2xl px-3.5 py-2.5 sm:p-5 md:p-6 backdrop-blur-xl space-y-2 sm:space-y-4">
         
         {/* Header */}
-        <div className="flex items-start gap-3">
-          <div className="w-9 h-9 rounded-xl bg-blue-600/30 border border-blue-500/40 flex items-center justify-center text-blue-400 flex-shrink-0">
+        <div className="flex items-start gap-2.5 sm:gap-3">
+          <div className="hidden sm:flex w-9 h-9 rounded-xl bg-blue-600/30 border border-blue-500/40 items-center justify-center text-blue-400 flex-shrink-0">
             <Cookie className="w-5 h-5" />
           </div>
-          <div>
+          <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2">
-              <h3 className="font-display font-black text-base text-white">Privacy &amp; Cookie Notice</h3>
+              <Cookie className="w-3.5 h-3.5 text-blue-400 sm:hidden shrink-0" />
+              <h3 className="font-display font-bold text-xs sm:text-base text-white">Privacy &amp; Cookie Notice</h3>
             </div>
-            <p className="text-xs text-slate-300 leading-relaxed mt-1">
-              PolymerHub uses essential cookies and local tokens for secure sessions, waitlist queue position verification, and anonymous analytics.
+            <p className="text-[11px] sm:text-xs text-slate-300 leading-snug sm:leading-relaxed mt-0.5 sm:mt-1 line-clamp-2 sm:line-clamp-none">
+              Essential cookies for login &amp; optional anonymous analytics.
               <Link href="/privacy" className="text-blue-400 hover:underline ml-1 font-semibold">
                 Privacy Policy &rarr;
               </Link>
@@ -85,7 +86,7 @@ export default function CookieConsent() {
 
         {/* Advanced Settings Drawer */}
         {showAdvanced && (
-          <div className="space-y-2.5 pt-3 border-t border-white/10 text-xs text-slate-300">
+          <div className="space-y-2.5 pt-2 sm:pt-3 border-t border-white/10 text-xs text-slate-300">
             <div className="flex items-center justify-between bg-white/5 p-2.5 rounded-xl border border-white/10">
               <div>
                 <p className="font-bold text-white">Essential &amp; Authentication</p>
@@ -112,27 +113,27 @@ export default function CookieConsent() {
         )}
 
         {/* Buttons & Toggles */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-2.5 pt-2">
+        <div className="flex items-center justify-between gap-2 pt-0.5 sm:pt-2">
           <button
             onClick={() => setShowAdvanced(!showAdvanced)}
-            className="text-[11px] font-mono text-slate-400 hover:text-white flex items-center gap-1 transition-colors self-start sm:self-center"
+            className="text-[10px] sm:text-[11px] font-mono text-slate-400 hover:text-white flex items-center gap-1 transition-colors shrink-0"
           >
             {showAdvanced ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
-            {showAdvanced ? 'Hide Preferences' : 'Customize Cookies'}
+            {showAdvanced ? 'Hide' : 'Customize'}
           </button>
 
-          <div className="flex items-center gap-2 w-full sm:w-auto">
+          <div className="flex items-center gap-1.5 sm:gap-2">
             <button
               onClick={rejectOptional}
-              className="flex-1 sm:flex-none text-xs font-mono font-bold text-slate-300 hover:text-white border border-slate-700 hover:border-slate-500 px-4 py-2 rounded-xl transition-colors"
+              className="text-[11px] sm:text-xs font-mono font-bold text-slate-300 hover:text-white border border-slate-700 hover:border-slate-500 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-lg sm:rounded-xl transition-colors"
             >
               Essential Only
             </button>
             <button
               onClick={showAdvanced ? () => saveChoice(prefs) : acceptAll}
-              className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1 text-xs font-mono font-bold bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-xl transition-all shadow-md shadow-blue-900/40"
+              className="inline-flex items-center justify-center gap-1 text-[11px] sm:text-xs font-mono font-bold bg-blue-600 hover:bg-blue-500 text-white px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg sm:rounded-xl transition-all shadow-md shadow-blue-900/40"
             >
-              <Check className="w-3.5 h-3.5" /> {showAdvanced ? 'Save Preferences' : 'Accept All'}
+              <Check className="w-3 h-3 sm:w-3.5 sm:h-3.5" /> {showAdvanced ? 'Save' : 'Accept'}
             </button>
           </div>
         </div>

@@ -83,14 +83,19 @@ const CHEMISTRY_CHAPTERS: Record<string, string> = {
   ch5: "# Chapter 5: Ring-Opening Polymerization & Biodegradable Polymers (PLA, PCL & PHA Synthesis)\n\n## 1. Executive Overview & Physical Principles\nEnvironmental sustainability and microplastic regulations have driven intense industrial development of bio-based and biodegradable polyesters, led by Polylactic Acid (PLA), Polycaprolactone (PCL), Polyglycolic Acid (PGA), and Polyhydroxyalkanoates (PHA).\n\nDirect polycondensation of lactic acid yields low-molecular-weight brittle oligomers due to water equilibrium constraints. High-molecular-weight commercial PLA ($M_n > 100,000\\text{ g/mol}$) is synthesized via catalytic **Ring-Opening Polymerization (ROP)** of cyclic lactide dimers using Stannous Octoate ($\\text{Sn(Oct)}_2$) catalyst and alcohol initiators.\n\nThe thermodynamic driving force for ROP is the enthalpy relief of cyclic ring strain:\n\n$\\Delta G_{\\text{rop}} = \\Delta H_{\\text{ring strain}} - T \\cdot \\Delta S_{\\text{rop}} < 0$\n\n---\n\n## 2. Key Industrial Parameters & Governing Equations\n\n### A. Number-Average Polymerization Degree in ROP ($\\bar{X}_n$)\nAssuming living coordination-insertion mechanism:\n\n$\\bar{X}_n = \\frac{[M]_0 - [M]_t}{[I]_0} \\cdot n_{\\text{ester}} = \\frac{[M]_0 \\cdot p}{[I]_0}$\n\nWhere:\n* $[M]_0, [I]_0$ = Initial monomer and initiator molar concentrations.\n* $p$ = Fractional monomer conversion.\n\n### B. Biodegradable Polyester Property Matrix\n\n| Polymer Resin Class | Synthesis Route | Glass Temp $T_g$ ($^\\circ\\text{C}$) | Melting Temp $T_m$ ($^\\circ\\text{C}$) | Degradation Mechanism | Typical Industrial Applications |\n|---|---|---|---|---|---|\n| **Poly(L-lactic acid) PLLA** | ROP of L-Lactide | $60^\\circ\\text{C}$ | $175^\\circ\\text{C}$ | Hydrolytic ester cleavage | Thermoformed cups, 3D printing filament |\n| **Polycaprolactone (PCL)** | ROP of $\\epsilon$-Caprolactone | $-60^\\circ\\text{C}$ | $60^\\circ\\text{C}$ | Enzymatic & hydrolytic | Biomedical implants, polyurethane modifier |\n| **Poly(hydroxybutyrate) PHB** | Bacterial fermentation | $5^\\circ\\text{C}$ | $180^\\circ\\text{C}$ | Microbial enzymatic digest | Marine biodegradable packaging |\n| **Stereocomplex PLA (PLLA+PDLA)** | 1:1 enantiomer blend | $65^\\circ\\text{C}$ | $230^\\circ\\text{C}$ | High heat hydrolytic | Durable engineering components |\n\n---\n\n## 3. Worked Industrial Numerical Example\n\n### 📐 Problem Statement\nA biopolymer synthesis team in Mysore is manufacturing Polylactic Acid (PLA) via ROP of L-lactide in a bulk melt reactor at $180^\\circ\\text{C}$ using Stannous Octoate catalyst and Lauryl Alcohol initiator.\n* Initial L-Lactide monomer concentration ($[M]_0$): $4.50\\text{ mol/L}$\n* Initial Lauryl Alcohol initiator concentration ($[I]_0$): $0.015\\text{ mol/L}$\n* L-Lactide monomer molar mass ($M_{\\text{lactide}}$): $144.13\\text{ g/mol}$\n* Measured monomer conversion after 2 hours ($p$): $96.0\\%$ ($0.960$)\n\n**Calculate:**\n1. The theoretical number-average degree of polymerization ($\\bar{X}_n$).\n2. The theoretical number-average molecular weight ($M_n$) of the resulting PLA resin.\n3. If initiator concentration is reduced to $[I]_0 = 0.005\\text{ mol/L}$, calculate the new theoretical $M_n$.\n\n### 💡 Step-by-Step Mathematical Solution\n\n#### Step 1: Calculate Degree of Polymerization ($\\bar{X}_n$)\n$\\bar{X}_n = \\frac{[M]_0 \\cdot p}{[I]_0} = \\frac{4.50\\text{ mol/L} \\times 0.960}{0.015\\text{ mol/L}} = \\frac{4.320}{0.015} = \\mathbf{288.0\\text{ lactide units}}$\n\n#### Step 2: Calculate Number-Average Molecular Weight ($M_n$)\nEach L-lactide cyclic dimer contributes 2 lactic acid repeat units ($M_{\\text{unit}} = 72.06\\text{ g/mol}$):\n$M_n = \\bar{X}_n \\cdot M_{\\text{lactide}} + M_{\\text{initiator}} = (288.0 \\times 144.13\\text{ g/mol}) + 186.33\\text{ g/mol}$\n$M_n = 41,509.44 + 186.33 = \\mathbf{41,695.8\\text{ g/mol}}$\n\n#### Step 3: Calculate New $M_n$ for Lower Initiator Concentration ($0.005\\text{ mol/L}$)\n$\\bar{X}_{n,\\text{new}} = \\frac{4.320}{0.005} = \\mathbf{864.0\\text{ lactide units}}$\n\n$M_{n,\\text{new}} = (864.0 \\times 144.13) + 186.33 = 124,528.3 + 186.3 = \\mathbf{124,714.6\\text{ g/mol}}$\n\nReducing initiator concentration by $3\\times$ increases molecular weight to commercial high-strength grade ($M_n > 120,000\\text{ g/mol}$)!\n\n---\n\n## 4. Practical Engineering Exercises & Troubleshooting\n\n### ❓ Exercise 5.1 (Industrial Composting Degradation Protocol)\n**Question:** Why does standard PLA bottle packaging remain unchanged in seawater ($20^\\circ\\text{C}$) for months, but degrades completely within 45 days in an industrial composting facility?\n**Answer & Rationale:** PLA hydrolytic degradation requires temperatures exceeding its glass transition temperature ($T_g = 60^\\circ\\text{C}$). Industrial composting operates at **$58 - 65^\\circ\\text{C}$ and $90\\% \\text{ RH}$**, accelerating water absorption and ester cleavage. At $20^\\circ\\text{C}$ ambient seawater, water diffusion is extremely slow.\n\n### ❓ Exercise 5.2 (Stereocomplex PLA Thermal Resistance Boost)\n**Question:** Poly(L-lactic acid) (PLLA) deforms at $55^\\circ\\text{C}$ under load. How does blending equal parts PLLA and PDLA raise heat resistance to $>200^\\circ\\text{C}$?\n**Answer & Rationale:** 1:1 blends of left-handed (PLLA) and right-handed (PDLA) enantiomers form interlocking **stereocomplex crystals**. Stereocomplex crystallites have a melting point $T_m = 230^\\circ\\text{C}$ ($50^\\circ\\text{C}$ higher than pure PLLA), boosting Heat Deflection Temperature to $>200^\\circ\\text{C}$.\n\n---\n\n## 5. Advanced Industrial Case Studies & Shop-Floor Optimization Protocols\n\n### 🏢 Case Study: High-Throughput Manufacturing Optimization in Daman & Chakan\nIn high-speed production environments across Indian plastic industrial hubs (Daman, Chakan, Guindy, Hazira, Vadodara, Manali, Noida, Hosur, Sanand, Nashik), optimizing processing parameters requires a systematic approach to balancing thermal history, shear rate gradients, and pressure losses.\n\n#### A. Diagnostic Baseline Audit\n* **Thermal History & Melt Uniformity:** Infrared thermal imaging at the nozzle tip verifies temperature uniformity within $\\pm 2^\\circ\\text{C}$ across the melt stream. Non-uniform melt temperatures generate local viscosity variations, leading to unpredictable cavity fill patterns.\n* **Shear Rate Gradient Analysis:** Calculating local shear rates at runner intersections, gate orifices, and thin wall ribs ensures that critical shear stress limits ($\\tau_c$) are not exceeded. Over-shearing risk resins like PVC, POM, or Flame-Retardant ABS leads to severe thermal degradation, discoloration, and out-gassing.\n* **Pressure Drop Allocation:** In multi-cavity tools, allocating $20\\%$ pressure drop to the cold sprue/runner, $30\\%$ to the gate orifice, and $50\\%$ to the cavity ensures effective pressure transfer during the packing phase.\n\n#### B. Root-Cause Analysis & Action Plan\n1. **Viscosity Matching:** When switching resin suppliers or using recycled regrind blends, perform a 2-point Melt Flow Rate (MFR) check at low ($2.16\\text{ kg}$) and high ($10.0\\text{ kg}$) loads to determine the Flow Rate Ratio ($FRR = \\text{MFR}_{10} / \\text{MFR}_{2.16}$). A shifting FRR signals changes in molecular weight distribution (MWD) that require screw speed and barrel temperature adjustments.\n2. **Quality Control Verification:** Implement automated statistical process control (SPC) monitoring cavity pressure sensors. Parts molded outside the target integral pressure-time curve ($P-t$ area) are automatically diverted to QA segregation bins.\n3. **Preventive Maintenance Schedules:** Weekly cleaning of mold vents using ultrasonic solvent baths prevents volatile additive buildup. Quarterly verification of heater band calibration prevents localized hot spots inside the barrel.\n\n---\n\n## 6. Comprehensive Review Questions & Self-Assessment\n\n### 📝 Problem 1: Thermal & Rheological Balance\n**Question:** Explain how increasing barrel temperature affects the power-law index ($n$) and zero-shear viscosity ($\\eta_0$) of an engineering thermoplastic, and describe the resulting impact on mold fill pressure.\n**Answer & Rationale:** Increasing barrel temperature provides thermal energy that increases macromolecular chain mobility. This lowers zero-shear viscosity ($\\eta_0$) according to the Arrhenius relationship $\\eta_0(T) = A \\exp(E_a / RT)$. The power-law index ($n$) remains relatively constant or slightly increases toward Newtonian behavior. Lower zero-shear viscosity reduces total hydraulic pressure drop required to fill the mold cavity, allowing lower clamping force settings.\n\n### 📝 Problem 2: Parameter Matrix Application\n**Question:** Using the industrial parameter matrix provided in Section 3, select the optimal processing window for a $30\\%$ glass-fiber reinforced resin and justify your choice based on fiber length preservation.\n**Answer & Rationale:** For glass-filled resins, screw speed should be maintained in the lower to mid range ($100 - 180\\text{ rpm}$) with back pressure kept at $30 - 60\\text{ bar}$ plastic. Excessive screw RPM generates high shear rates in kneading blocks, breaking glass fibers below their critical length ($L_c \\approx 0.35\\text{ mm}$) and reducing composite mechanical strength by up to $40\\%$.\n"
 }
 
-// ── Complete 20-Book Catalog with Strict 4-Class Legal Partitioning ─────────
+export const HIDDEN_LIBRARY_SLUGS = new Set([
+  'epa-recycling-manual',
+  'nasa-composites-standard',
+])
+
+// ── Catalog Entries ─────────
 export const ALL_LIBRARY_BOOKS: LibraryBook[] = [
   // ── CLASS A: PolymerHub Original Guides (Full Deep Interactive Content) ──
   {
     id: '00000000-0000-4000-8000-000000000001',
     slug: 'polymer-rheology-guide',
     title: 'The Practical Polymer Rheology Guide: Viscosity, Flow & Die Mechanics',
-    authors: 'PolymerHub Academic Board',
+    authors: 'PolymerHub Library',
     legal_class: 'Class A',
     license_type: 'PolymerHub Proprietary Original',
     category: 'original_guide',
@@ -115,7 +120,7 @@ export const ALL_LIBRARY_BOOKS: LibraryBook[] = [
     id: '00000000-0000-4000-8000-000000000002',
     slug: 'compounding-additives-handbook',
     title: 'Plastics Compounding & Additives Handbook: Formulations, Blending & Process Engineering',
-    authors: 'PolymerHub Academic Board',
+    authors: 'PolymerHub Library',
     legal_class: 'Class A',
     license_type: 'PolymerHub Proprietary Original',
     category: 'original_guide',
@@ -141,7 +146,7 @@ export const ALL_LIBRARY_BOOKS: LibraryBook[] = [
     id: '00000000-0000-4000-8000-000000000003',
     slug: 'injection-moulding-defect-mastery',
     title: 'Injection Moulding Defect Elimination & Process Optimization Master Guide',
-    authors: 'PolymerHub Academic Board',
+    authors: 'PolymerHub Library',
     legal_class: 'Class A',
     license_type: 'PolymerHub Proprietary Original',
     category: 'original_guide',
@@ -165,7 +170,7 @@ export const ALL_LIBRARY_BOOKS: LibraryBook[] = [
     id: '00000000-0000-4000-8000-000000000004',
     slug: 'polymer-characterization-testing-guide',
     title: 'Polymer Testing & Quality Control Master Guide: ASTM & ISO Protocols',
-    authors: 'PolymerHub Academic Board',
+    authors: 'PolymerHub Library',
     legal_class: 'Class A',
     license_type: 'PolymerHub Proprietary Original',
     category: 'original_guide',
@@ -188,7 +193,7 @@ export const ALL_LIBRARY_BOOKS: LibraryBook[] = [
     id: '00000000-0000-4000-8000-000000000005',
     slug: 'polymer-chemistry-synthesis-handbook',
     title: 'Applied Polymer Chemistry & Kinetics Handbook',
-    authors: 'PolymerHub Academic Board',
+    authors: 'PolymerHub Library',
     legal_class: 'Class A',
     license_type: 'PolymerHub Proprietary Original',
     category: 'original_guide',
@@ -208,58 +213,7 @@ export const ALL_LIBRARY_BOOKS: LibraryBook[] = [
     chapters: CHEMISTRY_CHAPTERS
   },
 
-  // ── CLASS B: Verified Open Access / Public Domain (Government Manuals) ──────
-  {
-    id: '00000000-0000-4000-8000-000000000010',
-    slug: 'epa-recycling-manual',
-    cover_url: 'https://images.unsplash.com/photo-1532996127008-05dedf1cf8d3?w=600&q=80',
-    title: 'Plastic Recycling Best Practices and Systems',
-    authors: 'US Environmental Protection Agency (EPA)',
-    legal_class: 'Class B',
-    license_type: 'US Government Public Domain',
-    license_url: 'https://www.epa.gov/sites/default/files/plastic-recycling-guide.pdf',
-    category: 'open_access',
-    difficulty: 'Foundational',
-    focus: 'Municipal solid waste management, sorting technologies, and post-consumer resin washing.',
-    summary: 'Public domain EPA technical manual outlining mechanical recycling economics, Near-Infrared (NIR) optical sorting, hot caustic washing, and FDA food-contact PCR approval protocols.',
-    file_url: 'https://www.epa.gov/sites/default/files/plastic-recycling-guide.pdf',
-    careers: ['Recycling Consultant', 'Sustainability Analyst', 'Operations Manager'],
-    subject_slugs: ['recycling-technology', 'sustainable-plastics'],
-    notice: 'Class B Resource: US Government Public Domain Document.',
-    toc: [
-      { id: 'ch1', title: 'Section 1: Global Plastic Waste Streams' },
-      { id: 'ch2', title: 'Section 2: Sorting and Separation Technologies' },
-      { id: 'ch3', title: 'Section 3: Washing and Contaminant Removal' },
-      { id: 'ch4', title: 'Section 4: Economic and Policy Drivers' }
-    ],
-    chapters: {}
-  },
-  {
-    id: '00000000-0000-4000-8000-000000000011',
-    slug: 'nasa-composites-standard',
-    cover_url: 'https://images.unsplash.com/photo-1517976487541-11c50587d60a?w=800&auto=format&fit=crop&q=80',
-    title: 'Structural Composite Design and Analysis Manual',
-    authors: 'National Aeronautics and Space Administration (NASA)',
-    legal_class: 'Class B',
-    license_type: 'US Government Public Domain / NASA Technical Reports',
-    license_url: 'https://ntrs.nasa.gov/citations/19950002341.pdf',
-    category: 'open_access',
-    difficulty: 'Advanced',
-    focus: 'Mechanics of unidirectional plies, laminated plate theory, and spaceflight qualification.',
-    summary: 'Accredited NASA aerospace design manual detailing Classical Lamination Theory (CLT), ABD stiffness matrices, joint attachment stress concentrations, and Tsai-Wu failure criteria.',
-    file_url: 'https://ntrs.nasa.gov/citations/19950002341.pdf',
-    careers: ['Composite Design Engineer', 'Stress Analyst', 'Spaceflight Materials Engineer'],
-    subject_slugs: ['polymer-composites'],
-    notice: 'Class B Resource: NASA Public Domain Aerospace Standard (NTRS).',
-    toc: [
-      { id: 'ch1', title: 'Chapter 1: Fiber-Matrix Micromechanics' },
-      { id: 'ch2', title: 'Chapter 2: Laminated Plate Mechanical Theory' },
-      { id: 'ch3', title: 'Chapter 3: Joint and Interface Attachment Design' },
-      { id: 'ch4', title: 'Chapter 4: Stress and Failure Prediction Calculations' }
-    ],
-    chapters: {}
-  },
-
+  // Class B entries (epa-recycling-manual, nasa-composites-standard) hidden until verified primary citations & links are added.
   // ── CLASS D: External Reference Catalog Cards (Zero Fake Text, Pure Bibliographic Metadata) ──
   {
     id: '00000000-0000-4000-8000-000000000009',

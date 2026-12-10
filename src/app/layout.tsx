@@ -67,7 +67,6 @@ export default function RootLayout({
                   url: 'https://polymerhubofindia.com',
                   description: "India's first knowledge platform for Plastic Polymer Engineering students",
                   areaServed: 'IN',
-                  educationalCredentialAwarded: 'Polymer Engineering Knowledge Certificate',
                   hasOfferCatalog: {
                     '@type': 'OfferCatalog',
                     name: 'Polymer Engineering Courses',

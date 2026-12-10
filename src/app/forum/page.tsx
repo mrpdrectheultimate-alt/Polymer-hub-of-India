@@ -170,7 +170,7 @@ function AskModal({
             </div>
             <div>
               <h3 className="font-display text-lg font-bold text-slate-900 leading-none">Ask the Engineering Community</h3>
-              <p className="text-xs text-slate-500 font-mono mt-0.5">Peer assistance + AI Copilot verification</p>
+              <p className="text-xs text-slate-500 font-mono mt-0.5">Peer assistance + AI Copilot assistance</p>
             </div>
           </div>
           <button onClick={onClose} className="text-slate-400 hover:text-slate-700 p-1">✕</button>
@@ -430,7 +430,7 @@ function QuestionDetail({
           <h2 className="font-display text-base font-bold text-slate-900">
             {answers.length} Peer &amp; Faculty Answers
           </h2>
-          <span className="text-xs font-mono text-slate-400">Accredited Engineering Responses</span>
+          <span className="text-xs font-mono text-slate-400">Peer &amp; Faculty Engineering Responses</span>
         </div>
 
         {answers.map((ans) => {
@@ -625,7 +625,7 @@ export default function ForumPage() {
                 Ask. Answer. Learn Together.
               </h1>
               <p className="text-xs sm:text-sm text-slate-300 font-sans max-w-xl leading-relaxed">
-                Connect with {questions.length}+ peer engineers, CIPET researchers, and professors across India. Every question is indexed and verified with AI Copilot grounding.
+                Connect with peer engineers and students across India. Questions can be answered with AI Copilot assistance.
               </p>
             </div>
 

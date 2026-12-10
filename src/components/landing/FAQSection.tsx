@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { ChevronDown, HelpCircle } from 'lucide-react'
 import { PLATFORM_COUNTS, PRICING_AMOUNTS } from '@/lib/config/platform-counts'
+import { ACCESS_PROMISE, CORE_FREE_LESSONS } from '@/lib/config/premium-features'
 
 interface FAQItem {
   q: string
@@ -23,11 +24,11 @@ export default function FAQSection() {
     },
     {
       q: 'Is PolymerHub free?',
-      a: `Yes. Core learning access is 100% free forever. All ${PLATFORM_COUNTS.subjects} subjects (${PLATFORM_COUNTS.lessons} lessons), the 3D molecular viewer, the defect troubleshooter, daily industry intelligence, and our community channels on WhatsApp and Telegram are open to all registered learners at zero cost.`,
+      a: `${ACCESS_PROMISE.short} ${CORE_FREE_LESSONS} core lessons across all ${PLATFORM_COUNTS.subjects} subjects, printable notes, the ${PLATFORM_COUNTS.canonicalFormulas}-formula revision sheet, the 3D molecular viewer, the defect troubleshooter, daily industry intelligence, and our community channels on WhatsApp and Telegram are open to registered learners at zero cost.`,
     },
     {
       q: 'What is included in Premium?',
-      a: `PolymerHub Premium includes full access to all ${PLATFORM_COUNTS.industrialCalculators} industrial engineering solvers (clamp force, cooling time, shrinkage, shear rate), all ${PLATFORM_COUNTS.canonicalFormulas} canonical formulas with mathematical derivations formatted in LaTeX, all ${PLATFORM_COUNTS.astmTestingBenches} ASTM/ISO testing benches, full simulated GATE XE5 (Polymer Science and Engineering) mock examinations, and unlimited RAG AI Polymer Copilot queries.`,
+      a: `PolymerHub Premium unlocks all ${PLATFORM_COUNTS.premiumLessons} advanced/specialty Premium lessons (completing the ${PLATFORM_COUNTS.lessons}-lesson library), all ${PLATFORM_COUNTS.industrialCalculators} industrial engineering solvers, all ${PLATFORM_COUNTS.astmTestingBenches} virtual ASTM/ISO testing benches, specialty polymer specs, step-by-step GATE XE5 Q6–Q30 rationales (not yet expert-reviewed), and unlimited AI Polymer Copilot queries.`,
     },
     {
       q: 'Is there only one Premium subscription?',
@@ -35,7 +36,7 @@ export default function FAQSection() {
     },
     {
       q: 'How does PolymerHub help GATE XE5 aspirants?',
-      a: 'PolymerHub provides paper-specific preparation tailored strictly to GATE XE5 (Polymer Science and Engineering): official syllabus topic breakdown, mathematical derivations (Carothers equation, Flory-Huggins, rheology), daily numerical practice, and full 60-minute simulated CBT mock examinations with official negative marking (+1/+2, -0.33/-0.66).',
+      a: 'PolymerHub provides paper-specific preparation tailored to GATE XE5 (Polymer Science and Engineering): official syllabus topic breakdown, mathematical derivations (Carothers equation, Flory-Huggins, rheology), daily numerical practice, and a 30-question 60-minute MCQ practice set (not yet expert-reviewed) with GATE MCQ marking (+1/+2, −1/3 and −2/3). Real GATE XE is 3 hours and also includes NAT and MSQ questions.',
     },
     {
       q: 'Does PolymerHub cover college and CIPET learning topics?',

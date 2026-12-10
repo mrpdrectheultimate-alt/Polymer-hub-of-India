@@ -7,6 +7,14 @@ export const PLATFORM_COUNTS = {
   subjects: 19,
   /** Verified count in Supabase `lessons` table */
   lessons: 216,
+  /** Verified count of free core lessons (`is_premium = false`) */
+  coreFreeLessons: 191,
+  /** Verified count of Premium-gated lessons (`is_premium = true`) */
+  premiumLessons: 25,
+  /** Verified count in Supabase `education_programs` table */
+  educationPrograms: 85,
+  /** Verified count in Supabase `scholarships` table */
+  scholarships: 17,
   /** Verified count in Supabase `videos` table */
   videos: 357,
   /** Exact length of MASTER_CANONICAL_FORMULAS in src/lib/formulas/formulas-data.ts */

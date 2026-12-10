@@ -402,7 +402,7 @@ export function FormulaCard({
 
             {formula.sources && formula.sources.length > 0 && (
               <div className="pt-2 border-t border-slate-100 text-[10px] text-slate-500 font-mono">
-                📚 Verified Source: <span className="text-slate-800 font-bold">{formula.sources[0].title}</span> by {formula.sources[0].author} ({formula.sources[0].edition}, Page {formula.sources[0].page}).
+                📚 Reference: <span className="text-slate-800 font-bold">{formula.sources[0].title}</span> by {formula.sources[0].author} ({formula.sources[0].edition}).
               </div>
             )}
           </div>

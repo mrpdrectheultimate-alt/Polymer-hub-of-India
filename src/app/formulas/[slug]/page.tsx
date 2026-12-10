@@ -157,14 +157,14 @@ export default function FormulaDetailPage({ params }: { params: Promise<{ slug: 
                     Live Engineering Parameter Solver
                   </h3>
                   <p className="text-xs text-slate-500">
-                    Input your production or test values below for instant, verified output.
+                    Input your production or test values below for instant calculated output.
                   </p>
                 </div>
               </div>
 
               <div className="flex items-center gap-2">
                 <span className="text-[10px] font-mono text-emerald-800 bg-emerald-100 border border-emerald-300 px-2.5 py-1 rounded font-extrabold uppercase">
-                  Verified Engine
+                  Formula Solver
                 </span>
                 <button
                   onClick={handleResetInputs}
@@ -335,7 +335,7 @@ export default function FormulaDetailPage({ params }: { params: Promise<{ slug: 
             <div className="space-y-2 text-xs font-mono text-slate-700">
               {formula.sources.map((src, idx) => (
                 <div key={idx} className="bg-slate-50 border border-slate-200 rounded-lg p-3">
-                  <span className="text-blue-700 font-bold">{src.title}</span> by {src.author} ({src.publisher}, {src.year}), {src.edition}, Page {src.page}.
+                  <span className="text-blue-700 font-bold">{src.title}</span> by {src.author} ({src.publisher}, {src.year}), {src.edition}.
                 </div>
               ))}
             </div>

@@ -204,7 +204,7 @@ export const SPE_TRACKS: SPETrack[] = [
     color: '#7C3AED',
     bg: '#F5F3FF',
     borderColor: '#6D28D9',
-    summary: 'Quality Control analysts are the ultimate gatekeepers of polymer integrity in manufacturing plants, NABL accredited testing laboratories (such as CIPET), and tier-1 automotive suppliers.',
+    summary: 'Quality Control analysts are the ultimate gatekeepers of polymer integrity in manufacturing plants, industrial polymer testing laboratories (such as CIPET), and tier-1 automotive suppliers.',
     coreResponsibilities: [
       'Conduct ASTM D638 tensile, flexural modulus (ISO 178), and Izod/Charpy impact tests',
       'Measure Melt Flow Index (MFI) and Melt Flow Ratio (MFR) to detect polymer degradation',

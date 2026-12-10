@@ -16,7 +16,6 @@ import {
   ExternalLink,
   ShieldCheck,
   GraduationCap,
-  Building2,
   Calendar,
   Layers,
   Award,
@@ -33,18 +32,18 @@ import {
   GATE_XE_SECTIONS_2027, 
   GATE_PSYCHOMETRICS_GUIDE, 
   GATE_LEGAL_COMPLIANCE, 
-  GATE_ADMISSIONS_DIRECTORY, 
-  GATE_PSU_RECRUITERS 
+  GATE_ADMISSIONS_DIRECTORY
 } from '@/lib/data/gate-knowledge-data'
 import Footer from '@/components/Footer'
 import { PLATFORM_COUNTS } from '@/lib/config/platform-counts'
+import { GATE_TIER_FEATURES } from '@/lib/config/premium-features'
 
 export const metadata: Metadata = {
-  title: 'GATE XE5 (Polymer Science and Engineering) National Knowledge Hub | PolymerHub India',
-  description: 'Complete 11-year previous year question papers (2016-2026), official IIT answer keys, syllabus breakdown, formula derivations, scoring psychometrics, and simulated mock exams for GATE XE5 (formerly XE-F).',
+  title: 'GATE XE5 (Polymer Science and Engineering) Knowledge Hub | PolymerHub India',
+  description: 'Official GATE XE paper links (2016–2026 where available), syllabus breakdown, formula derivations, scoring psychometrics, and MCQ practice sets for GATE XE5 (formerly XE-F).',
   openGraph: {
     title: 'GATE XE5 (Polymer Science and Engineering) Preparation Portal',
-    description: '11-Year PYQ archive (2016-2026), official answer keys, syllabus mapping, scoring formulas, and simulated mock tests. Based on the GATE 2027 syllabus.',
+    description: 'Official GATE XE links (2016–2026 where available), syllabus mapping, scoring formulas, and MCQ practice sets. Based on the GATE 2027 syllabus.',
     url: 'https://polymerhubofindia.com/gate-xe-f',
   },
 }
@@ -171,7 +170,7 @@ export default async function GateXeFPage() {
                 href="/login?next=/gate-xe-f"
                 className="text-[11px] font-mono text-blue-800 font-bold bg-blue-50 hover:bg-blue-100 px-2.5 py-0.5 rounded-full border border-blue-200 flex items-center gap-1 transition-colors"
               >
-                Sign In for Full 11-Yr PYQs &rarr;
+                Sign in to open older papers &rarr;
               </Link>
             )}
             <span className="text-[11px] font-mono text-blue-800 font-bold bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-200">
@@ -198,7 +197,7 @@ export default async function GateXeFPage() {
           </h1>
 
           <p className="text-slate-300 text-sm sm:text-base md:text-lg max-w-3xl font-light leading-relaxed">
-            <strong>GATE XE5 (Polymer Science and Engineering)</strong> (formerly {GATE_CONFIG.previousPaperCode}) for GATE 2027 organized by {GATE_CONFIG.organizingInstitute} is the premier gateway for PSU recruitment (IOCL, GAIL, HPCL, DRDO) and M.Tech admissions at premier IITs. PolymerHub unifies 11 years of official papers, question keys, mathematical derivations, and simulated CBT exams.
+            <strong>GATE XE5 (Polymer Science and Engineering)</strong> (formerly {GATE_CONFIG.previousPaperCode}) for GATE 2027 organized by {GATE_CONFIG.organizingInstitute} supports M.Tech and Ph.D. admissions across IITs and specialist polymer institutes. PolymerHub brings together official GATE paper links, syllabus mappings, and interactive practice sets.
           </p>
 
           {/* Action CTAs */}
@@ -207,7 +206,7 @@ export default async function GateXeFPage() {
               href="/gate-mock"
               className="px-6 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-mono font-bold text-xs uppercase tracking-wider transition-all flex items-center gap-2 shadow-lg"
             >
-              <span>Launch 60-Minute Mock Test Arena</span>
+              <span>Try the 5-Question Practice Set</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
             <a
@@ -215,7 +214,7 @@ export default async function GateXeFPage() {
               className="px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-mono font-bold text-xs uppercase tracking-wider transition-all flex items-center gap-2 shadow-lg"
             >
               <Download className="w-4 h-4" />
-              <span>Explore 11-Year PYQ Archive</span>
+              <span>Explore GATE XE Papers</span>
             </a>
             <Link
               href="/formulas"
@@ -233,7 +232,7 @@ export default async function GateXeFPage() {
         <div className="max-w-6xl mx-auto px-4 flex items-center gap-4 text-xs font-mono font-bold py-2.5 text-slate-600">
           <a href="#quick-facts" className="hover:text-blue-600 transition-colors">Quick Facts</a>
           <span className="text-slate-300">&bull;</span>
-          <a href="#pyq-archive" className="hover:text-blue-600 transition-colors text-blue-600 font-black">11-Year PYQs (2016-2026)</a>
+          <a href="#pyq-archive" className="hover:text-blue-600 transition-colors text-blue-600 font-black">GATE XE Papers (2016–2026)</a>
           <span className="text-slate-300">&bull;</span>
           <a href="#code-matrix" className="hover:text-blue-600 transition-colors">2027 XE Codes (XE0-XE9)</a>
           <span className="text-slate-300">&bull;</span>
@@ -241,9 +240,9 @@ export default async function GateXeFPage() {
           <span className="text-slate-300">&bull;</span>
           <a href="#psychometrics" className="hover:text-blue-600 transition-colors">Score Psychometrics</a>
           <span className="text-slate-300">&bull;</span>
-          <a href="#admissions-psu" className="hover:text-blue-600 transition-colors">Admissions &amp; PSUs</a>
+          <a href="#admissions-psu" className="hover:text-blue-600 transition-colors">M.Tech Admissions</a>
           <span className="text-slate-300">&bull;</span>
-          <a href="#legal-framework" className="hover:text-blue-600 transition-colors">Legal Framework</a>
+          <a href="#legal-framework" className="hover:text-blue-600 transition-colors">Paper Links Notice</a>
         </div>
       </div>
 
@@ -266,13 +265,15 @@ export default async function GateXeFPage() {
             </div>
             <div className="bg-white p-5 rounded-2xl border-2 border-slate-900 shadow-sm">
               <div className="text-xs font-mono text-slate-500 uppercase tracking-wider">Negative Marking</div>
-              <div className="text-2xl font-black font-display text-rose-600 mt-1">-0.33 / -0.66</div>
+              <div className="text-2xl font-black font-display text-rose-600 mt-1">&minus;1/3 / &minus;2/3</div>
               <div className="text-xs text-slate-600 mt-1">MCQ only; zero penalty for NAT &amp; MSQ</div>
             </div>
             <div className="bg-white p-5 rounded-2xl border-2 border-slate-900 shadow-sm">
               <div className="text-xs font-mono text-slate-500 uppercase tracking-wider">Exam Window</div>
               <div className="text-base font-bold font-display text-slate-900 mt-1">{GATE_CONFIG.examDatesFormatted}</div>
-              <div className="text-xs text-slate-600 mt-1">Organized by {GATE_CONFIG.organizingInstitute}</div>
+              <div className="text-xs text-slate-600 mt-1">
+                As announced by {GATE_CONFIG.organizingInstitute}; dates liable to change
+              </div>
             </div>
             <div className="bg-white p-5 rounded-2xl border-2 border-slate-900 shadow-sm">
               <div className="text-xs font-mono text-slate-500 uppercase tracking-wider">Score Validity</div>
@@ -284,27 +285,20 @@ export default async function GateXeFPage() {
 
         {/* ─── 2. 11-Year PYQ Archive (2016-2026) ─── */}
         <section id="pyq-archive" className="space-y-6">
-          <div className="border-b border-slate-200 pb-3 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-            <div>
-              <div className="inline-flex items-center gap-1 text-[11px] font-mono font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-200 mb-1">
-                <Check className="w-3 h-3 text-blue-600" /> Official Repository Ingestion
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-black font-display text-slate-900 uppercase">
-                11-Year Previous Question Papers &amp; Master Keys (2016–2026)
-              </h2>
-            </div>
-            <span className="text-xs font-mono text-slate-500 font-bold">
-              Adheres strictly to Option A Canonical Outbound Links
-            </span>
+          <div className="border-b border-slate-200 pb-3">
+            <h2 className="text-2xl sm:text-3xl font-black font-display text-slate-900 uppercase">
+              GATE XE Papers 2016–2026 (Official Links Where Available)
+            </h2>
           </div>
 
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-sans max-w-4xl">
-            In compliance with Indian intellectual property guidelines, PolymerHub provides direct canonical links to official IIT repositories for authentic PDF downloads, while maintaining 100% original, verified step-by-step mathematical derivations inside our learning engine.
+            Links go to the official GATE sites. PolymerHub does not host the papers.
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {GATE_PYQ_ARCHIVE.map((pyq) => {
-              const isSample = pyq.year >= 2025
+              const hasWorkingPaper = Boolean(pyq.officialQuestionPaperPdfUrl)
+              const isSample = pyq.year >= 2025 && hasWorkingPaper
               const isUnlocked = isSample || isLoggedIn
 
               return (
@@ -337,42 +331,73 @@ export default async function GateXeFPage() {
                   </div>
 
                   <div className="space-y-1.5">
-                    <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 block">
-                      Core Examination Topics Tested:
-                    </span>
-                    <ul className="text-xs text-slate-700 space-y-1">
-                      {pyq.keyFocusAreas.map((area, idx) => (
-                        <li key={idx} className="flex items-start gap-1.5">
-                          <span className="text-blue-600 font-bold">&bull;</span>
-                          <span>{area}</span>
-                        </li>
-                      ))}
-                    </ul>
+                    {pyq.polymerSectionStartPage !== null && (
+                      <div className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold text-blue-800 bg-blue-50 px-2.5 py-1 rounded-lg border border-blue-200">
+                        <FileText className="w-3 h-3 text-blue-600" />
+                        <span>Polymer section starts on page {pyq.polymerSectionStartPage}</span>
+                        {pyq.answerKeyStartPage !== null && (
+                          <span className="text-blue-500 font-normal">&middot; Key p.{pyq.answerKeyStartPage}</span>
+                        )}
+                      </div>
+                    )}
+                    {pyq.keyFocusAreas.length > 0 ? (
+                      <>
+                        <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 block">
+                          Topics Appearing in Polymer Section (XE-F):
+                        </span>
+                        <ul className="text-xs text-slate-700 space-y-1">
+                          {pyq.keyFocusAreas.map((area, idx) => (
+                            <li key={idx} className="flex items-start gap-1.5">
+                              <span className="text-blue-600 font-bold">&bull;</span>
+                              <span>{area}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </>
+                    ) : hasWorkingPaper ? (
+                      <p className="text-xs text-slate-500 italic">
+                        Official paper is a scanned PDF; open the PDF at page {pyq.polymerSectionStartPage} to read the Polymer Science section directly.
+                      </p>
+                    ) : null}
                   </div>
 
                   <div className="flex items-center justify-between pt-2 border-t border-slate-100 text-xs font-mono font-bold flex-wrap gap-2">
                     <span className="text-slate-500">
-                      {pyq.questionsCount} Questions &middot; {pyq.marksTotal} Marks
+                      {pyq.questionsCount !== null && pyq.marksTotal !== null
+                        ? `${pyq.questionsCount} Questions · ${pyq.marksTotal} Marks`
+                        : `Section ${pyq.legacySectionCode}`}
                     </span>
 
-                    {isUnlocked ? (
-                      <div className="flex items-center gap-2">
-                        <a
-                          href={pyq.officialQuestionPaperPdfUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-lg border border-slate-300 flex items-center gap-1 transition-colors"
-                        >
-                          <FileText className="w-3 h-3 text-slate-600" /> Paper PDF
-                        </a>
-                        <a
-                          href={pyq.officialAnswerKeyPdfUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="px-2.5 py-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 rounded-lg border border-emerald-200 flex items-center gap-1 transition-colors"
-                        >
-                          <CheckCircle2 className="w-3 h-3 text-emerald-600" /> Answer Key
-                        </a>
+                    {!hasWorkingPaper ? (
+                      <span className="px-2.5 py-1 bg-slate-100 text-slate-600 rounded-lg border border-slate-200 text-[11px] font-medium">
+                        Official PDF not available on the current GATE portal
+                      </span>
+                    ) : isUnlocked ? (
+                      <div className="flex items-center gap-2 flex-wrap">
+                        {pyq.officialQuestionPaperPdfUrl && (
+                          <a
+                            href={pyq.officialQuestionPaperPdfUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-lg border border-slate-300 flex items-center gap-1 transition-colors"
+                          >
+                            <FileText className="w-3 h-3 text-slate-600" /> Paper PDF
+                          </a>
+                        )}
+                        {pyq.officialAnswerKeyPdfUrl ? (
+                          <a
+                            href={pyq.officialAnswerKeyPdfUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="px-2.5 py-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 rounded-lg border border-emerald-200 flex items-center gap-1 transition-colors"
+                          >
+                            <CheckCircle2 className="w-3 h-3 text-emerald-600" /> Answer Key
+                          </a>
+                        ) : (
+                          <span className="px-2.5 py-1 bg-slate-50 text-slate-600 rounded-lg border border-slate-200 text-[11px] font-medium">
+                            Answer key: not on the official portal
+                          </span>
+                        )}
                       </div>
                     ) : (
                       <Link
@@ -394,13 +419,13 @@ export default async function GateXeFPage() {
             <div className="bg-gradient-to-r from-slate-950 via-[#0A1628] to-slate-900 text-white rounded-3xl p-6 sm:p-8 border-2 border-slate-900 shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
               <div className="space-y-1.5">
                 <div className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-amber-400 uppercase tracking-wider">
-                  <Lock className="w-4 h-4 text-amber-400" /> Free Student Account Required
+                  <Sparkles className="w-4 h-4 text-amber-400" /> Organised XE5 Study Archive
                 </div>
                 <h3 className="font-display font-black text-xl text-white uppercase">
-                  Unlock Full 11-Year PYQ Archive (2016–2024 Papers &amp; Master Keys)
+                  Organised GATE XE5 Archive &amp; Progress Tracking
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-300 font-sans max-w-xl leading-relaxed">
-                  2025 and 2026 papers are open for free preview. Create a free PolymerHub account in 30 seconds to download the entire 11-year question bank and access simulated GATE CBT mock tests.
+                  Create a free account to open the organised XE archive: direct links, polymer-section page numbers and progress tracking.
                 </p>
               </div>
               <div className="flex items-center gap-3 shrink-0">
@@ -587,98 +612,66 @@ export default async function GateXeFPage() {
           </div>
         </section>
 
-        {/* ─── 6. Admissions Matrix & PSU Recruitment Guide ─── */}
+        {/* ─── 6. Postgraduate M.Tech Admissions Directory ─── */}
         <section id="admissions-psu" className="space-y-6">
-          <div className="border-b border-slate-200 pb-3">
+          <div className="border-b border-slate-200 pb-3 space-y-2">
             <h2 className="text-2xl sm:text-3xl font-black font-display text-slate-900 uppercase">
-              Postgraduate Admissions &amp; PSU Career Gateways
+              Postgraduate M.Tech Admissions Directory
             </h2>
-            <p className="text-xs sm:text-sm text-slate-600 mt-1">
-              Where your GATE XE5 (formerly XE-F) qualification opens doors for M.Tech admissions and Maharatna public sector recruitment.
+            <p className="text-xs sm:text-sm text-slate-600">
+              Examples of IIT and ICT postgraduate polymer programs accepting GATE scores. Check each institute&apos;s linked official admissions or department page for accepted GATE papers and eligibility.
+            </p>
+            <p className="text-xs text-slate-700 bg-emerald-50 border border-emerald-200 rounded-xl px-3.5 py-2.5">
+              Eligible M.Tech students may receive a monthly scholarship (₹12,400/month as listed on the{' '}
+              <a
+                href="https://pgscholarship.aicte.gov.in"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-emerald-800 underline hover:text-emerald-950 inline-flex items-center gap-1"
+              >
+                official AICTE PG Scholarship page
+                <ExternalLink className="w-3 h-3" />
+              </a>
+              , subject to admission to an approved full-time programme and eligibility norms); conditions apply.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {/* Academic Admissions */}
-            <div className="bg-white border-2 border-slate-900 rounded-2xl p-6 shadow-sm space-y-4">
-              <div className="flex items-center gap-2">
-                <GraduationCap className="w-5 h-5 text-blue-600" />
-                <h3 className="font-display font-bold text-lg text-slate-900 uppercase">
-                  Premier M.Tech Programs (IITs &amp; ICT)
-                </h3>
-              </div>
-
-              <div className="space-y-3">
-                {GATE_ADMISSIONS_DIRECTORY.map((adm) => (
-                  <div key={adm.institute} className="p-3.5 bg-slate-50 border border-slate-200 rounded-xl space-y-1">
-                    <div className="flex items-center justify-between">
-                      <strong className="text-sm font-display text-slate-900">{adm.institute}</strong>
-                      <span className="text-[10px] font-mono text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
-                        {adm.monthlyStipend}
-                      </span>
-                    </div>
-                    <div className="text-xs text-blue-700 font-medium">{adm.programName} ({adm.degree})</div>
-                    <div className="text-[11px] text-slate-500 font-mono">
-                      Accepted: {adm.acceptedGatePapers.join(', ')}
-                    </div>
-                  </div>
-                ))}
-              </div>
+          <div className="bg-white border-2 border-slate-900 rounded-2xl p-6 shadow-sm space-y-4">
+            <div className="flex items-center gap-2">
+              <GraduationCap className="w-5 h-5 text-blue-600" />
+              <h3 className="font-display font-bold text-lg text-slate-900 uppercase">
+                Premier M.Tech Programs (IITs &amp; ICT)
+              </h3>
             </div>
 
-            {/* PSU Recruitment */}
-            <div className="bg-white border-2 border-slate-900 rounded-2xl p-6 shadow-sm space-y-4">
-              <div className="flex items-center gap-2">
-                <Building2 className="w-5 h-5 text-amber-600" />
-                <h3 className="font-display font-bold text-lg text-slate-900 uppercase">
-                  PSU &amp; Strategic Defense Employers
-                </h3>
-              </div>
-
-              <div className="space-y-3">
-                {GATE_PSU_RECRUITERS.map((psu) => (
-                  <div key={psu.shortName} className="p-3.5 bg-slate-50 border border-slate-200 rounded-xl space-y-1">
-                    <div className="flex items-center justify-between">
-                      <strong className="text-sm font-display text-slate-900">{psu.organization} ({psu.shortName})</strong>
-                      <span className="text-[10px] font-mono text-amber-800 font-bold bg-amber-50 px-2 py-0.5 rounded border border-amber-200">
-                        {psu.category}
-                      </span>
-                    </div>
-                    <div className="text-xs text-slate-700 font-medium">{psu.roleTitle}</div>
-                    <div className="text-[11px] text-slate-500 font-sans italic">
-                      {psu.advisoryNote}
-                    </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              {GATE_ADMISSIONS_DIRECTORY.map((adm) => (
+                <div key={adm.institute} className="p-3.5 bg-slate-50 border border-slate-200 rounded-xl space-y-1.5">
+                  <div className="flex items-center justify-between gap-2 flex-wrap">
+                    <strong className="text-sm font-display text-slate-900">{adm.institute}</strong>
+                    <a
+                      href={adm.websiteUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[11px] font-mono text-blue-700 font-bold hover:underline inline-flex items-center gap-1"
+                    >
+                      <span>Official Admissions / Brochure</span>
+                      <ExternalLink className="w-3 h-3" />
+                    </a>
                   </div>
-                ))}
-              </div>
+                  <div className="text-xs text-blue-700 font-medium">{adm.programName} ({adm.degree})</div>
+                  <div className="text-[11px] text-slate-600">{adm.department}</div>
+                </div>
+              ))}
             </div>
           </div>
         </section>
 
-        {/* ─── 7. Legal & Statutory Compliance Position ─── */}
-        <section id="legal-framework" className="space-y-4">
-          <div className="border-b border-slate-200 pb-2">
-            <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-slate-500">
-              Statutory Compliance &amp; Educational Fair Dealing Doctrine
-            </h2>
-          </div>
-
-          <div className="bg-white border-2 border-slate-900 rounded-2xl p-6 shadow-sm space-y-4 text-xs text-slate-700 leading-relaxed font-sans">
-            <div className="flex items-start gap-3">
-              <ShieldCheck className="w-6 h-6 text-emerald-600 shrink-0 mt-0.5" />
-              <div className="space-y-1.5">
-                <strong className="text-sm text-slate-900 font-bold block">
-                  {GATE_LEGAL_COMPLIANCE.publicExaminationsAct.title}
-                </strong>
-                <p>
-                  Enacted on June 21, 2024 and amended on July 31, 2026, the Public Examinations Act establishes strict statutory penalties for question paper leaks, system hacking, and unfair means in public entrance examinations. PolymerHub operates purely as an open academic learning platform adhering strictly to ethical education guidelines.
-                </p>
-                <div className="p-3 bg-amber-50 border border-amber-200 rounded-xl text-amber-950 font-medium">
-                  <strong>Copyright Act, 1957 Policy:</strong> PolymerHub respects the intellectual property rights of NCB-GATE and the Indian Institutes of Technology. PolymerHub DOES NOT re-host, mirror, or sell original question paper PDFs. We provide verified canonical links to official government repositories while publishing 100% original, copyrighted step-by-step mathematical derivations, free-body diagrams, and interactive test simulators.
-                </div>
-              </div>
-            </div>
-          </div>
+        {/* ─── 7. Paper Hosting Notice ─── */}
+        <section id="legal-framework" className="pt-2">
+          <p className="text-xs text-slate-600 font-sans border-t border-slate-200 pt-4">
+            {GATE_LEGAL_COMPLIANCE.copyrightAct1957Policy.policyStatement}
+          </p>
         </section>
 
         {/* ─── 8. Access Tiers Matrix (Demo vs Free vs Premium) ─── */}
@@ -697,10 +690,16 @@ export default async function GateXeFPage() {
                 <span className="font-mono text-[10px] font-bold px-2 py-0.5 bg-slate-100 text-slate-600 rounded">No Account</span>
               </div>
               <ul className="text-xs text-slate-600 space-y-2">
-                <li className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-emerald-600" /> 2025 &amp; 2026 PYQ papers preview</li>
-                <li className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-emerald-600" /> 5-Question Demo CBT Mock Test</li>
-                <li className="flex items-center gap-1.5 text-slate-400"><Lock className="w-3.5 h-3.5" /> Full 11-Year PYQ Archive</li>
-                <li className="flex items-center gap-1.5 text-slate-400"><Lock className="w-3.5 h-3.5" /> Full 30-Question Tests</li>
+                {GATE_TIER_FEATURES.guest.map((feat) => (
+                  <li key={feat.label} className={`flex items-start gap-1.5 ${feat.available ? '' : 'text-slate-400'}`}>
+                    {feat.available ? (
+                      <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                    ) : (
+                      <Lock className="w-3.5 h-3.5 shrink-0 mt-0.5" />
+                    )}
+                    <span>{feat.label}</span>
+                  </li>
+                ))}
               </ul>
               <Link href="/gate-mock" className="block text-center py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 font-mono font-bold text-xs uppercase rounded-xl transition-colors">
                 Try 5-Q Demo &rarr;
@@ -717,30 +716,38 @@ export default async function GateXeFPage() {
                 <span className="font-mono text-[10px] font-bold px-2 py-0.5 bg-blue-50 text-blue-700 rounded border border-blue-200">Free Account</span>
               </div>
               <ul className="text-xs text-slate-700 space-y-2">
-                <li className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-emerald-600" /> Complete 11-Year PYQ Archive (2016-2026)</li>
-                <li className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-emerald-600" /> Full 30-Question Mock Test Arena</li>
-                <li className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-emerald-600" /> Saved score history on Leaderboard</li>
-                <li className="flex items-center gap-1.5 text-slate-400"><Lock className="w-3.5 h-3.5" /> Step-by-Step Derivations (All 30)</li>
+                {GATE_TIER_FEATURES.freeAccount.map((feat) => (
+                  <li key={feat.label} className={`flex items-start gap-1.5 ${feat.available ? '' : 'text-slate-400'}`}>
+                    {feat.available ? (
+                      <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                    ) : (
+                      <Lock className="w-3.5 h-3.5 shrink-0 mt-0.5" />
+                    )}
+                    <span>{feat.label}</span>
+                  </li>
+                ))}
               </ul>
               <Link href="/signup?next=/gate-xe-f" className="block text-center py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-mono font-bold text-xs uppercase rounded-xl transition-colors shadow-sm">
                 Sign Up Free &rarr;
               </Link>
             </div>
 
-            {/* Premium Pro Tier */}
+            {/* Premium Tier */}
             <div className="bg-gradient-to-b from-[#0A1628] to-slate-950 text-white border-2 border-amber-500 rounded-2xl p-5 shadow-md space-y-3 relative overflow-hidden">
               <div className="absolute top-0 right-0 bg-amber-500 text-slate-950 font-mono text-[9px] font-black px-3 py-0.5 rounded-bl-lg uppercase tracking-wider">
-                Full Unlimited
+                Premium Plan
               </div>
               <div className="flex items-center justify-between">
-                <span className="font-display font-bold text-base text-amber-400">Premium Pro</span>
-                <span className="font-mono text-[10px] font-bold px-2 py-0.5 bg-amber-400/20 text-amber-300 rounded border border-amber-400/30">Ultimate</span>
+                <span className="font-display font-bold text-base text-amber-400">Premium</span>
+                <span className="font-mono text-[10px] font-bold px-2 py-0.5 bg-amber-400/20 text-amber-300 rounded border border-amber-400/30">Plan</span>
               </div>
               <ul className="text-xs text-slate-200 space-y-2">
-                <li className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-amber-400" /> Unlimited CBT Mock Exam attempts</li>
-                <li className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-amber-400" /> Full Step-by-Step Derivations on all 30 questions</li>
-                <li className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-amber-400" /> 24/7 AI GATE Coach with Gemini RAG</li>
-                <li className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-amber-400" /> Complete Formula Sheets &amp; PDF Notes</li>
+                {GATE_TIER_FEATURES.premium.map((feat) => (
+                  <li key={feat.label} className="flex items-start gap-1.5">
+                    <Check className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" />
+                    <span>{feat.label}</span>
+                  </li>
+                ))}
               </ul>
               <Link href="/upgrade" className="block text-center py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-mono font-bold text-xs uppercase rounded-xl transition-all shadow-md">
                 Get Premium &rarr;
@@ -756,7 +763,7 @@ export default async function GateXeFPage() {
               Ready to test your GATE XE5 knowledge?
             </h3>
             <p className="text-xs sm:text-sm text-slate-300 font-sans leading-relaxed">
-              Take our simulated 60-minute mock examination with strict countdown timer, authentic negative marking (-1/3 &amp; -2/3), and full mathematical explanations.
+              Try the 5-question guest demo (untimed, MCQs only) or create a free account for the 30-question timed MCQ practice set with &minus;1/3 &amp; &minus;2/3 negative marking. Practice questions are not yet expert-reviewed.
             </p>
           </div>
 

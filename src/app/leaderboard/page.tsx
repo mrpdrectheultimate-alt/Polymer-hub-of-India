@@ -210,14 +210,14 @@ export default function AchievementsPage() {
           <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 rounded-full px-4 py-1.5 mb-2">
             <Trophy className="w-4 h-4 text-amber-400" />
             <span className="text-xs font-mono font-bold tracking-widest uppercase text-white/90">
-              National Leaderboard &middot; Badges &middot; Daily Streaks &middot; XP Rewards
+              XP Leaderboard &middot; Badges &middot; Daily Streaks &middot; XP Rewards
             </span>
           </div>
 
           <h1 className="font-display text-3xl sm:text-5xl md:text-6xl font-black leading-tight tracking-tight uppercase">
             Badges. Streaks. <br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF8A00] via-[#FFFFFF] to-[#16A34A]">
-              National Leaderboard.
+              XP Leaderboard.
             </span>
           </h1>
 
@@ -273,7 +273,7 @@ export default function AchievementsPage() {
                   : 'text-slate-600 hover:text-slate-950'
               }`}
             >
-              <Trophy className="w-4 h-4" /> National Leaderboard
+              <Trophy className="w-4 h-4" /> XP Leaderboard
             </button>
           </div>
 
@@ -416,7 +416,7 @@ export default function AchievementsPage() {
                       </div>
 
                       <div className="pt-2 border-t border-slate-100 font-mono text-[10px] text-slate-400 uppercase tracking-wider">
-                        {isEarned ? 'Earned & Verified ✓' : badge.condition}
+                        {isEarned ? 'Earned ✓' : badge.condition}
                       </div>
                     </article>
                   )
@@ -427,7 +427,7 @@ export default function AchievementsPage() {
           </div>
         )}
 
-        {/* ── TAB 2: NATIONAL LEADERBOARD ── */}
+        {/* ── TAB 2: XP LEADERBOARD ── */}
         {activeTab === 'leaderboard' && (
           <div className="space-y-6">
             

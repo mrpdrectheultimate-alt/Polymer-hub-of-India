@@ -424,7 +424,7 @@ const STATS = [
   { value: '19', label: 'Curated Subjects', icon: BookOpen },
   { value: '216', label: 'Master Lessons', icon: GraduationCap },
   { value: '100%', label: 'Industry-Mapped', icon: Play },
-  { value: '1,080', label: 'GATE & Industry MCQs', icon: Award },
+  { value: '28', label: 'GATE XE5 Equations', icon: Award },
 ]
 
 // Locked Semantic Difficulty Badge System
@@ -500,7 +500,7 @@ export default function SubjectsPage() {
             </h1>
 
             <p className="text-sm sm:text-base text-slate-300 max-w-2xl leading-relaxed font-light">
-              Every subject mapped directly to Indian manufacturing hubs (Hazira, Chakan, Guindy, Dahej, Manali, Noida, Hosur) &mdash; with 216 verified master lessons, ASTM/ISO characterization standards, and RAG AI Copilot synthesis.
+              Every subject mapped directly to Indian manufacturing hubs (Hazira, Chakan, Guindy, Dahej, Manali, Noida, Hosur) &mdash; with 216 master lessons covering ASTM/ISO characterization topics, and RAG AI Copilot synthesis.
             </p>
 
             {/* Metrics Bar */}

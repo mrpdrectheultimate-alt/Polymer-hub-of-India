@@ -22,10 +22,10 @@ export function IndustrialPhotographViewer({
   src,
   alt,
   caption,
-  source = 'Unsplash Commercial License (Free Commercial Use)',
+  source = 'Unsplash',
   sourceUrl = 'https://unsplash.com',
-  license = 'Unsplash License / CC0 Equivalent',
-  verifiedAt = '2026-09-20',
+  license = 'Unsplash License',
+  verifiedAt,
   scale,
   magnification,
   technique = 'Industrial Microscopy / Macro Imaging',
@@ -76,7 +76,7 @@ export function IndustrialPhotographViewer({
                 {alt || 'Industrial Visual Reference'}
               </div>
               <p className="text-xs text-slate-400 max-w-md font-sans">
-                {caption || 'Verified industrial polymer processing micrograph and technical experimental setup.'}
+                {caption || 'Industrial polymer processing micrograph and technical experimental setup.'}
               </p>
             </div>
           ) : (
@@ -126,14 +126,14 @@ export function IndustrialPhotographViewer({
               className="flex items-center gap-1.5 text-cyan-400 hover:text-cyan-300 transition-colors underline decoration-cyan-500/50"
             >
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-              <span>Verified Source: <strong>{source}</strong></span>
+              <span>Source: <strong>{source}</strong></span>
               <ExternalLink className="w-3 h-3 text-cyan-400" />
             </a>
             <div className="flex items-center gap-2 text-slate-400">
               <span className="bg-emerald-950 text-emerald-300 border border-emerald-800 px-2 py-0.5 rounded font-bold">
                 {license}
               </span>
-              <span className="text-slate-500">Verified {verifiedAt}</span>
+              {verifiedAt && <span className="text-slate-500">Updated {verifiedAt}</span>}
             </div>
           </div>
         </div>

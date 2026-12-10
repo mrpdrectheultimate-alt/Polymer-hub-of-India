@@ -79,7 +79,7 @@ export default function WaitlistForm({
           </div>
           <div className={centered ? 'text-left' : ''}>
             <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-emerald-700 block">
-              {successData.alreadyRegistered ? 'Entry Verified' : 'Priority Access Granted'}
+              {successData.alreadyRegistered ? "You're on the list" : 'Priority Access Granted'}
             </span>
             <h4 className="text-xl sm:text-2xl font-bold font-display text-slate-950">
               {successData.position

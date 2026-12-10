@@ -100,15 +100,15 @@ export default function GateSection() {
               </div>
               <div className="flex items-center gap-2">
                 <Target className="w-4 h-4 text-blue-400" />
-                <span>Official scoring: +1/+2 marks, -0.33/-0.66 negative marking</span>
+                <span>MCQ scoring: +1/+2 marks, &minus;1/3 and &minus;2/3 negative marking</span>
               </div>
               <div className="flex items-center gap-2">
                 <Scale className="w-4 h-4 text-purple-400" />
-                <span>MCQ, MSQ, and NAT numerical answer type questions</span>
+                <span>Covers MCQs only (real GATE also includes MSQ &amp; NAT)</span>
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                <span>Instant score report with step-by-step derivations</span>
+                <span>Instant score report &amp; rationales (not yet expert-reviewed)</span>
               </div>
             </div>
 

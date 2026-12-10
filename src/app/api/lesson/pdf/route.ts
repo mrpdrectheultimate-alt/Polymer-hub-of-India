@@ -44,22 +44,7 @@ export async function GET(req: NextRequest) {
       return NextResponse.json({ error: 'Lesson not found or unpublished' }, { status: 404 })
     }
 
-    // Fetch quiz and quiz questions for PDF export if available
-    let quizQuestions: QuizQuestion[] = []
-    const { data: quizData } = await supabase
-      .from('quizzes')
-      .select('id')
-      .eq('lesson_id', lesson.id)
-      .single()
-
-    if (quizData) {
-      const { data: qData } = await supabase
-        .from('quiz_questions')
-        .select('*')
-        .eq('quiz_id', quizData.id)
-        .order('order_index')
-      if (qData) quizQuestions = qData as QuizQuestion[]
-    }
+    // PDF export intentionally omits quiz questions until curriculum quizzes are rewritten and reviewed
 
     let studentName = 'Engineering Scholar'
     if (user) {
@@ -87,7 +72,7 @@ export async function GET(req: NextRequest) {
     const subjects = lesson.subjects as unknown as { name: string; slug: string }
     const subjectName = subjects?.name ?? 'Polymer Engineering'
 
-    const htmlContent = generateLessonHTML(lesson, subjectName, studentName, quizQuestions)
+    const htmlContent = generateLessonHTML(lesson, subjectName, studentName)
 
     const safeFilename = lesson.title
       .replace(/[^a-zA-Z0-9-_ ]/g, '')
@@ -118,6 +103,12 @@ function parseMarkdownToHTML(rawMarkdown: string): string {
   if (!rawMarkdown) return ''
 
   let text = rawMarkdown
+
+  // 0. Strip unstyled inline markdown Quiz sections (PDF appends structured Supabase quiz_questions below)
+  text = text.replace(
+    /##\s*\d*\.?\s*(?:Quiz|Self-Assessment Quiz|Practice Quiz|Quick Knowledge Check|Interactive Knowledge Check)[\s\S]*?(?=(?:\n##\s*\d*\.|\s*$))/gi,
+    ''
+  )
 
   // 1. Sanitize raw LaTeX backslashes if un-escaped
   text = text
@@ -259,47 +250,11 @@ function parseMarkdownToHTML(rawMarkdown: string): string {
 function generateLessonHTML(
   lesson: LessonPDFData,
   subjectName: string,
-  studentName: string,
-  quizQuestions: QuizQuestion[]
+  studentName: string
 ): string {
   const now = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })
   const parsedContent = parseMarkdownToHTML(lesson.content || '')
-
-  // Generate Quiz Section HTML if quiz questions exist
-  let quizSectionHTML = ''
-  if (quizQuestions && quizQuestions.length > 0) {
-    const questionsHTML = quizQuestions.map((q, idx) => {
-      const optionsHTML = q.options.map((opt, optIdx) => {
-        const isCorrect = optIdx === q.correct_index
-        return `<div class="quiz-option ${isCorrect ? 'correct' : ''}">
-          <span class="option-badge">${String.fromCharCode(65 + optIdx)}</span>
-          <span class="option-text">${opt}</span>
-          ${isCorrect ? '<span class="correct-badge">✓ Correct Answer</span>' : ''}
-        </div>`
-      }).join('')
-
-      return `<div class="quiz-card no-break">
-        <div class="quiz-question">
-          <span class="q-num">Q${idx + 1}.</span> ${q.question_text}
-        </div>
-        <div class="quiz-options">
-          ${optionsHTML}
-        </div>
-        <div class="quiz-explanation">
-          <strong>💡 Technical Explanation:</strong> ${q.explanation}
-        </div>
-      </div>`
-    }).join('')
-
-    quizSectionHTML = `
-      <div class="page-break"></div>
-      <div class="quiz-container">
-        <h2>9. Interactive Knowledge & Exam Quiz</h2>
-        <p class="quiz-subtitle">216 lessons covering GATE XE5 syllabus topics</p>
-        ${questionsHTML}
-      </div>
-    `
-  }
+  const quizSectionHTML = ''
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -634,7 +589,7 @@ function generateLessonHTML(
   <div class="print-bar">
     <div class="print-bar-brand">
       <span>PolymerHub of India</span>
-      <span class="print-bar-tag">Verified Exam &amp; Study Sheet</span>
+      <span class="print-bar-tag">Study &amp; Exam Notes</span>
     </div>
     <button class="print-btn" onclick="window.print()">🖨️ Print / Save as PDF</button>
   </div>
@@ -660,7 +615,7 @@ function generateLessonHTML(
 
   <!-- Footer Watermark -->
   <div class="footer-watermark no-break">
-    <span>PolymerHub India &middot; Verified Curriculum Repository</span>
+    <span>PolymerHub India &middot; Polymer Engineering Study Notes</span>
     <span>Licensed Scholar: ${studentName}</span>
     <span>Generated: ${now}</span>
   </div>

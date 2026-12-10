@@ -26,7 +26,7 @@ const PLANS = [
     seats: 'Up to 50 student seats (~₹100/student)',
     features: [
       'HOD Seat Control & Roster Panel',
-      'Batch Exam & Quiz Performance Analytics',
+      'Batch Exam & Practice Performance Analytics',
       '19 Disciplines Curriculum Alignment (216 Lessons)',
       'Individual Student Progress Tracking',
       'Downloadable PDF Technical Dossiers',
@@ -257,7 +257,7 @@ export default function EnterpriseLandingPage() {
                 <span className="px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded border border-emerald-200 font-bold">ASTM / ISO</span>
                 <span className="px-2 py-0.5 bg-amber-100 text-amber-800 rounded border border-amber-200 font-bold">GATE XE5</span>
               </div>
-              <span className="text-slate-500 block text-[9px] mt-1">✓ 19 Core Engineering Disciplines Verified</span>
+              <span className="text-slate-500 block text-[9px] mt-1">19 Polymer Engineering Subjects</span>
             </div>
           </div>
 
@@ -495,7 +495,7 @@ export default function EnterpriseLandingPage() {
           <div className="max-w-2xl mx-auto flex items-center justify-center gap-2 p-3 bg-amber-50 border border-amber-200/80 rounded-xl text-amber-900 text-xs font-mono text-left">
             <AlertTriangle className="w-4 h-4 text-amber-600 flex-shrink-0" />
             <span>
-              <strong>Academic Governance Note:</strong> AI-generated syllabus suggestions are preliminary blueprints and require review &amp; approval by your institutional Board of Studies (BOS) or certified faculty before formal implementation.
+              <strong>Academic Governance Note:</strong> AI-generated syllabus suggestions are preliminary blueprints and require review &amp; approval by your institutional Board of Studies (BOS) or faculty before formal implementation.
             </span>
           </div>
 

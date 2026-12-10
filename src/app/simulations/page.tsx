@@ -131,7 +131,7 @@ const IIT_LABS = [
 const STATS = [
   { value: '12', label: 'ASTM / ISO Standards', icon: Microscope },
   { value: '9', label: 'Micro-Simulators', icon: FlaskConical },
-  { value: '+15 XP', label: 'Per Completed Trial', icon: Award },
+  { value: '+15 XP', label: 'Per Lab / Day', icon: Award },
 ]
 
 // ==================== MAIN COMPONENT ====================
@@ -644,7 +644,7 @@ export default function SimulationsPage() {
             <div className="py-10 text-center bg-slate-50 rounded-2xl p-6">
               <span className="text-4xl block mb-2">🧪</span>
               <p className="text-sm font-bold text-[#111827]">No completed test trials in this session yet</p>
-              <p className="text-xs text-slate-500 font-mono mt-1">Run any test bench above to register certified lab trial logs and earn +15 XP.</p>
+              <p className="text-xs text-slate-500 font-mono mt-1">Run any test bench above to record simulated lab trial logs (+15 XP, once per lab per day).</p>
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -654,10 +654,10 @@ export default function SimulationsPage() {
                     <span className="text-xs font-mono font-bold text-[#2563EB] uppercase">{h.lab_id}</span>
                     <span className="text-[10px] font-mono text-slate-400">{new Date(h.created_at).toLocaleDateString()}</span>
                   </div>
-                  <p className="font-extrabold text-[#111827] text-sm mt-1 capitalize">{h.lab_id} ASTM Certified Run</p>
+                  <p className="font-extrabold text-[#111827] text-sm mt-1 capitalize">{h.lab_id} ASTM Simulated Run</p>
                   <div className="flex items-center justify-between mt-2 pt-2 border-t border-slate-200 text-xs font-mono">
                     <span className="text-emerald-600 font-bold">+{h.xp_awarded} XP Awarded</span>
-                    <span className="text-slate-500">Verified</span>
+                    <span className="text-slate-500">Recorded</span>
                   </div>
                 </div>
               ))}
@@ -798,7 +798,7 @@ function LockedBenchCard({ bench }: { bench: LabBenchItem }) {
           <span className="text-amber-400 font-bold">{bench.standard}</span>
         </div>
         <p className="text-xs text-emerald-300 font-mono font-bold py-1">
-          Category: {bench.category} Testing &middot; XP Reward: +15 XP per trial
+          Category: {bench.category} Testing &middot; XP Reward: +15 XP (once per lab/day)
         </p>
         <p className="text-[11px] text-slate-400 font-sans">
           Includes real-time data curve generation, specimen failure diagnostics, and PDF export for college &amp; industrial lab reports.
@@ -833,7 +833,7 @@ function LockedBenchCard({ bench }: { bench: LabBenchItem }) {
 
       <div className="flex items-center gap-2 text-[11px] font-mono text-slate-400 pt-2 border-t border-white/10">
         <span className="w-2 h-2 rounded-full bg-emerald-400" />
-        <span>Free Labs Available: Tensile Strength (ASTM D638), Melt Flow Index (ASTM D1238), and Izod Impact (ASTM D256) are 100% Free Forever.</span>
+        <span>Free Labs Available: Tensile Strength (ASTM D638), Melt Flow Index (ASTM D1238), and Izod Impact (ASTM D256) are open on the Free tier.</span>
       </div>
     </div>
   )

@@ -226,7 +226,7 @@ const DEFAULT_CONFIG: DomainConfig = {
   tag: 'Curriculum',
   image: 'https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=1200&q=80',
   quote: 'The fundamental physical laws of polymer science and processing technology empower modern industrial manufacturing.',
-  quoteAuthor: 'PolymerHub Academic Advisory Board',
+  quoteAuthor: 'PolymerHub Curriculum Notes',
   prerequisites: ['Undergraduate Science / Chemistry Foundation', 'Engineering Mathematics Basics'],
   learningOutcomes: [
     'Gain comprehensive mastery over polymer molecular structures and synthesis',
@@ -504,7 +504,7 @@ export default async function SubjectDetailPage({
                     href={`/subjects/${resolvedParams.slug}/practice`}
                     className="py-2 px-3 rounded-xl bg-white/10 hover:bg-white/15 text-white transition-colors border border-white/10 flex items-center justify-center gap-1.5 font-bold"
                   >
-                    <BookOpen className="h-3.5 w-3.5 text-blue-400" /> Practice Quiz
+                    <BookOpen className="h-3.5 w-3.5 text-blue-400" /> Subject Practice
                   </Link>
                   <Link
                     href={`/subjects/${resolvedParams.slug}/forum`}
@@ -580,7 +580,7 @@ export default async function SubjectDetailPage({
                 href={`/subjects/${resolvedParams.slug}/practice`}
                 className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-blue-700 hover:text-blue-900 transition-colors"
               >
-                Take 5-Minute Track Diagnostic Quiz &rarr;
+                Take Track Practice MCQs &rarr;
               </Link>
             </div>
           </div>
@@ -743,7 +743,7 @@ export default async function SubjectDetailPage({
             <div className="p-8 rounded-3xl bg-gradient-to-r from-blue-900/60 to-purple-900/60 border-2 border-blue-500/40 flex flex-col md:flex-row items-center justify-between gap-6">
               <div className="space-y-2">
                 <span className="px-3 py-1 rounded-full bg-amber-400 text-slate-950 text-[10px] font-mono font-black uppercase">
-                  PolymerHub Academic Pass
+                  PolymerHub Premium Pass
                 </span>
                 <h2 className="text-xl sm:text-2xl font-black text-white">
                   Unlock All {totalLessons} Lessons in {subject.name}

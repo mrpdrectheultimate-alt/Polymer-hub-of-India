@@ -46,7 +46,7 @@ export default async function ComparePage() {
         <div className="flex items-center gap-2">
           <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
           <span className="font-mono text-[10px] uppercase tracking-widest text-slate-400 font-semibold">
-            Verified Academic Data &middot; 2026 Edition
+            Academic Data &middot; 2026 Edition
           </span>
         </div>
       </div>
@@ -60,7 +60,7 @@ export default async function ComparePage() {
                 <Scale className="w-3.5 h-3.5 text-blue-600" /> Academic Comparator Engine
               </span>
               <span className="inline-flex items-center gap-1 px-2.5 py-1 bg-emerald-50 border border-emerald-200 rounded-full font-mono text-[11px] font-semibold text-emerald-800">
-                <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" /> Verified Tuition &amp; Cutoffs
+                <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" /> Tuition &amp; Cutoffs Reference
               </span>
             </div>
             
@@ -72,7 +72,7 @@ export default async function ComparePage() {
             </h1>
 
             <p className="text-slate-600 max-w-2xl text-sm sm:text-base leading-relaxed font-normal">
-              Make an informed academic decision with verified annual tuition fees, NIRF rankings, entrance exam pathways, eligibility criteria, and syllabus highlights side-by-side.
+              Compare annual tuition fees, NIRF rankings, entrance exam pathways, eligibility criteria, and syllabus highlights side-by-side.
             </p>
           </div>
 

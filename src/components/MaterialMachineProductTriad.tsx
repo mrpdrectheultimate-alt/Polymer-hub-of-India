@@ -20,11 +20,10 @@ export interface TriadData {
     name: string
     application: string
     standard: string
-    commercialGrades: string
   }
 }
 
-// Domain-calibrated verified engineering mappings
+// Subject-level illustrative engineering examples (grouped by subjectSlug; not lesson-specific)
 const DOMAIN_TRIADS: Record<string, TriadData> = {
   'polymer-chemistry': {
     material: {
@@ -32,7 +31,7 @@ const DOMAIN_TRIADS: Record<string, TriadData> = {
       chemicalFormula: '—[CH₂—CH₂]ₙ— (Linear, M_w ~ 120,000–250,000 g/mol)',
       properties: [
         { label: 'Density', value: '0.941–0.965 g/cm³' },
-        { label: 'Melt Temp (Tm)', value: '130–137 °C' },
+        { label: 'Melting point (Tm)', value: '130–137 °C' },
         { label: 'Crystallinity', value: '65–85%' },
         { label: 'MFI (190°C/2.16kg)', value: '0.2–20 g/10min' }
       ],
@@ -51,9 +50,8 @@ const DOMAIN_TRIADS: Record<string, TriadData> = {
     },
     product: {
       name: 'Extrusion Blow-Molded Fuel & Chemical Tanks',
-      application: 'Automotive fuel containment & UN-certified hazardous chemical drums',
-      standard: 'IS 6312 / ASTM D4976 / ISO 1872',
-      commercialGrades: 'Reliance Relene 52GB003, IOCL Propel 010DP45'
+      application: 'Automotive fuel containment & chemical transport drums',
+      standard: 'IS 6312 / ASTM D4976 / ISO 1872'
     }
   },
   'polymer-processing': {
@@ -61,8 +59,8 @@ const DOMAIN_TRIADS: Record<string, TriadData> = {
       name: 'Polypropylene Homopolymer (PP-H)',
       chemicalFormula: '—[CH₂—CH(CH₃)]ₙ— (Isotactic, PDI ~ 3.5–5.0)',
       properties: [
-        { label: 'Melt Flow Rate', value: '12–25 g/10min' },
-        { label: 'Melt Temp (Tm)', value: '160–165 °C' },
+        { label: 'Melt Flow Rate', value: '10–25 g/10min (typ. injection range)' },
+        { label: 'Melting point (Tm)', value: '160–165 °C' },
         { label: 'Mold Shrinkage', value: '1.2–2.0%' },
         { label: 'Flexural Modulus', value: '1,400–1,600 MPa' }
       ],
@@ -82,8 +80,7 @@ const DOMAIN_TRIADS: Record<string, TriadData> = {
     product: {
       name: 'Automotive Interior Door Trims & Battery Casings',
       application: 'High-stiffness thin-walled automotive structural components',
-      standard: 'ASTM D4101 / ISO 19069-1 / JIS K6921',
-      commercialGrades: 'Reliance Repol H110MA, SABIC PP 575P, HPCL PP1110'
+      standard: 'ASTM D4101 / ISO 19069-1 / JIS K6921'
     }
   },
   'mould-design': {
@@ -112,8 +109,7 @@ const DOMAIN_TRIADS: Record<string, TriadData> = {
     product: {
       name: 'Automotive Headlamp Lenses & Safety Visors',
       application: 'Impact-resistant optical enclosures with UV-stabilized coating',
-      standard: 'ISO 7391 / ASTM D3935 / SAE J576',
-      commercialGrades: 'SABIC LEXAN 121R, Covestro Makrolon 2805'
+      standard: 'ISO 7391 / ASTM D3935 / SAE J576'
     }
   },
   'polymer-testing': {
@@ -142,8 +138,7 @@ const DOMAIN_TRIADS: Record<string, TriadData> = {
     product: {
       name: 'Consumer Electronics Enclosures & Crash Helmets',
       application: 'Dimensional stability & high impact absorbing protective shells',
-      standard: 'ASTM D638 / ASTM D256 / ISO 178 / IS 4151',
-      commercialGrades: 'LG Chem ABS AF312, INEOS Styrolution Terluran GP-22'
+      standard: 'ASTM D638 / ASTM D256 / ISO 178 / IS 4151'
     }
   },
   'rubber-technology': {
@@ -172,8 +167,7 @@ const DOMAIN_TRIADS: Record<string, TriadData> = {
     product: {
       name: 'Fuel Line O-Rings, Gaskets & Industrial Hydraulic Seals',
       application: 'Petroleum fuel, diesel, and hydraulic oil resistance sealing',
-      standard: 'ASTM D2000 M2BG714 / ISO 1629 / SAE J200',
-      commercialGrades: 'Apcotex Chem NBR 3350, Zeon Chemicals Nipol 1052'
+      standard: 'ASTM D2000 M2BG714 / ISO 1629 / SAE J200'
     }
   },
   'sustainable-plastics': {
@@ -184,7 +178,7 @@ const DOMAIN_TRIADS: Record<string, TriadData> = {
         { label: 'Bio-based Content', value: '100% Renewable Feedstock' },
         { label: 'Glass Transition (Tg)', value: '55–60 °C' },
         { label: 'Tensile Modulus', value: '3,200–3,600 MPa' },
-        { label: 'Compostability', value: 'EN 13432 / ISO 17088 Certified' }
+        { label: 'Compostability Spec', value: 'Typical: EN 13432 / ISO 17088:2021 / ASTM D6400' }
       ],
       morphology: 'Semi-crystalline biodegradable polyester with PBAT impact modifier'
     },
@@ -200,53 +194,37 @@ const DOMAIN_TRIADS: Record<string, TriadData> = {
       tooling: 'Spiral Mandrel Die with Dual-Lip Air Ring & Chilled Air Blower'
     },
     product: {
-      name: 'Certified Industrially Compostable Carry Bags & Mulch Films',
+      name: 'Industrially Compostable Carry Bags & Mulch Films',
       application: 'Single-use plastic replacement complying with PWM Rules 2022',
-      standard: 'IS/ISO 17088:2021 / ASTM D6400 / CPCB Certified',
-      commercialGrades: 'NatureWorks Ingeo 4043D, BASF ecovio F2341'
+      standard: 'Typical requirement: IS/ISO 17088:2021 / ASTM D6400'
     }
   }
 }
 
-// Fallback universal technical triad
-const DEFAULT_TRIAD: TriadData = {
-  material: {
-    name: 'Standard Engineering Thermoplastic Resin',
-    chemicalFormula: '—[Monomer Backbone]ₙ— (Calibrated Molecular Weight & PDI)',
-    properties: [
-      { label: 'Specific Gravity', value: '1.05–1.42 g/cm³' },
-      { label: 'Glass Transition (Tg)', value: '100–160 °C' },
-      { label: 'Tensile Yield Strength', value: '45–85 MPa' },
-      { label: 'Melt Flow Index', value: '5–25 g/10min' }
-    ],
-    morphology: 'Engineered Polymer Morphology (Amorphous / Semi-crystalline Matrix)'
-  },
-  machine: {
-    name: 'Industrial Polymer Processing & Tooling System',
-    type: 'Computer-Controlled Extrusion / Injection Moulding Hardware',
-    parameters: [
-      { label: 'Thermal Zones', value: '180–280 °C (PID Controlled)' },
-      { label: 'Injection / Melt Pressure', value: '60–140 MPa' },
-      { label: 'Cycle Time', value: '15–45 seconds' },
-      { label: 'Tooling Temperature', value: '40–90 °C (Chiller Regulated)' }
-    ],
-    tooling: 'Hardened Tool Steel (H13/P20) Precision Cavity & Runner Layout'
-  },
-  product: {
-    name: 'Commercial Engineering Parts & Quality-Inspected Components',
-    application: 'Automotive, Electrical, Medical & Packaging Applications',
-    standard: 'ASTM D3641 / ISO 294 / BIS Standard Compliance',
-    commercialGrades: 'Reliance, SABIC, BASF, Covestro Standard Engineering Resins'
-  }
+// Strict per-subject slug predicates so the illustrative triad only appears on genuinely matching lessons.
+// Unlisted subjects (all 13 non-triad subjects) and non-matching lessons return null (no generic fallback).
+const TRIAD_SLUG_MATCHERS: Record<string, (slug: string) => boolean> = {
+  'polymer-chemistry': (slug) => /ziegler|polyethylene|hdpe/i.test(slug),
+  'polymer-processing': (slug) => /injection/i.test(slug) && !/blow/i.test(slug),
+  'mould-design': (slug) =>
+    /hot-runner|gate-design|cooling|runner|mold-flow|draft|ejection|undercut|mould-materials/i.test(slug),
+  'polymer-testing': (slug) => /tensile|flexural|impact-testing/i.test(slug),
+  'rubber-technology': (slug) => /rubber-mixing|rubber-processing|vulcanization|rubber-compounding/i.test(slug),
+  'sustainable-plastics': (slug) => /pla|compostab|bioplastics|sustainable-plastics-landscape/i.test(slug),
 }
 
 interface Props {
   subjectSlug?: string
+  lessonSlug?: string
   lessonTitle?: string
 }
 
-export function MaterialMachineProductTriad({ subjectSlug = 'polymer-processing', lessonTitle }: Props) {
-  const triad = DOMAIN_TRIADS[subjectSlug] || DEFAULT_TRIAD
+export function MaterialMachineProductTriad({ subjectSlug = '', lessonSlug = '' }: Props) {
+  const matcher = TRIAD_SLUG_MATCHERS[subjectSlug]
+  const triad = DOMAIN_TRIADS[subjectSlug]
+  if (!matcher || !triad || !lessonSlug || !matcher(lessonSlug)) {
+    return null
+  }
 
   return (
     <section className="bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-8 shadow-xs space-y-6">
@@ -258,15 +236,15 @@ export function MaterialMachineProductTriad({ subjectSlug = 'polymer-processing'
           </div>
           <div>
             <h3 className="font-bold text-sm text-slate-900 font-display">
-              {lessonTitle ? `${lessonTitle} · Engineering Triad` : 'Tri-Vector Engineering Triad (0% Mismatch Guarantee)'}
+              Subject Illustration · Material · Machine · Product Triad
             </h3>
             <p className="text-[11px] text-slate-500 font-mono">
-              Material Synthesis &middot; Processing Hardware &middot; Commercial Application
+              Representative Subject-Level Example (Typical Literature Values)
             </p>
           </div>
         </div>
-        <span className="inline-flex items-center gap-1 text-[10px] font-mono font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
-          <ShieldCheck className="w-3 h-3" /> Virtual tests based on common ASTM/ISO methods
+        <span className="inline-flex items-center gap-1 text-[10px] font-mono font-bold text-slate-700 bg-slate-100 px-2.5 py-1 rounded-full border border-slate-200">
+          <ShieldCheck className="w-3 h-3" /> Illustrative Subject Triad
         </span>
       </div>
 
@@ -362,10 +340,6 @@ export function MaterialMachineProductTriad({ subjectSlug = 'polymer-processing'
                 <span className="font-bold text-emerald-800">{triad.product.standard}</span>
               </div>
             </div>
-          </div>
-
-          <div className="pt-2 border-t border-emerald-100 text-[10px] font-mono text-slate-600">
-            <span className="font-bold text-slate-700">Resin Grades:</span> {triad.product.commercialGrades}
           </div>
         </div>
 

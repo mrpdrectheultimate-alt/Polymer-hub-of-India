@@ -139,10 +139,10 @@ export function T01_PolicyAnnouncement({ headline, sourceName = 'BIS / MoEFCC In
           <svg className="w-3.5 h-3.5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
           </svg>
-          OFFICIAL GAZETTE / QUALITY CONTROL ORDER
+          REGULATORY &amp; POLICY UPDATE
         </div>
-        <span className="text-[9px] bg-amber-500/20 text-amber-300 border border-amber-500/40 px-2 py-0.5 rounded font-bold uppercase">
-          MANDATORY BIS
+        <span className="text-[9px] bg-blue-500/20 text-blue-200 border border-blue-500/40 px-2 py-0.5 rounded font-bold uppercase">
+          POLICY BRIEF
         </span>
       </div>
 
@@ -171,8 +171,8 @@ export function T01_PolicyAnnouncement({ headline, sourceName = 'BIS / MoEFCC In
 
       {/* Footer Tag */}
       <div className="flex items-center justify-between text-[9px] text-blue-300 border-t border-blue-800/60 pt-2 z-10">
-        <span>ISO 9001 / IS 15410 COMPLIANCE</span>
-        <span className="text-amber-400 font-bold">GOVT. OF INDIA</span>
+        <span>REGULATORY &amp; STANDARDS TRACKER</span>
+        <span className="text-amber-400 font-bold">POLICY UPDATE</span>
       </div>
     </div>
   )
@@ -225,7 +225,7 @@ export function T02_ResearchPaper({ headline, sourceName = 'Polymer Journal R&D'
 }
 
 // ── T03: Market Movement ──────────────────────────────────────────────────────
-export function T03_MarketMovement({ headline, value = '₹117.90/kg', change = '+2.2%', isUp = true }: TemplateProps) {
+export function T03_MarketMovement({ headline, sourceName = 'Polymer Market Monitor', value, change, isUp = true }: TemplateProps) {
   return (
     <div className="w-full h-full relative bg-gradient-to-br from-emerald-950 via-slate-950 to-teal-950 p-5 flex flex-col justify-between text-white font-mono select-none overflow-hidden">
       <div className="absolute inset-0 bg-[radial-gradient(#10b981_1px,transparent_1px)] [background-size:20px_20px] opacity-15" />
@@ -233,19 +233,27 @@ export function T03_MarketMovement({ headline, value = '₹117.90/kg', change = 
       {/* Header */}
       <div className="flex items-center justify-between z-10">
         <div className="flex items-center gap-2 bg-emerald-900/90 border border-emerald-600/80 px-2.5 py-1 rounded-full text-[10px] font-bold text-emerald-100">
-          <span>📈</span> PETROCHEM COMMODITY INDEX
+          <span>📈</span> PETROCHEM &amp; FEEDSTOCK DESK
         </div>
-        <span className={`text-[10px] font-bold px-2 py-0.5 rounded ${isUp ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-rose-500/20 text-rose-300 border border-rose-500/40'}`}>
-          {change} {isUp ? '▲' : '▼'}
-        </span>
+        {change ? (
+          <span className={`text-[10px] font-bold px-2 py-0.5 rounded ${isUp ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-rose-500/20 text-rose-300 border border-rose-500/40'}`}>
+            {change} {isUp ? '▲' : '▼'}
+          </span>
+        ) : (
+          <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-200 border border-emerald-500/40 uppercase">
+            Market Brief
+          </span>
+        )}
       </div>
 
-      {/* Price Sparkline & Values */}
+      {/* Headline & Trend Visual */}
       <div className="my-auto flex items-center justify-between gap-4 z-10">
-        <div className="space-y-1">
-          <span className="text-[10px] text-emerald-400 font-bold uppercase tracking-wider block">SPOT BENCHMARK PRICE</span>
-          <div className="text-2xl font-black font-display text-white tracking-tight">{value}</div>
-          <p className="text-[11px] text-slate-300 line-clamp-1 font-sans">{headline}</p>
+        <div className="space-y-1 min-w-0">
+          <span className="text-[10px] text-emerald-400 font-bold uppercase tracking-wider block truncate">{sourceName}</span>
+          {value ? (
+            <div className="text-2xl font-black font-display text-white tracking-tight">{value}</div>
+          ) : null}
+          <h4 className="text-xs font-bold text-white leading-snug line-clamp-2 font-sans">{headline}</h4>
         </div>
 
         {/* Dynamic Vector Sparkline SVG */}
@@ -339,7 +347,7 @@ export function T05_NewMaterial({ headline, sourceName = 'High-Heat PEEK / Polyi
 
       <div className="flex items-center justify-between text-[9px] text-indigo-300 border-t border-indigo-800/60 pt-2 z-10">
         <span>THERMAL &amp; MECHANICAL GRADE</span>
-        <span className="text-purple-400 font-bold">SPECS VERIFIED</span>
+        <span className="text-purple-400 font-bold">POLYMER GRADE BRIEF</span>
       </div>
     </div>
   )
@@ -410,7 +418,7 @@ export function T07_Recycling({ headline, sourceName = 'Mechanical & Pyrolysis R
 
       <div className="flex items-center justify-between text-[9px] text-teal-300 border-t border-teal-800/60 pt-2 z-10">
         <span>FOOD-CONTACT REGRIND FLAKES</span>
-        <span className="text-emerald-400 font-bold">CIRCULARITY CERTIFIED</span>
+        <span className="text-emerald-400 font-bold">RECYCLING STREAM</span>
       </div>
     </div>
   )
@@ -442,7 +450,7 @@ export function T08_Bioplastics({ headline, sourceName = 'Bio-Polymers PLA / PHA
       </div>
 
       <div className="flex items-center justify-between text-[9px] text-green-300 border-t border-green-800/60 pt-2 z-10">
-        <span>ISO 17088 / EN 13432 CERTIFIED</span>
+        <span>ISO 17088 / EN 13432 REFERENCE</span>
         <span className="text-lime-400 font-bold">ZERO FOSSIL</span>
       </div>
     </div>

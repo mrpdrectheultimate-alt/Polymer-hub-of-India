@@ -80,10 +80,9 @@ export const MASTER_CANONICAL_FORMULAS: Formula[] = [
     ],
     tool_links: [],
     sources: [
-      { source_type: 'textbook', title: 'Principles of Polymerization', author: 'George Odian', publisher: 'Wiley-Interscience', edition: '4th Edition', year: 2004, page: '40-45', verified_at: '2026-10-08' }
+      { source_type: 'textbook', title: 'Principles of Polymerization', author: 'George Odian', publisher: 'Wiley-Interscience', edition: '4th Edition', year: 2004 }
     ],
     status: 'published',
-    verified_at: '2026-10-08',
     reviewed_by: 'PolymerHub Academic Editorial Board'
   },
   {
@@ -161,10 +160,9 @@ export const MASTER_CANONICAL_FORMULAS: Formula[] = [
     ],
     tool_links: [],
     sources: [
-      { source_type: 'textbook', title: 'Principles of Polymerization', author: 'George Odian', publisher: 'Wiley-Interscience', edition: '4th Edition', year: 2004, page: '135-142', verified_at: '2026-10-08' }
+      { source_type: 'textbook', title: 'Principles of Polymerization', author: 'George Odian', publisher: 'Wiley-Interscience', edition: '4th Edition', year: 2004 }
     ],
     status: 'published',
-    verified_at: '2026-10-08',
     reviewed_by: 'PolymerHub Academic Editorial Board'
   },
   {
@@ -246,10 +244,9 @@ export const MASTER_CANONICAL_FORMULAS: Formula[] = [
     ],
     tool_links: [],
     sources: [
-      { source_type: 'paper', title: 'Second-Order Transition Temperatures and Related Properties of Polymers', author: 'T. G. Fox', publisher: 'Bull. Am. Phys. Soc.', edition: '1', year: 1956, page: '123', verified_at: '2026-10-08' }
+      { source_type: 'paper', title: 'Second-Order Transition Temperatures and Related Properties of Polymers', author: 'T. G. Fox', publisher: 'Bull. Am. Phys. Soc.', edition: '1', year: 1956 }
     ],
     status: 'published',
-    verified_at: '2026-10-08',
     reviewed_by: 'PolymerHub Academic Editorial Board'
   },
 
@@ -330,10 +327,9 @@ export const MASTER_CANONICAL_FORMULAS: Formula[] = [
       { tool_id: 'tonnage-calc', tool_name: 'Clamping Tonnage Calculator', tool_url: '/calculators' }
     ],
     sources: [
-      { source_type: 'textbook', title: 'Injection Molding Handbook', author: 'Dominick Rosato', publisher: 'Springer', edition: '3rd Edition', year: 2000, page: '210-215', verified_at: '2026-10-08' }
+      { source_type: 'textbook', title: 'Injection Molding Handbook', author: 'Dominick Rosato', publisher: 'Springer', edition: '3rd Edition', year: 2000 }
     ],
     status: 'published',
-    verified_at: '2026-10-08',
     reviewed_by: 'PolymerHub Academic Editorial Board'
   },
   {
@@ -421,10 +417,9 @@ export const MASTER_CANONICAL_FORMULAS: Formula[] = [
       { tool_id: 'cooling-calc', tool_name: 'Cooling Time Calculator', tool_url: '/calculators' }
     ],
     sources: [
-      { source_type: 'textbook', title: 'Principles of Polymer Processing', author: 'Z. Tadmor & C. Gogos', publisher: 'Wiley', edition: '2nd Edition', year: 2006, page: '450-458', verified_at: '2026-10-08' }
+      { source_type: 'textbook', title: 'Principles of Polymer Processing', author: 'Z. Tadmor & C. Gogos', publisher: 'Wiley', edition: '2nd Edition', year: 2006 }
     ],
     status: 'published',
-    verified_at: '2026-10-08',
     reviewed_by: 'PolymerHub Academic Editorial Board'
   },
 
@@ -506,10 +501,9 @@ export const MASTER_CANONICAL_FORMULAS: Formula[] = [
     ],
     tool_links: [],
     sources: [
-      { source_type: 'textbook', title: 'Polymer Rheology: Fundamentals and Applications', author: 'R. S. Lenk', publisher: 'Elsevier', edition: '1st Edition', year: 1978, page: '88-95', verified_at: '2026-10-08' }
+      { source_type: 'textbook', title: 'Polymer Rheology: Fundamentals and Applications', author: 'R. S. Lenk', publisher: 'Elsevier', edition: '1st Edition', year: 1978 }
     ],
     status: 'published',
-    verified_at: '2026-10-08',
     reviewed_by: 'PolymerHub Academic Editorial Board'
   },
 
@@ -595,10 +589,9 @@ export const MASTER_CANONICAL_FORMULAS: Formula[] = [
     ],
     tool_links: [],
     sources: [
-      { source_type: 'standard', title: 'ASTM D638: Standard Test Method for Tensile Properties of Plastics', author: 'ASTM International', publisher: 'ASTM International', edition: '2022', year: 2022, page: '1-15', verified_at: '2026-10-08' }
+      { source_type: 'standard', title: 'ASTM D638: Standard Test Method for Tensile Properties of Plastics', author: 'ASTM International', publisher: 'ASTM International', edition: '2022', year: 2022 }
     ],
     status: 'published',
-    verified_at: '2026-10-08',
     reviewed_by: 'PolymerHub Academic Editorial Board'
   },
 
@@ -682,10 +675,9 @@ export const MASTER_CANONICAL_FORMULAS: Formula[] = [
     ],
     tool_links: [],
     sources: [
-      { source_type: 'handbook', title: 'Injection Mold Design Handbook', author: 'Viktor Lowen', publisher: 'Hanser', edition: '1st Edition', year: 2013, page: '102-108', verified_at: '2026-10-08' }
+      { source_type: 'handbook', title: 'Injection Mold Design Handbook', author: 'Bruce Catoen & Herbert Rees', publisher: 'Hanser', edition: '1st Edition', year: 2021 }
     ],
     status: 'published',
-    verified_at: '2026-10-08',
     reviewed_by: 'PolymerHub Academic Editorial Board'
   },
 
@@ -765,10 +757,9 @@ export const MASTER_CANONICAL_FORMULAS: Formula[] = [
     ],
     tool_links: [],
     sources: [
-      { source_type: 'paper', title: 'Statistical Mechanics of Cross-Linked Polymer Networks', author: 'P. J. Flory & J. Rehner', publisher: 'J. Chem. Phys.', edition: '11', year: 1943, page: '521', verified_at: '2026-10-08' }
+      { source_type: 'paper', title: 'Statistical Mechanics of Cross-Linked Polymer Networks', author: 'P. J. Flory & J. Rehner', publisher: 'J. Chem. Phys.', edition: '11', year: 1943 }
     ],
     status: 'published',
-    verified_at: '2026-10-08',
     reviewed_by: 'PolymerHub Academic Editorial Board'
   },
 
@@ -846,10 +837,9 @@ export const MASTER_CANONICAL_FORMULAS: Formula[] = [
     ],
     tool_links: [],
     sources: [
-      { source_type: 'textbook', title: 'Analysis and Performance of Fiber Composites', author: 'B. D. Agarwal & L. J. Broutman', publisher: 'Wiley', edition: '3rd Edition', year: 2006, page: '75-82', verified_at: '2026-10-08' }
+      { source_type: 'textbook', title: 'Analysis and Performance of Fiber Composites', author: 'B. D. Agarwal & L. J. Broutman', publisher: 'Wiley', edition: '3rd Edition', year: 2006 }
     ],
     status: 'published',
-    verified_at: '2026-10-08',
     reviewed_by: 'PolymerHub Academic Editorial Board'
   },
 
@@ -926,10 +916,9 @@ export const MASTER_CANONICAL_FORMULAS: Formula[] = [
     ],
     tool_links: [],
     sources: [
-      { source_type: 'textbook', title: 'Plastic Packaging: Materials, Processing, Applications', author: 'O. G. Piringer & A. L. Baner', publisher: 'Wiley-VCH', edition: '2nd Edition', year: 2008, page: '110-118', verified_at: '2026-10-08' }
+      { source_type: 'textbook', title: 'Plastic Packaging: Materials, Processing, Applications', author: 'O. G. Piringer & A. L. Baner', publisher: 'Wiley-VCH', edition: '2nd Edition', year: 2008 }
     ],
     status: 'published',
-    verified_at: '2026-10-08',
     reviewed_by: 'PolymerHub Academic Editorial Board'
   },
 
@@ -1006,10 +995,9 @@ export const MASTER_CANONICAL_FORMULAS: Formula[] = [
     ],
     tool_links: [],
     sources: [
-      { source_type: 'standard', title: 'Plastic Waste Management Rules (EPR Amendment)', author: 'MoEFCC India', publisher: 'Government of India Gazette', edition: '2022', year: 2022, page: '1-42', verified_at: '2026-10-08' }
+      { source_type: 'standard', title: 'Plastic Waste Management Rules (EPR Amendment)', author: 'MoEFCC India', publisher: 'Government of India Gazette', edition: '2022', year: 2022 }
     ],
     status: 'published',
-    verified_at: '2026-10-08',
     reviewed_by: 'PolymerHub Academic Editorial Board'
   },
 
@@ -1085,10 +1073,9 @@ export const MASTER_CANONICAL_FORMULAS: Formula[] = [
     ],
     tool_links: [],
     sources: [
-      { source_type: 'textbook', title: 'Colorimetry: Understanding the CIE System', author: 'Janos Schanda', publisher: 'Wiley-Interscience', edition: '1st Edition', year: 2007, page: '65-72', verified_at: '2026-10-08' }
+      { source_type: 'textbook', title: 'Colorimetry: Understanding the CIE System', author: 'Janos Schanda', publisher: 'Wiley-Interscience', edition: '1st Edition', year: 2007 }
     ],
     status: 'published',
-    verified_at: '2026-10-08',
     reviewed_by: 'PolymerHub Academic Editorial Board'
   },
 
@@ -1170,10 +1157,9 @@ export const MASTER_CANONICAL_FORMULAS: Formula[] = [
     ],
     tool_links: [],
     sources: [
-      { source_type: 'handbook', title: 'Plastics Manufacturing Systems Engineering', author: 'David Kazmer', publisher: 'Hanser', edition: '2nd Edition', year: 2016, page: '310-318', verified_at: '2026-10-08' }
+      { source_type: 'handbook', title: 'Plastics Manufacturing Systems Engineering', author: 'David Kazmer', publisher: 'Hanser', edition: '2nd Edition', year: 2016 }
     ],
     status: 'published',
-    verified_at: '2026-10-08',
     reviewed_by: 'PolymerHub Academic Editorial Board'
   }
 ,
@@ -1249,9 +1235,8 @@ export const MASTER_CANONICAL_FORMULAS: Formula[] = [
     related_ids: ['PH-FORM-CHEM-003'],
     lesson_links: [{ lesson_id: 'glass-transition-temperature-and-free-volume-theory', lesson_name: 'Glass Transition Temperature (Tg) & Free Volume Theory', relationship: 'introduced' }],
     tool_links: [],
-    sources: [{ source_type: 'textbook', title: 'Principles of Polymer Chemistry', author: 'Paul J. Flory', publisher: 'Cornell University Press', edition: '1st Edition', year: 1953, page: '347-350', verified_at: '2026-10-09' }],
+    sources: [{ source_type: 'textbook', title: 'Principles of Polymer Chemistry', author: 'Paul J. Flory', publisher: 'Cornell University Press', edition: '1st Edition', year: 1953 }],
     status: 'published',
-    verified_at: '2026-10-09',
     reviewed_by: 'PolymerHub Academic Editorial Board'
   },
   {
@@ -1324,9 +1309,8 @@ export const MASTER_CANONICAL_FORMULAS: Formula[] = [
     related_ids: ['PH-FORM-CHEM-001'],
     lesson_links: [{ lesson_id: 'molecular-weight-averages-and-dilute-solution-viscometry', lesson_name: 'Molecular Weight Averages & Dilute Solution Viscometry', relationship: 'introduced' }],
     tool_links: [],
-    sources: [{ source_type: 'textbook', title: 'Polymer Physics', author: 'Michael Rubinstein & Ralph Colby', publisher: 'Oxford University Press', edition: '1st Edition', year: 2003, page: '38-42', verified_at: '2026-10-09' }],
+    sources: [{ source_type: 'textbook', title: 'Polymer Physics', author: 'Michael Rubinstein & Ralph Colby', publisher: 'Oxford University Press', edition: '1st Edition', year: 2003 }],
     status: 'published',
-    verified_at: '2026-10-09',
     reviewed_by: 'PolymerHub Academic Editorial Board'
   },
 
@@ -1407,9 +1391,8 @@ export const MASTER_CANONICAL_FORMULAS: Formula[] = [
     related_ids: ['PH-FORM-PROC-001', 'PH-FORM-PROC-002'],
     lesson_links: [{ lesson_id: 'single-screw-extrusion-drag-flow-pressure-flow-and-die-characteristic', lesson_name: 'Single Screw Extrusion Drag Flow, Pressure Flow & Die Characteristic', relationship: 'introduced' }],
     tool_links: [],
-    sources: [{ source_type: 'textbook', title: 'Principles of Polymer Processing', author: 'Zeev Tadmor & Costas Gogos', publisher: 'Wiley-Interscience', edition: '2nd Edition', year: 2006, page: '360-375', verified_at: '2026-10-09' }],
+    sources: [{ source_type: 'textbook', title: 'Principles of Polymer Processing', author: 'Zeev Tadmor & Costas Gogos', publisher: 'Wiley-Interscience', edition: '2nd Edition', year: 2006 }],
     status: 'published',
-    verified_at: '2026-10-09',
     reviewed_by: 'PolymerHub Academic Editorial Board'
   },
 
@@ -1482,9 +1465,8 @@ export const MASTER_CANONICAL_FORMULAS: Formula[] = [
     related_ids: ['PH-FORM-MOULD-001', 'PH-FORM-PROC-001'],
     lesson_links: [{ lesson_id: 'cavity-design-shrinkage-estimation-and-parting-line-selection', lesson_name: 'Cavity Design, Shrinkage Estimation & Parting Line Selection', relationship: 'introduced' }],
     tool_links: [],
-    sources: [{ source_type: 'handbook', title: 'Injection Molds for Beginners', author: 'Rainer Dangel', publisher: 'Hanser', edition: '2nd Edition', year: 2020, page: '82-88', verified_at: '2026-10-09' }],
+    sources: [{ source_type: 'handbook', title: 'Injection Molds for Beginners', author: 'Rainer Dangel', publisher: 'Hanser', edition: '2nd Edition', year: 2020 }],
     status: 'published',
-    verified_at: '2026-10-09',
     reviewed_by: 'PolymerHub Academic Editorial Board'
   },
 
@@ -1569,9 +1551,8 @@ export const MASTER_CANONICAL_FORMULAS: Formula[] = [
     related_ids: ['PH-FORM-RHEO-001'],
     lesson_links: [{ lesson_id: 'viscoelasticity-and-time-temperature-superposition-wlf-equation', lesson_name: 'Viscoelasticity & Time-Temperature Superposition (WLF Equation)', relationship: 'introduced' }],
     tool_links: [],
-    sources: [{ source_type: 'paper', title: 'Temperature Dependence of Relaxation Mechanisms in Amorphous Polymers', author: 'M.L. Williams, R.F. Landel, J.D. Ferry', publisher: 'J. Am. Chem. Soc.', edition: 'Vol 77', year: 1955, page: '3701-3707', verified_at: '2026-10-09' }],
+    sources: [{ source_type: 'paper', title: 'Temperature Dependence of Relaxation Mechanisms in Amorphous Polymers', author: 'M.L. Williams, R.F. Landel, J.D. Ferry', publisher: 'J. Am. Chem. Soc.', edition: 'Vol 77', year: 1955 }],
     status: 'published',
-    verified_at: '2026-10-09',
     reviewed_by: 'PolymerHub Academic Editorial Board'
   },
 
@@ -1650,9 +1631,8 @@ export const MASTER_CANONICAL_FORMULAS: Formula[] = [
     related_ids: ['PH-FORM-TEST-001'],
     lesson_links: [{ lesson_id: 'dsc-and-tga-crystallinity-and-thermal-degradation', lesson_name: 'DSC & TGA Crystallinity & Thermal Degradation', relationship: 'introduced' }],
     tool_links: [],
-    sources: [{ source_type: 'handbook', title: 'Thermal Analysis of Polymers: Fundamentals and Applications', author: 'Joseph D. Menczel', publisher: 'Wiley', edition: '1st Edition', year: 2009, page: '112-118', verified_at: '2026-10-09' }],
+    sources: [{ source_type: 'handbook', title: 'Thermal Analysis of Polymers: Fundamentals and Applications', author: 'Joseph D. Menczel', publisher: 'Wiley', edition: '1st Edition', year: 2009 }],
     status: 'published',
-    verified_at: '2026-10-09',
     reviewed_by: 'PolymerHub Academic Editorial Board'
   },
 
@@ -1725,9 +1705,8 @@ export const MASTER_CANONICAL_FORMULAS: Formula[] = [
     related_ids: ['PH-FORM-PACK-001'],
     lesson_links: [{ lesson_id: 'barrier-polymers-evoh-pvdc-and-gas-permeability-math', lesson_name: 'Barrier Polymers (EVOH, PVDC) & Gas Permeability Math', relationship: 'applied' }],
     tool_links: [],
-    sources: [{ source_type: 'handbook', title: 'Plastic Packaging: Properties, Processing, Applications, and Regulations', author: 'Susan E. M. Selke & John D. Culter', publisher: 'Hanser', edition: '3rd Edition', year: 2016, page: '240-248', verified_at: '2026-10-09' }],
+    sources: [{ source_type: 'handbook', title: 'Plastic Packaging: Properties, Processing, Applications, and Regulations', author: 'Susan E. M. Selke & John D. Culter', publisher: 'Hanser', edition: '3rd Edition', year: 2016 }],
     status: 'published',
-    verified_at: '2026-10-09',
     reviewed_by: 'PolymerHub Academic Editorial Board'
   },
 
@@ -1798,9 +1777,8 @@ export const MASTER_CANONICAL_FORMULAS: Formula[] = [
     related_ids: ['PH-FORM-SUST-001'],
     lesson_links: [{ lesson_id: 'pla-synthesis-properties-industrial-composting', lesson_name: 'PLA Synthesis, Properties & Industrial Composting', relationship: 'applied' }],
     tool_links: [],
-    sources: [{ source_type: 'standard', title: 'Standard Test Methods for Determining the Biobased Content of Solid, Liquid, and Gaseous Samples Using Radiocarbon Analysis', author: 'ASTM Committee D20', publisher: 'ASTM International', edition: 'ASTM D6866-24', year: 2024, page: '1-12', verified_at: '2026-10-09' }],
+    sources: [{ source_type: 'standard', title: 'Standard Test Methods for Determining the Biobased Content of Solid, Liquid, and Gaseous Samples Using Radiocarbon Analysis', author: 'ASTM Committee D20', publisher: 'ASTM International', edition: 'ASTM D6866-24', year: 2024 }],
     status: 'published',
-    verified_at: '2026-10-09',
     reviewed_by: 'PolymerHub Academic Editorial Board'
   },
 
@@ -1878,9 +1856,8 @@ export const MASTER_CANONICAL_FORMULAS: Formula[] = [
     related_ids: ['PH-FORM-SUST-001'],
     lesson_links: [{ lesson_id: 'mechanical-recycling-sorting-washing-decontamination-pelletizing', lesson_name: 'Mechanical Recycling: Sorting, Washing, Decontamination & Pelletizing', relationship: 'introduced' }],
     tool_links: [],
-    sources: [{ source_type: 'handbook', title: 'Recycling of Plastics', author: 'Francesco Paolo La Mantia', publisher: 'ChemTec Publishing', edition: '1st Edition', year: 2002, page: '145-152', verified_at: '2026-10-09' }],
+    sources: [{ source_type: 'handbook', title: 'Recycling of Plastics', author: 'Francesco Paolo La Mantia', publisher: 'ChemTec Publishing', edition: '1st Edition', year: 2002 }],
     status: 'published',
-    verified_at: '2026-10-09',
     reviewed_by: 'PolymerHub Academic Editorial Board'
   },
 
@@ -1960,9 +1937,8 @@ export const MASTER_CANONICAL_FORMULAS: Formula[] = [
     related_ids: ['PH-FORM-RUBB-001'],
     lesson_links: [{ lesson_id: 'vulcanization-kinetics-and-crosslink-density-measurement', lesson_name: 'Vulcanization Kinetics & Crosslink Density Measurement', relationship: 'applied' }],
     tool_links: [],
-    sources: [{ source_type: 'textbook', title: 'The Physics of Rubber Elasticity', author: 'L.R.G. Treloar', publisher: 'Oxford University Press', edition: '3rd Edition', year: 2005, page: '211-224', verified_at: '2026-10-09' }],
+    sources: [{ source_type: 'textbook', title: 'The Physics of Rubber Elasticity', author: 'L.R.G. Treloar', publisher: 'Oxford University Press', edition: '3rd Edition', year: 2005 }],
     status: 'published',
-    verified_at: '2026-10-09',
     reviewed_by: 'PolymerHub Academic Editorial Board'
   },
 
@@ -2042,9 +2018,8 @@ export const MASTER_CANONICAL_FORMULAS: Formula[] = [
     related_ids: ['PH-FORM-COMP-001'],
     lesson_links: [{ lesson_id: 'micromechanics-and-rule-of-mixtures-for-composites', lesson_name: 'Micromechanics & Rule of Mixtures for Composites', relationship: 'derived' }],
     tool_links: [],
-    sources: [{ source_type: 'textbook', title: 'Mechanics of Composite Materials', author: 'Robert M. Jones', publisher: 'CRC Press', edition: '2nd Edition', year: 1998, page: '92-99', verified_at: '2026-10-09' }],
+    sources: [{ source_type: 'textbook', title: 'Mechanics of Composite Materials', author: 'Robert M. Jones', publisher: 'CRC Press', edition: '2nd Edition', year: 1998 }],
     status: 'published',
-    verified_at: '2026-10-09',
     reviewed_by: 'PolymerHub Academic Editorial Board'
   },
 
@@ -2118,9 +2093,8 @@ export const MASTER_CANONICAL_FORMULAS: Formula[] = [
     related_ids: [],
     lesson_links: [{ lesson_id: 'pvc-formulation-heat-stabilizers-plasticizers-lubricants', lesson_name: 'PVC Formulation: Heat Stabilizers, Plasticizers & Lubricants', relationship: 'introduced' }],
     tool_links: [],
-    sources: [{ source_type: 'handbook', title: 'Plastics Additives Handbook', author: 'Hans Zweifel', publisher: 'Hanser', edition: '5th Edition', year: 2001, page: '427-435', verified_at: '2026-10-09' }],
+    sources: [{ source_type: 'handbook', title: 'Plastics Additives Handbook', author: 'Hans Zweifel', publisher: 'Hanser', edition: '5th Edition', year: 2001 }],
     status: 'published',
-    verified_at: '2026-10-09',
     reviewed_by: 'PolymerHub Academic Editorial Board'
   },
 
@@ -2195,9 +2169,8 @@ export const MASTER_CANONICAL_FORMULAS: Formula[] = [
     related_ids: ['PH-FORM-SUST-001'],
     lesson_links: [{ lesson_id: 'life-cycle-assessment-iso-14040-carbon-footprint-and-circularity-metrics', lesson_name: 'Life Cycle Assessment: ISO 14040, Carbon Footprint & Circularity Metrics', relationship: 'introduced' }],
     tool_links: [],
-    sources: [{ source_type: 'standard', title: 'Environmental management — Life cycle assessment — Requirements and guidelines', author: 'ISO TC 207', publisher: 'International Organization for Standardization', edition: 'ISO 14044:2006', year: 2006, page: '1-46', verified_at: '2026-10-09' }],
+    sources: [{ source_type: 'standard', title: 'Environmental management — Life cycle assessment — Requirements and guidelines', author: 'ISO TC 207', publisher: 'International Organization for Standardization', edition: 'ISO 14044:2006', year: 2006 }],
     status: 'published',
-    verified_at: '2026-10-09',
     reviewed_by: 'PolymerHub Academic Editorial Board'
   },
 
@@ -2279,9 +2252,8 @@ export const MASTER_CANONICAL_FORMULAS: Formula[] = [
     related_ids: ['PH-FORM-PACK-001'],
     lesson_links: [{ lesson_id: 'biocompatible-polymers-iso-10993-usp-class-vi-and-sterilization', lesson_name: 'Biocompatible Polymers: ISO 10993, USP Class VI & Sterilization', relationship: 'applied' }],
     tool_links: [],
-    sources: [{ source_type: 'paper', title: 'Mechanism of Sustained-Action Medication: Theoretical Analysis of Rate of Release of Solid Drugs Dispersed in Solid Matrices', author: 'Takeru Higuchi', publisher: 'J. Pharm. Sci.', edition: 'Vol 52', year: 1963, page: '1145-1149', verified_at: '2026-10-09' }],
+    sources: [{ source_type: 'paper', title: 'Mechanism of Sustained-Action Medication: Theoretical Analysis of Rate of Release of Solid Drugs Dispersed in Solid Matrices', author: 'Takeru Higuchi', publisher: 'J. Pharm. Sci.', edition: 'Vol 52', year: 1963 }],
     status: 'published',
-    verified_at: '2026-10-09',
     reviewed_by: 'PolymerHub Academic Editorial Board'
   },
 
@@ -2355,9 +2327,8 @@ export const MASTER_CANONICAL_FORMULAS: Formula[] = [
     related_ids: ['PH-FORM-PROC-001'],
     lesson_links: [{ lesson_id: 'cavity-pressure-sensors-and-industry-4-0-closed-loop-control', lesson_name: 'Cavity Pressure Sensors & Industry 4.0 Closed-Loop Control', relationship: 'introduced' }],
     tool_links: [],
-    sources: [{ source_type: 'handbook', title: 'Cavity Pressure Technology in Injection Molding', author: 'Kistler Instrumente AG', publisher: 'Kistler Application Manual', edition: '4th Edition', year: 2021, page: '22-29', verified_at: '2026-10-09' }],
+    sources: [{ source_type: 'handbook', title: 'Cavity Pressure Technology in Injection Molding', author: 'Kistler Instrumente AG', publisher: 'Kistler Application Manual', edition: '4th Edition', year: 2021 }],
     status: 'published',
-    verified_at: '2026-10-09',
     reviewed_by: 'PolymerHub Academic Editorial Board'
   },
 
@@ -2434,9 +2405,8 @@ export const MASTER_CANONICAL_FORMULAS: Formula[] = [
     related_ids: ['PH-FORM-CHEM-001'],
     lesson_links: [{ lesson_id: 'microbial-fermentation-kinetics-and-pha-polyhydroxyalkanoate-production', lesson_name: 'Microbial Fermentation Kinetics & PHA Production', relationship: 'introduced' }],
     tool_links: [],
-    sources: [{ source_type: 'textbook', title: 'Bioprocess Engineering: Basic Concepts', author: 'Michael L. Shuler & Fikret Kargi', publisher: 'Prentice Hall', edition: '2nd Edition', year: 2002, page: '160-168', verified_at: '2026-10-09' }],
+    sources: [{ source_type: 'textbook', title: 'Bioprocess Engineering: Basic Concepts', author: 'Michael L. Shuler & Fikret Kargi', publisher: 'Prentice Hall', edition: '2nd Edition', year: 2002 }],
     status: 'published',
-    verified_at: '2026-10-09',
     reviewed_by: 'PolymerHub Academic Editorial Board'
   },
 
@@ -2513,9 +2483,8 @@ export const MASTER_CANONICAL_FORMULAS: Formula[] = [
     related_ids: ['PH-FORM-PROC-001', 'PH-FORM-PROC-002'],
     lesson_links: [{ lesson_id: 'cartesian-and-6-axis-articulated-robots-for-demoulding-and-degating', lesson_name: 'Cartesian & 6-Axis Articulated Robots for Demoulding & Degating', relationship: 'introduced' }],
     tool_links: [],
-    sources: [{ source_type: 'handbook', title: 'Robotics and Automation in the Plastics Industry', author: 'Christian Hopmann', publisher: 'Hanser', edition: '1st Edition', year: 2018, page: '45-52', verified_at: '2026-10-09' }],
+    sources: [{ source_type: 'handbook', title: 'Robotics and Automation in the Plastics Industry', author: 'Christian Hopmann', publisher: 'Hanser', edition: '1st Edition', year: 2018 }],
     status: 'published',
-    verified_at: '2026-10-09',
     reviewed_by: 'PolymerHub Academic Editorial Board'
   },
 
@@ -2597,9 +2566,8 @@ export const MASTER_CANONICAL_FORMULAS: Formula[] = [
     related_ids: ['PH-FORM-COMP-001'],
     lesson_links: [{ lesson_id: 'carbon-nanotubes-and-graphene-percolation-threshold-and-conductivity', lesson_name: 'Carbon Nanotubes & Graphene: Percolation Threshold & Conductivity', relationship: 'introduced' }],
     tool_links: [],
-    sources: [{ source_type: 'paper', title: 'Electrical Conductivity of Carbon Nanotube-Polymer Composites', author: 'W. Bauhofer & J.Z. Kovacs', publisher: 'Composites Science and Technology', edition: 'Vol 69', year: 2009, page: '1486-1498', verified_at: '2026-10-09' }],
+    sources: [{ source_type: 'paper', title: 'Electrical Conductivity of Carbon Nanotube-Polymer Composites', author: 'W. Bauhofer & J.Z. Kovacs', publisher: 'Composites Science and Technology', edition: 'Vol 69', year: 2009 }],
     status: 'published',
-    verified_at: '2026-10-09',
     reviewed_by: 'PolymerHub Academic Editorial Board'
   }
 

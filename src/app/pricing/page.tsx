@@ -3,7 +3,14 @@
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
-import { PLATFORM_COUNTS } from '@/lib/config/platform-counts'
+import { PLATFORM_COUNTS, PRICING_AMOUNTS } from '@/lib/config/platform-counts'
+import {
+  ACCESS_PROMISE,
+  CORE_FREE_LESSONS,
+  FREE_FEATURES,
+  PREMIUM_FEATURES,
+  type FeatureSpec,
+} from '@/lib/config/premium-features'
 import { motion, AnimatePresence } from 'framer-motion'
 import { 
   Sparkles, 
@@ -30,59 +37,53 @@ import Footer from '@/components/Footer'
 
 // ==================== DATA ====================
 
+const FEATURE_ICON_MAP: Record<FeatureSpec['iconKey'], typeof BookOpen> = {
+  book: BookOpen,
+  calculator: Calculator,
+  flask: FlaskConical,
+  database: Database,
+  sparkles: Sparkles,
+  award: Award,
+  cpu: Cpu,
+  download: Download,
+  layers: Layers,
+  mail: Mail,
+}
+
 const PLANS = [
   {
     id: 'free',
-    name: 'Free Forever',
+    name: ACCESS_PROMISE.freeTierName,
     monthlyPrice: 0,
-    period: '/ FOREVER',
-    tagline: 'Essential study tools, full curriculum, and foundational labs.',
+    period: '/ FREE ACCESS',
+    tagline: ACCESS_PROMISE.freeTierTagline,
     bestFor: 'Students & engineers starting in polymer science',
     badge: null,
     icon: BookOpen,
     color: '#64748B',
-    features: [
-      { icon: BookOpen, text: `All ${PLATFORM_COUNTS.subjects} core subjects (${PLATFORM_COUNTS.lessons} lessons online)` },
-      { icon: Calculator, text: '3 Core press solvers (Tonnage, Shrinkage, Cycle Time)' },
-      { icon: FlaskConical, text: '3 Foundational ASTM labs (Tensile, MFI, Izod Impact)' },
-      { icon: Database, text: '20+ Base & engineering polymer property specs' },
-      { icon: Sparkles, text: '15 AI Polymer Copilot queries per day' },
-      { icon: Award, text: 'GATE 2025–2026 PYQ papers & 5-question demo mock' },
-      { icon: Layers, text: 'Shop-floor defect troubleshooting & 3D viewer' },
-      { icon: Download, text: '3 Offline A4 PDF lesson notes per month' },
-    ],
+    features: FREE_FEATURES.map((f) => ({ icon: FEATURE_ICON_MAP[f.iconKey], text: f.label })),
     cta: 'Start Learning Free',
     ctaLink: '/signup',
     popular: false,
   },
   {
     id: 'premium',
-    name: 'Premium Engineer',
-    monthlyPrice: 149,
+    name: ACCESS_PROMISE.premiumTierName,
+    monthlyPrice: PRICING_AMOUNTS.monthlyInr,
     period: '/ MONTH',
-    tagline: 'The complete polymer engineering suite, advanced labs & GATE suite.',
+    tagline: ACCESS_PROMISE.premiumTierTagline,
     bestFor: 'Engineers & aspirants serious about polymer science & GATE',
     badge: '⭐ Most Popular',
     icon: Crown,
     color: '#2563EB',
-    features: [
-      { icon: Sparkles, text: 'Everything in Free tier included' },
-      { icon: Calculator, text: `All ${PLATFORM_COUNTS.industrialCalculators} industrial shop-floor press calculators` },
-      { icon: FlaskConical, text: `All ${PLATFORM_COUNTS.astmTestingBenches} ASTM testing benches (DSC, TGA, HDT, Vicat, etc.)` },
-      { icon: Award, text: 'Full 11-Year GATE XE5 (formerly XE-F) PYQs (2016–2026) with official keys' },
-      { icon: Award, text: 'Full 30-Question CBT mock test with step-by-step derivations' },
-      { icon: Cpu, text: 'Unlimited AI Polymer Copilot queries & document RAG' },
-      { icon: Database, text: 'Specialty high-performance resins (PEEK, PTFE, PVDF, PEI)' },
-      { icon: Download, text: 'Unlimited offline A4 PDF lesson booklet exports' },
-      { icon: Mail, text: 'Priority engineering email support within 24h' },
-    ],
+    features: PREMIUM_FEATURES.map((f) => ({ icon: FEATURE_ICON_MAP[f.iconKey], text: f.label })),
     cta: 'Upgrade to Premium',
     popular: true,
   },
   {
     id: 'institutional',
     name: 'Institutional Campus',
-    monthlyPrice: 99,
+    monthlyPrice: PRICING_AMOUNTS.institutionalPerSeatInr,
     period: '/ SEAT / MO',
     tagline: 'For colleges, universities, CIPET centers & engineering departments.',
     bestFor: 'Polymer & Chemical Engineering Departments',
@@ -91,11 +92,10 @@ const PLANS = [
     color: '#10B981',
     features: [
       { icon: Crown, text: 'Everything in Premium plan for every student & faculty' },
-      { icon: Users, text: 'HOD seat allocator & student progress dashboard' },
-      { icon: TrendingUp, text: 'Batch quiz, CBT mock analytics & score distributions' },
-      { icon: Award, text: 'College-wide leaderboard ranking & competitive bench' },
+      { icon: Users, text: 'HOD seat allocator & student progress dashboard (/hod-dashboard)' },
+      { icon: TrendingUp, text: 'Department progress & subject score analytics (/hod-analytics)' },
+      { icon: Award, text: 'College-wide XP leaderboard ranking (/leaderboard)' },
       { icon: Users, text: 'Minimum 30 seats (₹2,970/month minimum commitment)' },
-      { icon: BookOpen, text: 'Custom regional university syllabus mapping' },
     ],
     cta: 'Request Campus Demo',
     ctaLink: '/enterprise',
@@ -113,20 +113,20 @@ const FAQS = [
     a: 'Institutional plans require a minimum of 30 seats. That means the minimum monthly commitment is ₹2,970/month (₹99 × 30 seats). For campus-wide deployments above 200 seats, we offer additional volume tiering.'
   },
   {
-    q: 'Can I cancel anytime?',
-    a: 'Yes. Premium is month-to-month with no long-term lock-in. You can pause or cancel anytime from your profile settings.'
+    q: 'Does my Premium pass auto-renew or can I get a refund?',
+    a: 'No auto-renewal: both ₹149 (30-day pass) and ₹1,429 (365-day pass) are one-time Razorpay orders. Under our 7-day refund policy, you can request a full refund within 7 calendar days of payment.'
   },
   {
-    q: 'Is the free plan really free forever?',
-    a: `Yes. All core lessons across ${PLATFORM_COUNTS.subjects} subjects (${PLATFORM_COUNTS.lessons} lessons), basic materials database, and 15 AI queries/day are free forever with no credit card required.`
+    q: 'What stays free without a paid plan?',
+    a: `${ACCESS_PROMISE.short} The Free tier currently includes ${CORE_FREE_LESSONS} core lessons across ${PLATFORM_COUNTS.subjects} subjects, printable A4 notes, the ${PLATFORM_COUNTS.canonicalFormulas}-formula revision sheet, basic materials specs, and 15 AI queries/day.`
   },
   {
     q: 'What if I have a complex industrial calculation?',
-    a: `Premium users get access to ${PLATFORM_COUNTS.industrialCalculators} industrial engineering calculators (clamping tonnage, cooling cycle, shrinkage, runner pressure drop) and priority email support within 24 hours.`
+    a: `Premium users get access to ${PLATFORM_COUNTS.industrialCalculators} industrial engineering calculators (clamping tonnage, cooling cycle, shrinkage, runner pressure drop) and email support.`
   },
   {
     q: 'Is this useful for GATE XE5 (Polymer Science and Engineering)?',
-    a: 'Yes. Our curriculum covers GATE XE5 (Polymer Science and Engineering, formerly XE-F; IIT Madras 2027 cycle), 11-Year PYQ archive (2016–2026), official answer keys, full 30-question CBT mock tests with step-by-step LaTeX derivations, negative marking, and virtual scientific calculator.'
+    a: 'Yes. Our curriculum covers GATE XE5 (Polymer Science and Engineering, formerly XE-F; IIT Madras 2027 cycle), links to official GATE XE papers (2016–2026 where available), and a 30-question MCQ practice set with negative marking and virtual scientific calculator (not yet expert-reviewed).'
   },
 ]
 
@@ -179,8 +179,7 @@ export default function PricingPage() {
             </h1>
 
             <p className="text-sm sm:text-base md:text-lg text-slate-300 mt-4 max-w-2xl mx-auto leading-relaxed font-light">
-              Core B.Tech syllabus lessons and interactive tools are free forever. Upgrade to Premium 
-              to unlock advanced engineering databases, PDF downloads, and unlimited AI tutoring.
+              {ACCESS_PROMISE.short} Printable notes and our {PLATFORM_COUNTS.canonicalFormulas}-formula sheet are free for everyone; upgrade to unlock the {PLATFORM_COUNTS.premiumLessons} advanced Premium lessons, full calculators, and unlimited AI queries.
             </p>
 
             {/* Billing Toggle */}
@@ -270,7 +269,7 @@ export default function PricingPage() {
                     
                     {isAnnual && (
                       <div className="text-xs text-[#16A34A] font-semibold mt-1 font-mono">
-                        ✓ Save ₹359/year vs monthly billing (20% Annual Discount)
+                        ✓ 365-day pass, no auto-renewal &middot; Save ₹359/yr (20% off)
                       </div>
                     )}
                     {plan.id === 'institutional' && (
@@ -280,7 +279,7 @@ export default function PricingPage() {
                     )}
                     {plan.id === 'premium' && !isAnnual && (
                       <div className="text-xs text-[#16A34A] font-semibold mt-1 font-mono">
-                        ≈ ₹4.90 / day &middot; Cancel anytime
+                        ≈ ₹4.90 / day &middot; 30-day pass, no auto-renewal
                       </div>
                     )}
                   </div>
@@ -309,7 +308,7 @@ export default function PricingPage() {
                       />
                       <div className="mt-3 text-center text-[11px] text-[#94A3B8] font-mono flex items-center justify-center gap-1">
                         <Lock className="h-3 w-3 text-emerald-600" />
-                        UPI Scan &middot; Instant Proof Verification &middot; Cards
+                        UPI &middot; Cards &middot; Net Banking &middot; Wallets
                       </div>
                     </div>
                   ) : (
