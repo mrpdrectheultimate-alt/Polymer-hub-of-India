@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
+import { getAdminClient } from '@/lib/supabase/admin'
 import { awardUserXP } from '@/lib/xp'
 
 export const dynamic = 'force-dynamic'
@@ -63,7 +64,8 @@ export async function POST(request: Request) {
 
     // If accepted, award +200 XP bonus
     if (status === 'accepted') {
-      const { error: xpError } = await supabase.rpc('award_xp', {
+      const adminDb = getAdminClient()
+      const { error: xpError } = await adminDb.rpc('award_xp', {
         user_id: submission.user_id,
         amount: 200,
         reason: 'challenge_accepted',
@@ -72,7 +74,7 @@ export async function POST(request: Request) {
 
       if (xpError) {
         console.warn('Postgres RPC award_xp skipped/failed, falling back to awardUserXP:', xpError.message)
-        await awardUserXP(supabase, {
+        await awardUserXP(adminDb, {
           userId: submission.user_id,
           action: 'challenge_accepted',
           reference: submission.challenge_id

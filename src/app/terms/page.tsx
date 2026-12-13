@@ -97,7 +97,11 @@ export default function TermsPage() {
             </li>
             <li className="flex items-start gap-2">
               <CheckCircle2 className="w-4 h-4 text-blue-600 mt-0.5 flex-shrink-0" />
-              <span>Automated bot querying, script injection, or abuse of the LLM pipeline will result in instant API token throttling or account suspension.</span>
+              <span>Premium pass holders receive unlimited manual study queries subject to fair-use protections against automated scraping, scripted bulk querying, or account sharing.</span>
+            </li>
+            <li className="flex items-start gap-2">
+              <CheckCircle2 className="w-4 h-4 text-blue-600 mt-0.5 flex-shrink-0" />
+              <span>Automated bot querying, script injection, or abuse of the LLM pipeline may trigger API rate throttling or account suspension.</span>
             </li>
           </ul>
         </section>
@@ -172,10 +176,10 @@ export default function TermsPage() {
           </ul>
         </section>
 
-        {/* Section 7: Landing Page, Pre-Launch Waitlist & Promotional Offers */}
+        {/* Section 7: Landing Page & Pre-Launch Waitlist */}
         <section className="bg-white border-2 border-slate-900 rounded-2xl p-6 sm:p-8 shadow-sm space-y-4">
           <h2 className="font-display text-xl sm:text-2xl font-black text-slate-900 flex items-center gap-2">
-            <span className="text-blue-600 font-mono text-base">07.</span> Landing Page, Launch Waitlist &amp; Early-Bird Offers
+            <span className="text-blue-600 font-mono text-base">07.</span> Landing Page &amp; Launch Waitlist
           </h2>
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
             By visiting our landing page (<code className="text-blue-600 font-mono">/launch</code> or <code className="text-blue-600 font-mono">/landing</code>) or enrolling in our pre-launch priority waitlist, you agree to the following terms:
@@ -188,10 +192,6 @@ export default function TermsPage() {
             <li className="flex items-start gap-2">
               <CheckCircle2 className="w-4 h-4 text-emerald-600 mt-0.5 flex-shrink-0" />
               <span><strong>Algorithmic Queue Positions:</strong> Queue numbers are allocated chronologically based on registration timestamp to coordinate phased platform onboarding.</span>
-            </li>
-            <li className="flex items-start gap-2">
-              <CheckCircle2 className="w-4 h-4 text-blue-600 mt-0.5 flex-shrink-0" />
-              <span><strong>Early-Bird Vouchers &amp; Launch Discounts:</strong> Promotional codes (such as 50% discount vouchers or ₹74/mo introductory pricing) are personal to the registered waitlist email, non-transferable, and redeemable solely during the official launch activation period.</span>
             </li>
             <li className="flex items-start gap-2">
               <CheckCircle2 className="w-4 h-4 text-blue-600 mt-0.5 flex-shrink-0" />

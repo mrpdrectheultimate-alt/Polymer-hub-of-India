@@ -182,10 +182,10 @@ export default function RefundPolicyPage() {
           </ul>
         </section>
 
-        {/* Section 5: Landing Page Waitlist & Launch Promotional Codes */}
+        {/* Section 5: Landing Page Waitlist */}
         <section className="bg-white border-2 border-slate-900 rounded-2xl p-6 sm:p-8 shadow-sm space-y-4">
           <h2 className="font-display text-xl sm:text-2xl font-black text-slate-900 flex items-center gap-2">
-            <span className="text-blue-600 font-mono text-base">05.</span> Landing Page Waitlist &amp; Early-Bird Codes
+            <span className="text-blue-600 font-mono text-base">05.</span> Landing Page Waitlist
           </h2>
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
             Special guidelines apply to users participating in our pre-launch waitlist program on <code className="text-blue-600 font-mono">/launch</code> or <code className="text-blue-600 font-mono">/landing</code>:
@@ -197,7 +197,7 @@ export default function RefundPolicyPage() {
             </li>
             <li className="flex items-start gap-2">
               <CheckCircle2 className="w-4 h-4 text-emerald-600 mt-0.5 flex-shrink-0" />
-              <span><strong>Full Refund Guarantee on Early-Bird Rates:</strong> When early-bird members redeem their 50% discount voucher or ₹74/mo launch pass, our standard 100% money-back guarantee applies for 7 full calendar days following checkout.</span>
+              <span><strong>Standard 7-Day Refund Eligibility:</strong> Any subsequent Premium pass checkout is covered by our standard 7-calendar-day refund policy as detailed above.</span>
             </li>
             <li className="flex items-start gap-2">
               <CheckCircle2 className="w-4 h-4 text-blue-600 mt-0.5 flex-shrink-0" />

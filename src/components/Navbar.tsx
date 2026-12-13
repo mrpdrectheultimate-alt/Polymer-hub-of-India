@@ -51,11 +51,11 @@ const NAV = [
       { label: 'Master Formula Library', href: '/formulas', icon: BookOpen, desc: `GATE 2027 XE5 & ${PLATFORM_COUNTS.subjects} subjects formula library`, color: '#2563EB' },
       { label: 'Engineering Calculators', href: '/calculators', icon: Calculator, desc: 'Tonnage, cooling & shrinkage solvers', color: '#CA8A04' },
       { label: 'Defect Troubleshooter', href: '/troubleshooter', icon: Wrench, desc: 'Rosato injection & extrusion fixes', color: '#EA580C' },
-      { label: 'Property Comparator', href: '/comparator', icon: Scale, desc: 'Compare 35+ polymers & ASTM properties', color: '#1D4ED8' },
-      { label: 'Materials & 3D Lab', href: '/materials', icon: FlaskConical, desc: '100+ 3D models & Indian trade names', color: '#7C3AED' },
+      { label: 'Property Comparator', href: '/comparator', icon: Scale, desc: 'Compare 50 polymers & typical ASTM properties', color: '#1D4ED8' },
+      { label: 'Materials & 3D Lab', href: '/materials', icon: FlaskConical, desc: 'Interactive 3D models & polymer property specs', color: '#7C3AED' },
       { label: 'Career Tracks', href: '/careers', icon: Trophy, desc: '6 career tracks · ₹4–40 LPA', color: '#15803D' },
       { label: 'Enterprise Portal', href: '/enterprise', icon: Building, desc: 'Corporate training & solutions', color: '#15803D' },
-      { label: 'GATE Mock Exam Simulator', href: '/gate-mock', icon: Trophy, desc: 'Strict 60-min timed CBT test engine', color: '#7C3AED' },
+      { label: 'GATE Mock Exam Simulator', href: '/gate-mock', icon: Trophy, desc: '5-Q untimed demo & 30-Q MCQ set (not yet expert-reviewed)', color: '#7C3AED' },
     ]
   },
 ]
@@ -296,7 +296,7 @@ export default function Navbar() {
                 <Link href="/pricing"
                   className="font-mono text-[10px] font-bold px-4 py-1.5 border-4 border-black bg-yellow-400 hover:bg-yellow-300 transition-colors uppercase tracking-wider flex items-center gap-1.5"
                   style={{ boxShadow: '2px 2px 0px 0px #0A0A0A' }}>
-                  ₹149/MO <ArrowRight className="w-3 h-3" />
+                  ₹149 / 30 days <ArrowRight className="w-3 h-3" />
                 </Link>
               </>
             )}
@@ -376,7 +376,7 @@ export default function Navbar() {
                 <Link href="/pricing"
                   className="flex-1 font-mono text-[11px] font-bold border-4 border-black bg-yellow-400 px-3 py-2.5 text-center uppercase min-h-[44px] flex items-center justify-center"
                   style={{ boxShadow: '2px 2px 0px 0px #0A0A0A' }}>
-                  ₹149/MO
+                  ₹149 / 30 days
                 </Link>
               </div>
             )}

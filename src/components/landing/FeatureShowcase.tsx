@@ -95,8 +95,8 @@ export default function FeatureShowcase() {
     {
       title: 'Live Industry Intelligence',
       summary: 'Indian spot benchmarks & daily dispatches.',
-      stat: 'Reliance & IOCL Spot Tracking',
-      desc: 'Daily plant-gate resin spot prices, CPCB circulars, and polymer processing industry news mapped to relevant academic subjects.',
+      stat: 'Daily Market Benchmarks',
+      desc: 'Daily resin spot price benchmarks, CPCB circulars, and polymer processing industry news mapped to relevant academic subjects.',
       icon: TrendingUp,
       color: '#0284C7',
       bg: '#F0F9FF',

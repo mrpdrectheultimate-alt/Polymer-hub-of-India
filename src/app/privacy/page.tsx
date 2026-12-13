@@ -90,7 +90,7 @@ export default function PrivacyPolicyPage() {
             </li>
             <li className="flex items-start gap-2">
               <CheckCircle2 className="w-4 h-4 text-emerald-600 mt-0.5 flex-shrink-0" />
-              <span><strong>Landing Page &amp; Launch Waitlist:</strong> When joining our pre-launch waitlist via <code className="text-blue-600 font-mono">/launch</code> or <code className="text-blue-600 font-mono">/landing</code>, we collect your email address, engineering track/persona (Student, GATE Aspirant, Plant Engineer, Academician), referral source, and registration timestamp. This information is used solely to issue your algorithmic priority queue position, early-bird 50% discount vouchers, and launch notifications. We do not sell or lease waitlist contact lists to third-party marketing brokers.</span>
+              <span><strong>Landing Page &amp; Launch Waitlist:</strong> When joining our pre-launch waitlist via <code className="text-blue-600 font-mono">/launch</code> or <code className="text-blue-600 font-mono">/landing</code>, we collect your email address, engineering track/persona (Student, GATE Aspirant, Plant Engineer, Academician), referral source, and registration timestamp. This information is used solely to issue your priority queue position and launch notifications. We do not sell or lease waitlist contact lists to third-party marketing brokers.</span>
             </li>
           </ul>
         </section>
@@ -101,7 +101,7 @@ export default function PrivacyPolicyPage() {
             <span className="text-blue-600 font-mono text-base">02.</span> How We Use and Protect Data
           </h2>
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Data collected is used exclusively for providing educational content, calculating GATE rank readiness, and rendering AI explanations grounded in actual course lessons.
+            Data collected is used exclusively for providing educational content, calculating GATE rank readiness, and rendering AI explanations grounded in actual course lessons. We do not share learner profiles with recruiters. We will ask for your explicit opt-in before ever doing so.
           </p>
           <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs sm:text-sm space-y-2">
             <p className="font-bold text-slate-800">Security Safeguards Implemented:</p>
@@ -217,7 +217,7 @@ export default function PrivacyPolicyPage() {
                 <tr>
                   <td className="p-2 font-mono font-semibold text-slate-900">ph_waitlist_pos</td>
                   <td className="p-2">Waitlist Engine</td>
-                  <td className="p-2">Stores algorithmic queue position and early-bird discount token for landing page participants (30 Days).</td>
+                  <td className="p-2">Stores waitlist queue position for landing page participants (30 Days).</td>
                 </tr>
                 <tr>
                   <td className="p-2 font-mono font-semibold text-slate-900">polymerhub_launch_session</td>

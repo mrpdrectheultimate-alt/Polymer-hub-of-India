@@ -423,7 +423,7 @@ const LEVELS = ['All Levels', 'Foundation', 'Core', 'Advanced']
 const STATS = [
   { value: '19', label: 'Curated Subjects', icon: BookOpen },
   { value: '216', label: 'Master Lessons', icon: GraduationCap },
-  { value: '100%', label: 'Industry-Mapped', icon: Play },
+  { value: '191', label: 'Free Core Lessons', icon: Play },
   { value: '28', label: 'GATE XE5 Equations', icon: Award },
 ]
 
@@ -638,11 +638,6 @@ export default function SubjectsPage() {
                         {subject.description}
                       </p>
 
-                      <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                        <span className="text-[10px] font-mono font-bold text-slate-500 uppercase block">Industry Benchmark Partner:</span>
-                        <span className="text-xs font-bold text-slate-900 font-sans block">{subject.indianCompany} &middot; {subject.globalCompany}</span>
-                      </div>
-
                       <div className="space-y-1.5">
                         <span className="text-[10px] font-mono font-bold text-slate-500 uppercase block">Key Syllabus Topics:</span>
                         <div className="flex flex-wrap gap-1.5">
@@ -707,10 +702,6 @@ export default function SubjectsPage() {
                       <p className="text-xs text-slate-600 leading-relaxed font-medium line-clamp-3">
                         {subject.description}
                       </p>
-
-                      <div className="text-[10px] font-mono text-slate-500 font-semibold">
-                        📍 {subject.indianCompany}
-                      </div>
                     </div>
                   </div>
 
@@ -764,10 +755,6 @@ export default function SubjectsPage() {
                       <p className="text-xs text-slate-600 leading-relaxed font-medium line-clamp-3">
                         {subject.description}
                       </p>
-
-                      <div className="text-[10px] font-mono text-slate-500 font-semibold">
-                        📍 {subject.indianCompany}
-                      </div>
                     </div>
                   </div>
 

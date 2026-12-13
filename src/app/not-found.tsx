@@ -257,7 +257,7 @@ export default function NotFoundPage() {
 
         {/* Footer Brand */}
         <div className="pt-4 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400 max-w-xl mx-auto">
-          <span>PolymerHub &middot; India&apos;s #1 Polymer Engineering Platform</span>
+          <span>PolymerHub &middot; Polymer Science &amp; Engineering Platform</span>
           <button 
             onClick={() => window.history.back()}
             className="inline-flex items-center gap-1 text-blue-400 hover:text-blue-300 transition-colors"

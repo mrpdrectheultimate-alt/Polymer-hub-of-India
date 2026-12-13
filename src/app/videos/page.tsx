@@ -97,10 +97,10 @@ const SORT_OPTIONS = [
 ]
 
 const STATS = [
-  { value: '357+', label: 'Curated Lectures', icon: Film },
+  { value: '357', label: 'Curated Lectures', icon: Film },
   { value: '42', label: 'Playlists', icon: Layers },
   { value: '19', label: 'Curriculum Subjects', icon: Users },
-  { value: '4.9★', label: 'Audited Quality', icon: Award },
+  { value: 'Free', label: 'Open Video Catalog', icon: Award },
 ]
 
 // Category classifier
@@ -483,7 +483,7 @@ export default function VideoLibraryPage() {
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white leading-[1.15] pb-1 tracking-tight">
               Learn From
               <span className="block bg-gradient-to-r from-[#C084FC] via-[#F472B6] to-[#EC4899] bg-clip-text text-transparent pb-3 pt-1 leading-[1.15]">
-                357+ Curated Video Lectures
+                357 Curated Video Lectures
               </span>
             </h1>
 
@@ -723,7 +723,7 @@ export default function VideoLibraryPage() {
         {loading ? (
           <div className="flex flex-col items-center justify-center py-20">
             <Loader2 className="h-8 w-8 text-[#7C3AED] animate-spin mb-3" />
-            <p className="text-xs font-mono text-slate-500 uppercase tracking-wider">Loading 357+ Video Catalog...</p>
+            <p className="text-xs font-mono text-slate-500 uppercase tracking-wider">Loading 357-Video Catalog...</p>
           </div>
         ) : groupedVideos && !searchQuery ? (
           // Grouped Section View

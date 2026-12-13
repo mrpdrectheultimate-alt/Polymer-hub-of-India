@@ -45,7 +45,7 @@ export default function ComparisonTable({ realSignupCount }: { realSignupCount?:
     },
     {
       name: 'Live Petrochem Spot Price Intelligence',
-      desc: 'Daily Reliance/IOCL plant-gate benchmarks & CPCB EPR policies',
+      desc: 'Daily Indian polymer market benchmarks & CPCB EPR policy updates',
       youtube: false,
       textbooks: false,
       coaching: false,

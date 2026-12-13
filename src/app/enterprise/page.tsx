@@ -21,9 +21,9 @@ const PLANS = [
   {
     id: 'academic',
     name: 'Academic Starter',
-    price: '₹5,000',
-    period: '/semester',
-    seats: 'Up to 50 student seats (~₹100/student)',
+    price: '₹2,970',
+    period: '/month',
+    seats: 'Minimum 30 student seats (₹99/seat/mo)',
     features: [
       'HOD Seat Control & Roster Panel',
       'Batch Exam & Practice Performance Analytics',
@@ -40,15 +40,15 @@ const PLANS = [
   {
     id: 'enterprise',
     name: 'Enterprise Standard',
-    price: '₹15,000',
-    period: '/semester',
-    seats: 'Up to 200 engineer seats (~₹75/seat)',
+    price: 'Custom',
+    period: '',
+    seats: '100+ seats (billed per seat)',
     features: [
-      'Custom Machinery Simulator Configurations',
-      'Skill Gap Matrix & Department Heatmaps',
-      'Mould Defect & Extrusion Training Tracks',
-      'Dedicated Institutional Support Engineer',
-      'Exportable CSV & Compliance Reporting',
+      '191 Free + 25 Premium Lessons & 12 Virtual Labs',
+      'Subject Performance & Content-Gap Analytics (/hod-analytics)',
+      'Batch Roster & Seat Allocation (/hod-dashboard)',
+      'Email Onboarding for Department Cohorts',
+      'Curriculum & Defect Troubleshooter Access',
     ],
     cta: 'Request Corporate Quote',
     popular: false,
@@ -60,14 +60,13 @@ const PLANS = [
     id: 'hiring',
     name: 'Hiring & R&D Partnership',
     price: 'Custom',
-    period: 'Institutional Tier',
-    seats: 'Unlimited Recruiter & Talent Access',
+    period: '',
+    seats: 'By institutional inquiry',
     features: [
-      'Top Percentile Talent Search & Screening',
-      'Sponsored Technical Engineering Challenges',
-      'Direct Academic Portfolio & CAD Audits',
-      'Campus Recruitment Pipeline Integration',
-      'Co-branded Research & Pitch Tracks',
+      'Browse Student Project Showcase (/projects)',
+      'Post & Review Sponsored Challenges (/practice/challenges)',
+      'Direct Institutional Email Coordination',
+      'Custom Program Discussion on Request',
     ],
     cta: 'Partner With PolymerHub',
     popular: false,
@@ -83,9 +82,9 @@ export default function EnterpriseLandingPage() {
     contactName: '',
     email: '',
     phone: '',
-    interestArea: 'Academic Bulk Seat Licenses (50 Seats)',
+    interestArea: 'Academic Bulk Seat Licenses (30+ Seats at ₹99/seat/mo)',
     message: '',
-    agreedToPrivacy: true,
+    agreedToPrivacy: false,
     isDemoRequest: false
   })
   const [loading, setLoading] = useState(false)
@@ -117,9 +116,9 @@ export default function EnterpriseLandingPage() {
           contactName: '',
           email: '',
           phone: '',
-          interestArea: 'Academic Bulk Seat Licenses (50 Seats)',
+          interestArea: 'Academic Bulk Seat Licenses (30+ Seats at ₹99/seat/mo)',
           message: '',
-          agreedToPrivacy: true,
+          agreedToPrivacy: false,
           isDemoRequest: false
         })
       }
@@ -159,8 +158,8 @@ export default function EnterpriseLandingPage() {
           {/* Transparent Pre-Launch Metrics Strip */}
           <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
             <div className="bg-slate-900/80 border border-slate-700/80 px-4 py-2 rounded-xl text-center shadow-inner">
-              <span className="font-display text-xl font-bold text-white block">500+</span>
-              <span className="text-[10px] font-mono text-slate-400 uppercase tracking-wider">Waitlist &amp; Signups</span>
+              <span className="font-display text-xl font-bold text-white block">191</span>
+              <span className="text-[10px] font-mono text-slate-400 uppercase tracking-wider">Free Core Lessons</span>
             </div>
             <div className="bg-slate-900/80 border border-slate-700/80 px-4 py-2 rounded-xl text-center shadow-inner">
               <span className="font-display text-xl font-bold text-[#38BDF8] block">19</span>
@@ -171,8 +170,8 @@ export default function EnterpriseLandingPage() {
               <span className="text-[10px] font-mono text-slate-400 uppercase tracking-wider">Curriculum Lessons</span>
             </div>
             <div className="bg-slate-900/80 border border-slate-700/80 px-4 py-2 rounded-xl text-center shadow-inner">
-              <span className="font-display text-xl font-bold text-emerald-400 block">Target: 95%</span>
-              <span className="text-[10px] font-mono text-slate-400 uppercase tracking-wider">Lab &amp; Exam Competency</span>
+              <span className="font-display text-xl font-bold text-emerald-400 block">12</span>
+              <span className="text-[10px] font-mono text-slate-400 uppercase tracking-wider">Virtual ASTM Benches</span>
             </div>
           </div>
         </div>
@@ -192,20 +191,23 @@ export default function EnterpriseLandingPage() {
               </div>
               <h3 className="font-display font-bold text-lg text-slate-900">Bulk Seat Management</h3>
               <p className="text-xs text-slate-600 leading-relaxed font-normal">
-                Save up to 40% on batch licenses. HODs get complete dashboards to assign, rotate, or reallocate student seats on-the-fly.
+                Centralized batch licensing for college cohorts and engineering teams. HODs get dashboards to assign, rotate, or reallocate student seats.
               </p>
             </div>
 
-            {/* Mini UI Mockup */}
+            {/* Mini UI Mockup (Sample Data) */}
             <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl space-y-1.5 font-mono text-[10px]">
+              <span className="inline-block text-[9px] font-bold uppercase tracking-wider text-amber-800 bg-amber-100 border border-amber-200 px-1.5 py-0.5 rounded">
+                Sample data (preview)
+              </span>
               <div className="flex justify-between text-slate-600 font-bold">
-                <span>Active Seat Roster:</span>
+                <span>Sample Seat Roster:</span>
                 <span className="text-[#2563EB]">124 / 150 Seats</span>
               </div>
               <div className="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
                 <div className="h-full bg-[#2563EB] rounded-full" style={{ width: '82.6%' }} />
               </div>
-              <span className="text-slate-400 block text-[9px]">82.6% Batch Engagement Rate</span>
+              <span className="text-slate-400 block text-[9px]">Sample batch engagement preview</span>
             </div>
           </div>
 
@@ -221,19 +223,22 @@ export default function EnterpriseLandingPage() {
               </p>
             </div>
 
-            {/* Mini UI Mockup */}
+            {/* Mini UI Mockup (Sample Data) */}
             <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl space-y-1.5 font-mono text-[10px]">
+              <span className="inline-block text-[9px] font-bold uppercase tracking-wider text-amber-800 bg-amber-100 border border-amber-200 px-1.5 py-0.5 rounded">
+                Sample data (preview)
+              </span>
               <div className="flex justify-between">
                 <span className="text-slate-700">Mould Design:</span>
-                <span className="text-emerald-600 font-bold">84% Pass</span>
+                <span className="text-emerald-600 font-bold">84% (Sample)</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-slate-700">Polymer Testing:</span>
-                <span className="text-blue-600 font-bold">69% Pass</span>
+                <span className="text-blue-600 font-bold">69% (Sample)</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-slate-700">Rheology:</span>
-                <span className="text-rose-600 font-bold">61% (Review Req.)</span>
+                <span className="text-rose-600 font-bold">61% (Sample)</span>
               </div>
             </div>
           </div>
@@ -289,7 +294,7 @@ export default function EnterpriseLandingPage() {
                     <h3 className="font-display font-bold text-xl text-slate-900">{plan.name}</h3>
                     <div className="mt-2 flex items-baseline gap-1">
                       <span className="font-display text-4xl font-black text-slate-900">{plan.price}</span>
-                      <span className="font-mono text-xs text-slate-500">{plan.period}</span>
+                      {plan.period && <span className="font-mono text-xs text-slate-500">{plan.period}</span>}
                     </div>
                     <p className="text-xs text-[#2563EB] font-mono font-bold mt-1">{plan.seats}</p>
                   </div>
@@ -411,8 +416,8 @@ export default function EnterpriseLandingPage() {
                     onChange={e => setForm(f => ({ ...f, interestArea: e.target.value }))}
                     className="w-full p-3 border-2 border-slate-200 focus:border-[#2563EB] rounded-xl text-xs bg-white outline-none text-slate-900 font-bold"
                   >
-                    <option value="Academic Bulk Seat Licenses (50 Seats)">Academic Starter (50 Student Seats — ₹5,000/sem)</option>
-                    <option value="Enterprise Standard Package (200 Seats)">Enterprise Standard (200 Seats — ₹15,000/sem)</option>
+                    <option value="Academic Bulk Seat Licenses (30+ Seats at ₹99/seat/mo)">Academic Starter (Min. 30 Seats — ₹99/seat/mo, ₹2,970/mo)</option>
+                    <option value="Enterprise Standard Package (100+ Seats)">Enterprise Standard (100+ Seats — Custom Quote)</option>
                     <option value="Custom Corporate Training Track">Custom Corporate Processing Track</option>
                     <option value="Hiring & R&D Partnership">Hiring &amp; R&amp;D Talent Partnership</option>
                   </select>

@@ -17,7 +17,6 @@ export interface Polymer3DModelDetails {
   tm?: string
   density?: string
   tensileStrength?: string
-  indianBrands?: string[]
   topApplications: string[]
   curriculumLessonUrl: string
   aiPrompt: string
@@ -44,7 +43,6 @@ export const POLYMER_3D_KNOWLEDGE: Record<string, Polymer3DModelDetails> = {
     tm: '125°C to 135°C (HDPE) / 105°C to 115°C (LDPE)',
     density: '0.915 – 0.965 g/cm³',
     tensileStrength: '20 – 35 MPa',
-    indianBrands: ['Reliance Relene', 'IOCL Propel HDPE', 'GAIL G-Polymer', 'OPAL HDPE'],
     topApplications: ['High-pressure water pipes (PE-100)', 'Blow-molded milk crates & containers', 'Packaging films & geomembranes'],
     curriculumLessonUrl: '/subjects/polymer-chemistry',
     aiPrompt: 'Explain the polymerization mechanism of Polyethylene (PE), comparing Ziegler-Natta coordination kinetics vs free radical high-pressure LDPE synthesis.'
@@ -68,7 +66,6 @@ export const POLYMER_3D_KNOWLEDGE: Record<string, Polymer3DModelDetails> = {
     tm: '160°C to 168°C',
     density: '0.900 – 0.910 g/cm³ (Lightest commodity plastic)',
     tensileStrength: '30 – 42 MPa',
-    indianBrands: ['Reliance Repol', 'IOCL Propel PP', 'GAIL PP', 'HPCL-Mittal Polypropylene'],
     topApplications: ['Automotive bumpers & battery casings', 'Woven raffia bags (cement/grain sacks)', 'Living hinges & microwave-safe containers'],
     curriculumLessonUrl: '/subjects/polymer-chemistry',
     aiPrompt: 'Explain how isotactic polypropylene achieves its high melting point of 165°C and why living hinges in PP do not fatigue fail.'
@@ -92,7 +89,6 @@ export const POLYMER_3D_KNOWLEDGE: Record<string, Polymer3DModelDetails> = {
     tm: '212°C (Decomposes before reaching theoretical melt)',
     density: '1.380 – 1.450 g/cm³',
     tensileStrength: '45 – 65 MPa',
-    indianBrands: ['Reliance Reon', 'Chemplast Sanmar', 'DCW PVC', 'Finolex'],
     topApplications: ['Rigid potable & agricultural pressure pipes (uPVC)', 'Window profiles & electrical conduits', 'Flexible cable insulation & blood bags (plasticized)'],
     curriculumLessonUrl: '/subjects/polymer-processing',
     aiPrompt: 'Explain why PVC requires thermal stabilizers (e.g. Ca-Zn, Tin) during twin-screw extrusion to prevent dehydrochlorination (HCl elimination).'
@@ -116,7 +112,6 @@ export const POLYMER_3D_KNOWLEDGE: Record<string, Polymer3DModelDetails> = {
     tm: '255°C to 265°C',
     density: '1.140 – 1.150 g/cm³',
     tensileStrength: '75 – 90 MPa (Dry) / 175 MPa (30% Glass Filled)',
-    indianBrands: ['DuPont Zytel', 'SRF Tufnyl 66', 'BASF Ultramid A', 'DOMO Domamid'],
     topApplications: ['Automotive radiator end tanks & fuel rails', 'Heavy-duty industrial gears & sliding bearings', 'High-tenacity tire cord fibers & cable ties'],
     curriculumLessonUrl: '/subjects/polymer-chemistry',
     aiPrompt: 'Derive the Carothers equation for Nylon 66 stoichiometry and explain how 1% excess diamine controls the molecular weight ceiling.'
@@ -140,7 +135,6 @@ export const POLYMER_3D_KNOWLEDGE: Record<string, Polymer3DModelDetails> = {
     tm: 'Amorphous (Softens at ~100°C; No sharp crystalline Tm)',
     density: '1.040 – 1.060 g/cm³',
     tensileStrength: '35 – 50 MPa',
-    indianBrands: ['Supreme Petrochem GPPS/HIPS', 'LG Polymers', 'INPEX Polystyrene'],
     topApplications: ['Petri dishes & crystal jewel cases (GPPS)', 'Refrigerator inner door liners (HIPS)', 'Expanded EPS thermal insulation packaging'],
     curriculumLessonUrl: '/subjects/polymer-chemistry',
     aiPrompt: 'Explain why GPPS is optically transparent with high refractive index but susceptible to environmental stress cracking in fats and oils.'
@@ -164,7 +158,6 @@ export const POLYMER_3D_KNOWLEDGE: Record<string, Polymer3DModelDetails> = {
     tm: 'Amorphous (High heat resistance up to 135°C under load)',
     density: '1.200 – 1.220 g/cm³',
     tensileStrength: '60 – 75 MPa',
-    indianBrands: ['Covestro Makrolon', 'SABIC Lexan', 'Trinseo Calibre'],
     topApplications: ['Bulletproof security glazing & riot shields', 'Automotive headlamp polycarbonate lenses', 'Optical discs (CD/DVD), safety helmets, incubator walls'],
     curriculumLessonUrl: '/subjects/polymer-testing',
     aiPrompt: 'Explain the high ductility and Izod impact strength (>600 J/m) of Polycarbonate despite being completely amorphous below its Tg of 145°C.'
@@ -188,7 +181,6 @@ export const POLYMER_3D_KNOWLEDGE: Record<string, Polymer3DModelDetails> = {
     tm: '250°C to 260°C',
     density: '1.340 – 1.390 g/cm³',
     tensileStrength: '55 – 80 MPa (Unoriented) / >200 MPa (Biaxially Oriented BOPET)',
-    indianBrands: ['Reliance Relpet', 'Dhunseri Aspet', 'JBF Industries PET', 'Ester Industries'],
     topApplications: ['Carbonated soft drink & mineral water bottles (ISBM)', 'Biaxially oriented packaging films (BOPET)', 'Polyester staple fiber (textiles & technical yarns)'],
     curriculumLessonUrl: '/subjects/polymer-processing',
     aiPrompt: 'Detail how Solid-State Polymerization (SSP) increases the Intrinsic Viscosity (IV) of PET bottle chips from 0.60 to 0.84 dL/g.'
@@ -212,7 +204,6 @@ export const POLYMER_3D_KNOWLEDGE: Record<string, Polymer3DModelDetails> = {
     tm: '327°C (Extreme melt viscosity: ~10¹¹ Pa·s, non-melt-processable)',
     density: '2.140 – 2.200 g/cm³ (Heaviest engineering plastic)',
     tensileStrength: '20 – 35 MPa (High elongation 300%)',
-    indianBrands: ['Gujarat Fluorochemicals (Inoflon)', 'Chemours Teflon', 'Daikin Polyflon'],
     topApplications: ['Chemical processing flange gaskets & valve seats', 'Non-stick industrial cookware coatings', 'Semiconductor ultra-pure fluid tubing & sliding pads'],
     curriculumLessonUrl: '/subjects/polymer-chemistry',
     aiPrompt: 'Explain why PTFE cannot be processed on standard injection molding machines and must be fabricated via cold powder compaction and sintering.'
@@ -236,7 +227,6 @@ export const POLYMER_3D_KNOWLEDGE: Record<string, Polymer3DModelDetails> = {
     tm: '343°C (Continuous service temperature: 250°C)',
     density: '1.300 – 1.320 g/cm³',
     tensileStrength: '95 – 105 MPa (Unfilled) / 190 MPa (Carbon-Fiber Reinforced)',
-    indianBrands: ['Victrex PEEK', 'Solvay KetaSpire', 'Evonik VESTAKEEP'],
     topApplications: ['Aerospace brackets & engine nacelle components', 'Spinal fusion cages & orthopedic biocompatible implants', 'Oil & gas downhole electrical connectors & valve seals'],
     curriculumLessonUrl: '/subjects/polymer-chemistry',
     aiPrompt: 'Analyze the chemical resistance of PEEK in aggressive solvent environments (hydrocarbons, steam, acids) and its exceptional gamma-ray sterilization stability.'
@@ -260,7 +250,6 @@ export const POLYMER_3D_KNOWLEDGE: Record<string, Polymer3DModelDetails> = {
     tm: '180°C to 220°C (TPU melting range)',
     density: '0.030 g/cm³ (Flexible foam) to 1.250 g/cm³ (Solid elastomer)',
     tensileStrength: '25 – 60 MPa',
-    indianBrands: ['Covestro Desmodur/Baydur', 'BASF Lupranat/Elastollan', 'Dow Voranol'],
     topApplications: ['Automotive seating foam & instrument panels', 'High-abrasion athletic shoe outsoles (TPU)', 'Thermal insulation panels in refrigerators & building envelopes'],
     curriculumLessonUrl: '/subjects/polymer-chemistry',
     aiPrompt: 'Explain how the stoichiometry of MDI diisocyanate, polyether polyol, and butane-1,4-diol chain extender governs microphase separation in TPU.'
@@ -284,7 +273,6 @@ export const POLYMER_3D_KNOWLEDGE: Record<string, Polymer3DModelDetails> = {
     tm: '155°C to 175°C',
     density: '1.240 – 1.260 g/cm³',
     tensileStrength: '50 – 65 MPa',
-    indianBrands: ['NatureWorks Ingeo', 'Total Corbion Luminy', 'Ecoware India'],
     topApplications: ['FDM desktop 3D printing filament', 'Compostable cold beverage cups & food packaging', 'Absorbable surgical sutures & bone fixation pins'],
     curriculumLessonUrl: '/subjects/sustainable-plastics',
     aiPrompt: 'Explain the industrial composting degradation mechanism of PLA at 58°C via abiotic ester hydrolysis followed by microbial bio-assimilation.'
@@ -308,7 +296,6 @@ export const POLYMER_3D_KNOWLEDGE: Record<string, Polymer3DModelDetails> = {
     tm: '170°C to 180°C',
     density: '1.250 g/cm³',
     tensileStrength: '35 – 45 MPa',
-    indianBrands: ['Danimer Scientific Nodax', 'TianAn Biopolymer Enmat', 'Kaneka Green Planet'],
     topApplications: ['Marine-biodegradable agricultural mulch films', 'Single-use marine-safe straws & coatings', 'Slow-release drug delivery capsules'],
     curriculumLessonUrl: '/subjects/sustainable-plastics',
     aiPrompt: 'Compare the enzymatic biodegradation of PHA in natural seawater versus ambient soil and describe the role of extracellular PHA depolymerases.'
@@ -332,7 +319,6 @@ export const POLYMER_3D_KNOWLEDGE: Record<string, Polymer3DModelDetails> = {
     tm: 'Amorphous (No crystalline Tm; Processed at 220–250°C)',
     density: '1.030 – 1.060 g/cm³',
     tensileStrength: '40 – 55 MPa',
-    indianBrands: ['INEOS Styrolution Absolac', 'Supreme ABS', 'LG Chem ABS', 'SABIC Cycolac'],
     topApplications: ['Automotive radiator grilles & interior bezels', 'Consumer electronics & laptop housings', 'LEGO building bricks & safety helmet shells (IS 4151)'],
     curriculumLessonUrl: '/subjects/polymer-testing',
     aiPrompt: 'Explain the craze-initiation and shear-yielding toughening mechanism of polybutadiene rubber domains in an ABS matrix.'
@@ -356,7 +342,6 @@ export const POLYMER_3D_KNOWLEDGE: Record<string, Polymer3DModelDetails> = {
     tm: 'Amorphous (Softens at ~105°C; Maximum clarity index)',
     density: '1.180 – 1.200 g/cm³',
     tensileStrength: '65 – 75 MPa',
-    indianBrands: ['Röhm Plexiglas', 'Arkema Altuglas', 'Sumitomo Sumipex', 'Mitsubishi Acrylite'],
     topApplications: ['Automotive tail-lamp lenses & light-guides', 'Commercial illuminated signboards & display panels', 'Aircraft canopies & aquarium observation windows'],
     curriculumLessonUrl: '/subjects/polymer-testing',
     aiPrompt: 'Explain why PMMA possesses superior UV solar resistance compared to polycarbonate and does not yellow outdoors without UV stabilizers.'
@@ -380,7 +365,6 @@ export const POLYMER_3D_KNOWLEDGE: Record<string, Polymer3DModelDetails> = {
     tm: '175°C (Homopolymer) / 165°C (Copolymer)',
     density: '1.410 – 1.425 g/cm³',
     tensileStrength: '65 – 75 MPa',
-    indianBrands: ['DuPont Delrin', 'Celanese Hostaform', 'Mitsubishi Iupital', 'Polyplastics Duracon'],
     topApplications: ['Precision mechanical gears & watch escapements', 'Automotive fuel pump modules & sender units', 'Conveyor belt drive links & zipper teeth'],
     curriculumLessonUrl: '/subjects/polymer-processing',
     aiPrompt: 'Explain the mechanism of thermal formaldehyde unzipping in uncapped POM and how cyclic ether comonomers halt degradation.'
@@ -404,7 +388,6 @@ export const POLYMER_3D_KNOWLEDGE: Record<string, Polymer3DModelDetails> = {
     tm: '215°C to 225°C',
     density: '1.130 – 1.140 g/cm³',
     tensileStrength: '70 – 85 MPa',
-    indianBrands: ['SRF Tufnyl', 'BASF Ultramid B', 'DOMO Domamid 6', 'Gujarat State Fertilizers (GSFC)'],
     topApplications: ['Power tool housings & industrial fan blades', 'Monofilament fishing nets & industrial cords', 'Automotive engine acoustic covers'],
     curriculumLessonUrl: '/subjects/polymer-chemistry',
     aiPrompt: 'Compare Nylon 6 vs Nylon 66 in terms of crystalline packing, melting temperature (220°C vs 260°C), and water absorption.'
@@ -428,7 +411,6 @@ export const POLYMER_3D_KNOWLEDGE: Record<string, Polymer3DModelDetails> = {
     tm: '223°C to 228°C',
     density: '1.310 – 1.350 g/cm³',
     tensileStrength: '55 – 65 MPa (Unfilled) / 140 MPa (30% Glass Filled)',
-    indianBrands: ['SABIC Valox', 'BASF Ultradur', 'Celanese Celanex', 'DuPont Crastin'],
     topApplications: ['Automotive sensor connectors & distributor caps', 'Electronic keyboard keycaps & socket housings', 'Appliance handles & ignition components'],
     curriculumLessonUrl: '/subjects/polymer-processing',
     aiPrompt: 'Explain why PBT is preferred over PET for fast-cycle precision injection molding of automotive electrical connectors.'
@@ -452,7 +434,6 @@ export const POLYMER_3D_KNOWLEDGE: Record<string, Polymer3DModelDetails> = {
     tm: 'Amorphous (Heat deflection temperature: 174°C)',
     density: '1.240 – 1.250 g/cm³',
     tensileStrength: '70 – 80 MPa',
-    indianBrands: ['Solvay Udel', 'BASF Ultrason S'],
     topApplications: ['Autoclavable surgical instrument trays', 'Dialysis filtration membrane modules', 'Aircraft cabin beverage service carts & plumbing fittings'],
     curriculumLessonUrl: '/subjects/polymer-chemistry',
     aiPrompt: 'Explain the resonance stabilization of the sulfone group in PSU and why it withstands repeated 134°C steam autoclave sterilization.'
@@ -476,7 +457,6 @@ export const POLYMER_3D_KNOWLEDGE: Record<string, Polymer3DModelDetails> = {
     tm: 'Amorphous (Continuous service at 170°C, UL94 V-0 at 0.4 mm)',
     density: '1.270 – 1.280 g/cm³',
     tensileStrength: '105 – 115 MPa',
-    indianBrands: ['SABIC Ultem 1000 / 2300'],
     topApplications: ['Aircraft interior air/fuel ducting (FAA FAR 25.853 compliant)', 'High-temperature burn-in semiconductor sockets', 'High-temp FDM 3D printing filaments for aerospace'],
     curriculumLessonUrl: '/subjects/polymer-chemistry',
     aiPrompt: 'Explain why Ultem PEI has an inherently high Limiting Oxygen Index (LOI 47%) and passes stringent aerospace smoke-toxicity tests without halogenated flame retardants.'
@@ -500,7 +480,6 @@ export const POLYMER_3D_KNOWLEDGE: Record<string, Polymer3DModelDetails> = {
     tm: '280°C to 350°C',
     density: '1.400 – 1.620 g/cm³',
     tensileStrength: '130 – 180 MPa',
-    indianBrands: ['Celanese Vectra', 'Solvay Xydar', 'Sumitomo Sumikasuper'],
     topApplications: ['5G smartphone high-frequency micro-connectors', 'SMT surface-mount electronics sockets withstanding 260°C reflow soldering', 'Fiber optic splice sleeves'],
     curriculumLessonUrl: '/subjects/polymer-processing',
     aiPrompt: 'Explain how the nematic molecular alignment of LCP in the melt enables injection molding of 0.15 mm ultra-thin walls without weld-line weakness.'
@@ -524,7 +503,6 @@ export const POLYMER_3D_KNOWLEDGE: Record<string, Polymer3DModelDetails> = {
     tm: 'Thermoset (Infusible; Decomposes above 300°C)',
     density: '1.150 – 1.250 g/cm³',
     tensileStrength: '60 – 90 MPa (Neat) / >1200 MPa (Carbon Fiber Prepreg)',
-    indianBrands: ['Huntsman Araldite', 'Aditya Birla Chemicals (Epochem)', 'Atul Ltd (Lapox)'],
     topApplications: ['Wind turbine rotor blades & aerospace CFRP composites', 'High-voltage transformer potting & PCB laminates (FR-4)', 'Heavy-duty structural industrial adhesives & protective coatings'],
     curriculumLessonUrl: '/subjects/polymer-composites',
     aiPrompt: 'Detail the stoichiometry of the oxirane-amine curing reaction and calculate the Amine Hydrogen Equivalent Weight (AHEW) needed for 100g of DGEBA.'
@@ -548,7 +526,6 @@ export const POLYMER_3D_KNOWLEDGE: Record<string, Polymer3DModelDetails> = {
     tm: 'Thermoset (Non-melting; chars at >300°C)',
     density: '1.350 – 1.450 g/cm³',
     tensileStrength: '40 – 60 MPa',
-    indianBrands: ['Bakelite Hylam India', 'Sundeep Formulations', 'Tipco Phenolics'],
     topApplications: ['Electrical switchgear, sockets & commutators', 'Automotive brake drum linings & clutch friction pads', 'Heavy electrical insulator boards & cookware handles'],
     curriculumLessonUrl: '/subjects/history',
     aiPrompt: 'Explain Leo Baekeland’s heat-and-pressure Bakelizer breakthrough in 1907 that prevented gas bubble voids in phenolic resin compression molding.'
@@ -572,7 +549,6 @@ export const POLYMER_3D_KNOWLEDGE: Record<string, Polymer3DModelDetails> = {
     tm: '–40°C (Remains completely flexible from –60°C to +250°C)',
     density: '0.965 – 1.150 g/cm³',
     tensileStrength: '5 – 12 MPa (High elongation >600%)',
-    indianBrands: ['Dow Corning / DOWSIL', 'Wacker Silicones India', 'Momentive Performance Materials'],
     topApplications: ['Medical-grade implants, catheters & infant feeding teats', 'High-temperature automotive gaskets & spark plug boots', 'Architectural structural glazing silicone sealants'],
     curriculumLessonUrl: '/subjects/polymer-chemistry',
     aiPrompt: 'Explain why the extreme torsional flexibility of the Si-O-Si bond (143° angle) gives PDMS a glass transition temperature of –125°C.'
@@ -596,7 +572,6 @@ export const POLYMER_3D_KNOWLEDGE: Record<string, Polymer3DModelDetails> = {
     tm: '28°C (Unvulcanized; Vulcanized is thermoset elastomer)',
     density: '0.920 – 0.940 g/cm³',
     tensileStrength: '20 – 30 MPa (Unfilled, high green strength)',
-    indianBrands: ['Indian Rubber Board ISNR grades (ISNR-5, ISNR-20)', 'Apeejay Rubber', 'MRF Rubber'],
     topApplications: ['Heavy truck & aircraft landing gear tire treads', 'Anti-vibration engine mounts & bridge seismic bearings', 'Surgical latex gloves & high-elasticity condoms'],
     curriculumLessonUrl: '/subjects/rubber-technology',
     aiPrompt: 'Detail Charles Goodyear’s sulfur vulcanization reaction mechanism and explain mono-, di-, and polysulfidic crosslink distribution in NR.'
@@ -620,7 +595,6 @@ export const POLYMER_3D_KNOWLEDGE: Record<string, Polymer3DModelDetails> = {
     tm: 'Amorphous Synthetic Rubber',
     density: '0.940 – 0.960 g/cm³',
     tensileStrength: '15 – 25 MPa (Carbon black reinforced)',
-    indianBrands: ['Indian Synthetic Rubber Pvt Ltd (ISRPL Panipat)', 'Reliance SBR', 'RIL Synthetic Elastomers'],
     topApplications: ['Passenger car tire treads & conveyor belting', 'Shoe soles & footwear components', 'Rubber hoses & molded industrial mechanical seals'],
     curriculumLessonUrl: '/subjects/rubber-technology',
     aiPrompt: 'Compare Solution SBR (S-SBR) vs Emulsion SBR (E-SBR) in silica-compounded green tire treads for rolling resistance and wet skid traction.'
@@ -644,7 +618,6 @@ export const POLYMER_3D_KNOWLEDGE: Record<string, Polymer3DModelDetails> = {
     tm: 'Semi-crystalline below 40°C depending on ethylene content',
     density: '0.860 – 0.880 g/cm³ (Lowest density commercial elastomer)',
     tensileStrength: '10 – 20 MPa (Reinforced)',
-    indianBrands: ['Arlanxeo Keltan', 'Dow NORDEL EPDM', 'ExxonMobil Vistalon'],
     topApplications: ['Automotive door/window weatherstrip seals & radiator coolant hoses', 'Single-ply roofing waterproofing membranes', 'Electrical cable insulation & appliance vibration dampers'],
     curriculumLessonUrl: '/subjects/rubber-technology',
     aiPrompt: 'Explain why EPDM has superior ozone and UV oxidation resistance compared to Natural Rubber and SBR.'
@@ -668,7 +641,6 @@ export const POLYMER_3D_KNOWLEDGE: Record<string, Polymer3DModelDetails> = {
     tm: 'Amorphous Synthetic Rubber',
     density: '0.980 – 1.020 g/cm³',
     tensileStrength: '15 – 25 MPa (Reinforced)',
-    indianBrands: ['Apcotex Industries Nitrile', 'Arlanxeo Perbunan', 'Zeon Nipol'],
     topApplications: ['Automotive fuel lines, O-rings & hydraulic seals', 'Disposable medical examination gloves (powder-free)', 'Industrial printing rollers & oil-resistant footwear'],
     curriculumLessonUrl: '/subjects/rubber-technology',
     aiPrompt: 'Analyze the trade-off between Acrylonitrile (ACN) content, oil swelling resistance, and low-temperature glass transition (Tg) in NBR.'
@@ -692,7 +664,6 @@ export const POLYMER_3D_KNOWLEDGE: Record<string, Polymer3DModelDetails> = {
     tm: '40°C to 45°C (Strain crystallizes rapidly for high green strength)',
     density: '1.230 – 1.250 g/cm³',
     tensileStrength: '20 – 30 MPa (Unfilled tensile is high due to strain crystallization)',
-    indianBrands: ['Denka Neoprene', 'Arlanxeo Baypren', 'Showa Denko Chloroprene'],
     topApplications: ['Closed-cell thermal wetsuits & diving gear', 'Automotive timing belts & CV joint bellows', 'Industrial contact adhesives & cable jacketing'],
     curriculumLessonUrl: '/subjects/rubber-technology',
     aiPrompt: 'Explain why polychloroprene is vulcanized using metal oxides (ZnO / MgO) rather than conventional elemental sulfur systems.'
@@ -716,7 +687,6 @@ export const POLYMER_3D_KNOWLEDGE: Record<string, Polymer3DModelDetails> = {
     tm: '165°C to 175°C',
     density: '1.750 – 1.780 g/cm³',
     tensileStrength: '45 – 60 MPa',
-    indianBrands: ['Gujarat Fluorochemicals (Inoflon PVDF)', 'Arkema Kynar', 'Solvay Solef'],
     topApplications: ['Lithium-ion battery cathode binders (NMC/LFP cells)', 'Ultrafiltration water purification hollow-fiber membranes', 'Architectural long-life fluoropolymer exterior coatings'],
     curriculumLessonUrl: '/subjects/polymer-chemistry',
     aiPrompt: 'Explain how mechanical stretching transforms non-polar α-phase PVDF into ferroelectric all-trans β-phase for pressure sensor applications.'
@@ -740,7 +710,6 @@ export const POLYMER_3D_KNOWLEDGE: Record<string, Polymer3DModelDetails> = {
     tm: '135°C to 175°C (Hard phase melting)',
     density: '1.010 – 1.040 g/cm³',
     tensileStrength: '35 – 55 MPa (Energy return >85%)',
-    indianBrands: ['Arkema Pebax', 'Evonik Vestamid E'],
     topApplications: ['Marathon super-shoe nitrogen-infused midsole foam (85%+ energy return)', 'Cardiovascular angiographic catheter balloon tubing', 'High-performance ski boots & athletic sports gear'],
     curriculumLessonUrl: '/subjects/polymer-chemistry',
     aiPrompt: 'Explain how the microphase-separated block morphology of Pebax produces extreme resilience (>85% energy return) in marathon racing shoes.'

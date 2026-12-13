@@ -240,7 +240,7 @@ export function Hero3D({ realSignupCount }: { realSignupCount?: number } = {}) {
             className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-xl border border-white/15 text-white/90 text-xs font-mono font-bold tracking-wider uppercase shadow-lg"
           >
             <Sparkles className="w-3.5 h-3.5 text-amber-400 animate-pulse" />
-            <span>🇮🇳 India&apos;s #1 Polymer Engineering Ecosystem</span>
+            <span>🇮🇳 Polymer Engineering Learning Ecosystem</span>
           </motion.div>
 
           {/* Kinetic Tricolor Headline */}

@@ -11,7 +11,6 @@ import {
   Check, Copy, Info, Crown
 } from 'lucide-react'
 import { ThreeDViewer } from '@/components/ThreeDViewer'
-import { CommercialGradeComparator } from '@/components/CommercialGradeComparator'
 import ClientPortal from '@/components/ClientPortal'
 import { POLYMER_3D_KNOWLEDGE, Polymer3DModelDetails } from '@/lib/polymer_3d_knowledge_data'
 
@@ -142,7 +141,6 @@ type Material = {
   melt_temp: string | null
   tensile_strength: string | null
   top_applications: string[] | null
-  indian_trade_names: string[] | null
   is_premium: boolean
   molecular_image_url?: string | null
   product_images?: { name: string; url: string }[] | null
@@ -150,26 +148,26 @@ type Material = {
 }
 
 const STATIC_BASE_MATERIALS: Material[] = [
-  { id: 'pp', name: 'Polypropylene (PP)', family: 'Polyolefin', density: 0.905, melt_temp: '160–170°C', tensile_strength: '30–40 MPa', top_applications: ['Automotive Bumpers', 'Woven Sacks (Raffia)', 'Food Packaging', 'Battery Cases'], indian_trade_names: ['Reliance Repol', 'IOCL Propel', 'GAIL G-Polymer', 'Haldia Petrochem'], is_premium: false },
-  { id: 'hdpe', name: 'High-Density Polyethylene (HDPE)', family: 'Polyolefin', density: 0.955, melt_temp: '130–135°C', tensile_strength: '25–35 MPa', top_applications: ['Pressure Pipes (PE-100)', 'Blow-moulded Jerry Cans', 'Milk Crates', 'Geomembranes'], indian_trade_names: ['Reliance Relene', 'IOCL Propel HDPE', 'GAIL HDPE', 'OPAL HDPE'], is_premium: false },
-  { id: 'ldpe', name: 'Low-Density Polyethylene (LDPE)', family: 'Polyolefin', density: 0.922, melt_temp: '105–115°C', tensile_strength: '10–20 MPa', top_applications: ['General Packaging Film', 'Squeeze Bottles', 'Cable Jacketing', 'Lamination'], indian_trade_names: ['Reliance Relene LDPE', 'IOCL LDPE', 'GAIL LDPE'], is_premium: false },
-  { id: 'lldpe', name: 'Linear Low-Density Polyethylene (LLDPE)', family: 'Polyolefin', density: 0.920, melt_temp: '120–125°C', tensile_strength: '15–30 MPa', top_applications: ['Stretch Wrap Film', 'Rotomoulded Water Tanks', 'Silage Wrap', 'Pouch Films'], indian_trade_names: ['Reliance Relene LLDPE', 'IOCL Propel LLDPE', 'GAIL LLDPE', 'OPAL LLDPE'], is_premium: false },
-  { id: 'pvc', name: 'Polyvinyl Chloride (PVC)', family: 'Vinyl', density: 1.400, melt_temp: '160–210°C', tensile_strength: '40–60 MPa', top_applications: ['Rigid Conduit & SWR Pipes', 'Window Profiles', 'Wire Insulation', 'Blood Bags'], indian_trade_names: ['Reliance Reon', 'DCW PVC', 'Chemplast Sanmar', 'Finolex'], is_premium: false },
-  { id: 'ps', name: 'General Purpose Polystyrene (GPPS)', family: 'Styrenic', density: 1.050, melt_temp: '220–240°C', tensile_strength: '35–50 MPa', top_applications: ['Jewel Cases', 'Petri Dishes', 'Display Frames', 'Disposables'], indian_trade_names: ['Supreme SC206', 'INPEX Polystyrene', 'LG Polymers'], is_premium: false },
-  { id: 'hips', name: 'High Impact Polystyrene (HIPS)', family: 'Styrenic', density: 1.040, melt_temp: '200–230°C', tensile_strength: '20–35 MPa', top_applications: ['Refrigerator Liners', 'Toy Casings', 'Thermoformed Trays', 'Advertising Signage'], indian_trade_names: ['Supreme SH731', 'LG Polymers HIPS'], is_premium: false },
-  { id: 'abs', name: 'Acrylonitrile Butadiene Styrene (ABS)', family: 'Styrenic', density: 1.050, melt_temp: '220–260°C', tensile_strength: '40–50 MPa', top_applications: ['Automotive Trim', 'Helmet Shells', 'Consumer Electronics Casings', 'LEGO Bricks'], indian_trade_names: ['INEOS Styrolution Absolac', 'Supreme ABS', 'LG Chem ABS'], is_premium: false },
-  { id: 'pmma', name: 'Polymethyl Methacrylate (PMMA / Acrylic)', family: 'Engineering Thermoplastic', density: 1.180, melt_temp: '220–250°C', tensile_strength: '60–75 MPa', top_applications: ['Automotive Headlamp Lenses', 'Signage Displays', 'Aircraft Canopies', 'LED Light Guides'], indian_trade_names: ['Röhm Plexiglas', 'Arkema Altuglas', 'Mitsubishi Acrylite'], is_premium: false },
-  { id: 'pc', name: 'Polycarbonate (PC)', family: 'Engineering Thermoplastic', density: 1.200, melt_temp: '280–320°C', tensile_strength: '60–70 MPa', top_applications: ['Safety Visors & Helmets', 'Automotive Headlamps', 'Bulletproof Glazing', 'Medical Devices'], indian_trade_names: ['Covestro Makrolon', 'SABIC Lexan', 'Trinseo Calibre'], is_premium: false },
-  { id: 'pa6', name: 'Nylon 6 (Polyamide 6)', family: 'Engineering Thermoplastic', density: 1.140, melt_temp: '215–225°C', tensile_strength: '70–85 MPa', top_applications: ['Gears & Bushings', 'Power Tool Casings', 'Automotive Under-the-Hood Parts', 'Monofilaments'], indian_trade_names: ['SRF Tufnyl', 'BASF Ultramid B', 'DOMO Domamid'], is_premium: false },
-  { id: 'pa66', name: 'Nylon 6,6 (Polyamide 66)', family: 'Engineering Thermoplastic', density: 1.140, melt_temp: '255–265°C', tensile_strength: '75–90 MPa', top_applications: ['High-load Gears', 'Automotive Radiator End Tanks', 'Cable Ties', 'Airbag Fibres'], indian_trade_names: ['DuPont Zytel', 'BASF Ultramid A', 'SRF Tufnyl 66'], is_premium: false },
-  { id: 'pet', name: 'Polyethylene Terephthalate (PET)', family: 'Polyester', density: 1.370, melt_temp: '250–260°C', tensile_strength: '50–70 MPa', top_applications: ['Carbonated Beverage Bottles', 'Polyester Apparel Fibres', 'Biaxially Oriented Film (BOPET)', 'Strapping'], indian_trade_names: ['Reliance Relpet', 'Dhunseri Aspet', 'JBF PET'], is_premium: false },
-  { id: 'pbt', name: 'Polybutylene Terephthalate (PBT)', family: 'Polyester', density: 1.310, melt_temp: '220–230°C', tensile_strength: '50–65 MPa', top_applications: ['Automotive Connectors', 'Headlamp Bezels', 'Keyboard Keycaps', 'Appliance Handles'], indian_trade_names: ['SABIC Valox', 'BASF Ultradur', 'Celanese Celanex'], is_premium: false },
-  { id: 'pom', name: 'Polyoxymethylene (POM / Acetal)', family: 'Engineering Thermoplastic', density: 1.410, melt_temp: '165–175°C', tensile_strength: '65–75 MPa', top_applications: ['Precision Watch Gears', 'Fuel System Valves', 'Zipper Teeth', 'Conveyor Chains'], indian_trade_names: ['DuPont Delrin', 'Celanese Hostaform', 'Mitsubishi Iupital'], is_premium: false },
-  { id: 'ptfe', name: 'Polytetrafluoroethylene (PTFE / Teflon)', family: 'Fluoropolymer', density: 2.160, melt_temp: '327°C', tensile_strength: '20–35 MPa', top_applications: ['Chemical Flange Gaskets', 'Non-stick Coatings', 'Cryogenic Seals', 'Semiconductor Tubing'], indian_trade_names: ['Gujarat Fluorochemicals (Inoflon)', 'Chemours Teflon', 'Daikin Polyflon'], is_premium: true },
-  { id: 'pvdf', name: 'Polyvinylidene Fluoride (PVDF)', family: 'Fluoropolymer', density: 1.780, melt_temp: '170–175°C', tensile_strength: '40–55 MPa', top_applications: ['Lithium-ion Battery Binders', 'Chemical Piping', 'Membranes', 'Piezoelectric Sensors'], indian_trade_names: ['Arkema Kynar', 'Solvay Solef', 'GFL Inoflon PVDF'], is_premium: true },
-  { id: 'peek', name: 'Polyether Ether Ketone (PEEK)', family: 'Engineering Thermoplastic', density: 1.300, melt_temp: '343°C', tensile_strength: '95–105 MPa', top_applications: ['Aerospace Avionics Brackets', 'Spinal Implants', 'Oil & Gas Valve Plates', 'Semiconductor Wafers'], indian_trade_names: ['Victrex PEEK', 'Solvay KetaSpire', 'Evonik VESTAKEEP'], is_premium: true },
-  { id: 'pei', name: 'Polyetherimide (PEI / Ultem)', family: 'Engineering Thermoplastic', density: 1.270, melt_temp: '350–380°C', tensile_strength: '100–110 MPa', top_applications: ['Aircraft Interior Ducting', 'Autoclavable Surgical Tools', 'High-temp Sockets', 'FDM 3D Printing'], indian_trade_names: ['SABIC Ultem'], is_premium: true },
-  { id: 'pla', name: 'Polylactic Acid (PLA)', family: 'Bioplastic', density: 1.240, melt_temp: '150–165°C', tensile_strength: '50–65 MPa', top_applications: ['Desktop 3D Printing Filament', 'Compostable Cold Drink Cups', 'Tea Bags', 'Agricultural Mulch Film'], indian_trade_names: ['NatureWorks Ingeo', 'Total Corbion Luminy'], is_premium: false },
+  { id: 'pp', name: 'Polypropylene (PP)', family: 'Polyolefin', density: 0.905, melt_temp: '160–170°C', tensile_strength: '30–40 MPa', top_applications: ['Automotive Bumpers', 'Woven Sacks (Raffia)', 'Food Packaging', 'Battery Cases'], is_premium: false },
+  { id: 'hdpe', name: 'High-Density Polyethylene (HDPE)', family: 'Polyolefin', density: 0.955, melt_temp: '130–135°C', tensile_strength: '25–35 MPa', top_applications: ['Pressure Pipes (PE-100)', 'Blow-moulded Jerry Cans', 'Milk Crates', 'Geomembranes'], is_premium: false },
+  { id: 'ldpe', name: 'Low-Density Polyethylene (LDPE)', family: 'Polyolefin', density: 0.922, melt_temp: '105–115°C', tensile_strength: '10–20 MPa', top_applications: ['General Packaging Film', 'Squeeze Bottles', 'Cable Jacketing', 'Lamination'], is_premium: false },
+  { id: 'lldpe', name: 'Linear Low-Density Polyethylene (LLDPE)', family: 'Polyolefin', density: 0.920, melt_temp: '120–125°C', tensile_strength: '15–30 MPa', top_applications: ['Stretch Wrap Film', 'Rotomoulded Water Tanks', 'Silage Wrap', 'Pouch Films'], is_premium: false },
+  { id: 'pvc', name: 'Polyvinyl Chloride (PVC)', family: 'Vinyl', density: 1.400, melt_temp: '160–210°C', tensile_strength: '40–60 MPa', top_applications: ['Rigid Conduit & SWR Pipes', 'Window Profiles', 'Wire Insulation', 'Blood Bags'], is_premium: false },
+  { id: 'ps', name: 'General Purpose Polystyrene (GPPS)', family: 'Styrenic', density: 1.050, melt_temp: '220–240°C', tensile_strength: '35–50 MPa', top_applications: ['Jewel Cases', 'Petri Dishes', 'Display Frames', 'Disposables'], is_premium: false },
+  { id: 'hips', name: 'High Impact Polystyrene (HIPS)', family: 'Styrenic', density: 1.040, melt_temp: '200–230°C', tensile_strength: '20–35 MPa', top_applications: ['Refrigerator Liners', 'Toy Casings', 'Thermoformed Trays', 'Advertising Signage'], is_premium: false },
+  { id: 'abs', name: 'Acrylonitrile Butadiene Styrene (ABS)', family: 'Styrenic', density: 1.050, melt_temp: '220–260°C', tensile_strength: '40–50 MPa', top_applications: ['Automotive Trim', 'Helmet Shells', 'Consumer Electronics Casings', 'LEGO Bricks'], is_premium: false },
+  { id: 'pmma', name: 'Polymethyl Methacrylate (PMMA / Acrylic)', family: 'Engineering Thermoplastic', density: 1.180, melt_temp: '220–250°C', tensile_strength: '60–75 MPa', top_applications: ['Automotive Headlamp Lenses', 'Signage Displays', 'Aircraft Canopies', 'LED Light Guides'], is_premium: false },
+  { id: 'pc', name: 'Polycarbonate (PC)', family: 'Engineering Thermoplastic', density: 1.200, melt_temp: '280–320°C', tensile_strength: '60–70 MPa', top_applications: ['Safety Visors & Helmets', 'Automotive Headlamps', 'Bulletproof Glazing', 'Medical Devices'], is_premium: false },
+  { id: 'pa6', name: 'Nylon 6 (Polyamide 6)', family: 'Engineering Thermoplastic', density: 1.140, melt_temp: '215–225°C', tensile_strength: '70–85 MPa', top_applications: ['Gears & Bushings', 'Power Tool Casings', 'Automotive Under-the-Hood Parts', 'Monofilaments'], is_premium: false },
+  { id: 'pa66', name: 'Nylon 6,6 (Polyamide 66)', family: 'Engineering Thermoplastic', density: 1.140, melt_temp: '255–265°C', tensile_strength: '75–90 MPa', top_applications: ['High-load Gears', 'Automotive Radiator End Tanks', 'Cable Ties', 'Airbag Fibres'], is_premium: false },
+  { id: 'pet', name: 'Polyethylene Terephthalate (PET)', family: 'Polyester', density: 1.370, melt_temp: '250–260°C', tensile_strength: '50–70 MPa', top_applications: ['Carbonated Beverage Bottles', 'Polyester Apparel Fibres', 'Biaxially Oriented Film (BOPET)', 'Strapping'], is_premium: false },
+  { id: 'pbt', name: 'Polybutylene Terephthalate (PBT)', family: 'Polyester', density: 1.310, melt_temp: '220–230°C', tensile_strength: '50–65 MPa', top_applications: ['Automotive Connectors', 'Headlamp Bezels', 'Keyboard Keycaps', 'Appliance Handles'], is_premium: false },
+  { id: 'pom', name: 'Polyoxymethylene (POM / Acetal)', family: 'Engineering Thermoplastic', density: 1.410, melt_temp: '165–175°C', tensile_strength: '65–75 MPa', top_applications: ['Precision Watch Gears', 'Fuel System Valves', 'Zipper Teeth', 'Conveyor Chains'], is_premium: false },
+  { id: 'ptfe', name: 'Polytetrafluoroethylene (PTFE / Teflon)', family: 'Fluoropolymer', density: 2.160, melt_temp: '327°C', tensile_strength: '20–35 MPa', top_applications: ['Chemical Flange Gaskets', 'Non-stick Coatings', 'Cryogenic Seals', 'Semiconductor Tubing'], is_premium: true },
+  { id: 'pvdf', name: 'Polyvinylidene Fluoride (PVDF)', family: 'Fluoropolymer', density: 1.780, melt_temp: '170–175°C', tensile_strength: '40–55 MPa', top_applications: ['Lithium-ion Battery Binders', 'Chemical Piping', 'Membranes', 'Piezoelectric Sensors'], is_premium: true },
+  { id: 'peek', name: 'Polyether Ether Ketone (PEEK)', family: 'Engineering Thermoplastic', density: 1.300, melt_temp: '343°C', tensile_strength: '95–105 MPa', top_applications: ['Aerospace Avionics Brackets', 'Spinal Implants', 'Oil & Gas Valve Plates', 'Semiconductor Wafers'], is_premium: true },
+  { id: 'pei', name: 'Polyetherimide (PEI / Ultem)', family: 'Engineering Thermoplastic', density: 1.270, melt_temp: '350–380°C', tensile_strength: '100–110 MPa', top_applications: ['Aircraft Interior Ducting', 'Autoclavable Surgical Tools', 'High-temp Sockets', 'FDM 3D Printing'], is_premium: true },
+  { id: 'pla', name: 'Polylactic Acid (PLA)', family: 'Bioplastic', density: 1.240, melt_temp: '150–165°C', tensile_strength: '50–65 MPa', top_applications: ['Desktop 3D Printing Filament', 'Compostable Cold Drink Cups', 'Tea Bags', 'Agricultural Mulch Film'], is_premium: false },
 ]
 
 const FAMILIES = ['All', 'Polyolefin', 'Vinyl', 'Styrenic', 'Engineering Thermoplastic', 'Polyester', 'Fluoropolymer', 'Elastomer', 'Bioplastic']
@@ -298,22 +296,6 @@ function InPlace3DLab({ model, onCollapse }: { model: LocalModel; onCollapse: ()
             </div>
           </div>
 
-          {/* Indian Commercial Brands */}
-          {details?.indianBrands && details.indianBrands.length > 0 && (
-            <div className="p-4 rounded-xl bg-white border-2 border-slate-200 space-y-2">
-              <span className="font-mono text-[10px] font-black uppercase text-slate-900 block">
-                🇮🇳 Indian Commercial Trade Names &amp; Producers
-              </span>
-              <div className="flex flex-wrap gap-1.5">
-                {details.indianBrands.map(brand => (
-                  <span key={brand} className="font-mono text-xs font-bold bg-blue-50 text-blue-900 border border-blue-200 px-2.5 py-1 rounded-lg">
-                    {brand}
-                  </span>
-                ))}
-              </div>
-            </div>
-          )}
-
           {/* Top Industrial Applications */}
           {details?.topApplications && (
             <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
@@ -428,7 +410,7 @@ function MaterialRow({ material, expanded, onToggle, isUserPremium }: {
 
       {expanded && (
         <div className="border-t border-slate-200 bg-slate-50 p-5 sm:p-6 space-y-4 animate-in fade-in duration-150">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 gap-4">
             <div className="bg-white p-4 rounded-xl border border-slate-200 space-y-2">
               <span className="font-mono text-[10px] font-bold uppercase text-slate-400 block">🏭 Top Industrial Applications</span>
               <div className="flex flex-wrap gap-1.5">
@@ -437,17 +419,6 @@ function MaterialRow({ material, expanded, onToggle, isUserPremium }: {
                     {app}
                   </span>
                 )) || <span className="text-xs text-slate-400">Applications listed in datasheet</span>}
-              </div>
-            </div>
-
-            <div className="bg-white p-4 rounded-xl border border-slate-200 space-y-2">
-              <span className="font-mono text-[10px] font-bold uppercase text-slate-400 block">🇮🇳 Indian Commercial Trade Names</span>
-              <div className="flex flex-wrap gap-1.5">
-                {material.indian_trade_names?.map((trade) => (
-                  <span key={trade} className="font-mono text-xs font-bold bg-blue-50 text-blue-800 border border-blue-200 px-2.5 py-1 rounded-lg">
-                    {trade}
-                  </span>
-                )) || <span className="text-xs text-slate-400">Trade names listed in datasheet</span>}
               </div>
             </div>
           </div>
@@ -501,7 +472,7 @@ export default function MaterialsPage() {
 
         const { data, error } = await supabase
           .from('materials')
-          .select('id, name, family, density, melt_temp, tensile_strength, top_applications, indian_trade_names, is_premium')
+          .select('id, name, family, density, melt_temp, tensile_strength, top_applications, is_premium')
           .order('name')
         if (data && data.length > 0 && !error) {
           setMaterials(data)
@@ -516,9 +487,7 @@ export default function MaterialsPage() {
   // Filtered Materials
   const filtered = useMemo(() => {
     return materials.filter((m) => {
-      const matchSearch =
-        m.name.toLowerCase().includes(search.toLowerCase()) ||
-        (m.indian_trade_names && m.indian_trade_names.some((t) => t.toLowerCase().includes(search.toLowerCase())))
+      const matchSearch = m.name.toLowerCase().includes(search.toLowerCase())
       const matchFamily = selectedFamily === 'All' || m.family === selectedFamily
       return matchSearch && matchFamily
     })
@@ -546,24 +515,24 @@ export default function MaterialsPage() {
         
         <div className="max-w-5xl mx-auto text-center space-y-4 relative z-10">
           <div className="inline-flex items-center gap-2 font-mono text-xs font-bold text-blue-300 bg-blue-900/40 border border-blue-400/30 px-4 py-1.5 rounded-full uppercase tracking-widest shadow-sm">
-            <Compass className="w-3.5 h-3.5 text-blue-400" /> 35+ BASE POLYMERS &middot; 100+ 3D INTERACTIVE MODELS &middot; INDIAN TRADE NAMES
+            <Compass className="w-3.5 h-3.5 text-blue-400" /> 50 POLYMERS MAPPED &middot; INTERACTIVE 3D MODELS &middot; TYPICAL LITERATURE VALUES
           </div>
 
           <h1 className="font-display text-[clamp(3rem,6vw,5rem)] font-extrabold text-white tracking-tight leading-[1.1]">
             POLYMER MATERIALS <br className="hidden sm:inline" />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-orange-400 to-emerald-400">
-              SPECIFICATIONS &amp; BRANDS
+              SPECIFICATIONS &amp; PROFILES
             </span>
           </h1>
 
           <p className="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto font-light leading-relaxed">
-            Comprehensive property profiles, ASTM testing standards, interactive 3D crystal structures, and Indian commercial brand equivalents (Reliance, GAIL, Supreme, SRF).
+            Typical literature property profiles, ASTM testing methods, and interactive 3D molecular structures across 50 commodity, engineering, and specialty polymers.
           </p>
 
           {/* Stats Bar */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-3xl mx-auto pt-4">
             <div className="p-4 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 shadow-lg">
-              <div className="font-display text-3xl font-black text-white">35+</div>
+              <div className="font-display text-3xl font-black text-white">50</div>
               <div className="text-[11px] font-mono text-amber-400 uppercase tracking-wider font-bold mt-0.5">Polymers Mapped</div>
             </div>
             <div className="p-4 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 shadow-lg">
@@ -575,8 +544,8 @@ export default function MaterialsPage() {
               <div className="text-[11px] font-mono text-purple-300 uppercase tracking-wider font-bold mt-0.5">Properties Per Grade</div>
             </div>
             <div className="p-4 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 shadow-lg">
-              <div className="font-display text-3xl font-black text-emerald-400">100%</div>
-              <div className="text-[11px] font-mono text-emerald-300 uppercase tracking-wider font-bold mt-0.5">TDS Accuracy Matched</div>
+              <div className="font-display text-3xl font-black text-emerald-400">ASTM</div>
+              <div className="text-[11px] font-mono text-emerald-300 uppercase tracking-wider font-bold mt-0.5">Typical Literature Values</div>
             </div>
           </div>
 
@@ -584,7 +553,7 @@ export default function MaterialsPage() {
           <div className="max-w-3xl mx-auto pt-2 flex flex-wrap items-center justify-center gap-2 font-mono text-xs">
             <span className="px-3 py-1 bg-emerald-950/80 border border-emerald-500/40 text-emerald-300 rounded-full flex items-center gap-1.5 font-bold shadow-xs">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              🟢 20+ Base &amp; Engineering Resins Free Forever
+              🟢 36 Base &amp; Engineering Resins — Free on the Free tier
             </span>
             <span className="px-3 py-1 bg-amber-950/80 border border-amber-500/40 text-amber-300 rounded-full flex items-center gap-1.5 font-bold shadow-xs">
               <Crown className="w-3.5 h-3.5 text-amber-400" />
@@ -839,7 +808,7 @@ export default function MaterialsPage() {
           </h2>
 
           <p className="text-slate-300 text-xs sm:text-sm max-w-xl mx-auto leading-relaxed font-light relative z-10">
-            Query comparative tensile modulus, moisture absorption kinetics, processing shrinkage differences, or Indian petrochemical supplier trade names.
+            Query comparative tensile modulus, moisture absorption kinetics, processing shrinkage differences, or ASTM/ISO processing characteristics.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2 relative z-10">

@@ -1,9 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
-import { awardUserXP } from '@/lib/xp'
 
 // GET /api/community/mentors — list active mentors (public)
-// POST /api/community/mentors — submit a mentorship match request (authenticated or guest with email, +25 XP)
+// POST /api/community/mentors — submit a mentorship match request (authenticated or guest with email)
 export async function GET() {
   try {
     const supabase = createClient()
@@ -64,35 +63,12 @@ export async function POST(request: NextRequest) {
         // If not duplicate key, continue gracefully
       }
 
-      // Award +25 XP
-      try {
-        const { error: rpcErr } = await supabase.rpc('increment_xp', {
-          p_user_id: user.id,
-          p_amount: 25,
-          p_reason: 'mentorship_request',
-        })
-        if (rpcErr) {
-          await awardUserXP(supabase, {
-            userId: user.id,
-            action: 'mentorship_request',
-            reference: mentor_id
-          })
-        }
-      } catch {
-        await awardUserXP(supabase, {
-          userId: user.id,
-          action: 'mentorship_request',
-          reference: mentor_id
-        }).catch(err => console.warn('Fallback mentor XP error:', err))
-      }
-
       return NextResponse.json({
         success: true,
         authenticated: true,
         match: match || { mentor_id, student_id: user.id },
         mentor_name: mentorData?.name,
-        xp_awarded: 25,
-        message: `Mentorship request sent to ${mentorData?.name || 'mentor'}! You will receive contact details within 48h. +25 XP awarded.`,
+        message: `Mentorship request sent to ${mentorData?.name || 'mentor'}! You will receive contact details within 48h.`,
       })
     }
 
@@ -101,7 +77,6 @@ export async function POST(request: NextRequest) {
       success: true,
       authenticated: false,
       mentor_name: mentorData?.name,
-      xp_awarded: 25,
       message: `Mentorship inquiry received for ${mentorData?.name || 'mentor'}! Our academic coordinator will connect you via email.`,
     })
   } catch (err) {

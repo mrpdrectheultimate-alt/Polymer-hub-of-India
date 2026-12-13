@@ -59,24 +59,23 @@ export default function AdminHubPage() {
         setIsAdmin(hasAdminClearance)
 
         if (hasAdminClearance) {
-          // Fetch quick counts for the hub
-          const [
-            { count: fbCount },
-            { count: fbNewCount },
-            { count: updCount },
-            { count: profCount },
-            { count: premCount },
-            { count: pendPayCount },
-            evRes
-          ] = await Promise.all([
-            supabase.from('feedback').select('*', { count: 'exact', head: true }),
-            supabase.from('feedback').select('*', { count: 'exact', head: true }).eq('status', 'new'),
-            supabase.from('daily_updates').select('*', { count: 'exact', head: true }),
-            supabase.from('profiles').select('*', { count: 'exact', head: true }),
-            supabase.from('profiles').select('*', { count: 'exact', head: true }).eq('subscription_status', 'premium'),
-            supabase.from('payment_requests').select('*', { count: 'exact', head: true }).eq('status', 'pending'),
+          const [overviewRes, evRes] = await Promise.all([
+            fetch('/api/admin/overview').catch(() => null),
             fetch('/api/community/industry-events').catch(() => null)
           ])
+
+          let hubStats = {
+            feedbackTotal: 0,
+            feedbackNew: 0,
+            updatesTotal: 0,
+            profilesTotal: 0,
+            subscribersTotal: 0,
+            pendingPaymentsTotal: 0,
+          }
+          if (overviewRes && overviewRes.ok) {
+            const ovData = await overviewRes.json()
+            if (ovData.hubStats) hubStats = ovData.hubStats
+          }
 
           let eventsCount = 26
           if (evRes && evRes.ok) {
@@ -85,13 +84,8 @@ export default function AdminHubPage() {
           }
 
           setStats({
-            feedbackTotal: fbCount ?? 0,
-            feedbackNew: fbNewCount ?? 0,
-            updatesTotal: updCount ?? 0,
-            profilesTotal: profCount ?? 0,
+            ...hubStats,
             eventsTotal: eventsCount,
-            subscribersTotal: premCount ?? 0,
-            pendingPaymentsTotal: pendPayCount ?? 0,
           })
         }
       } catch (err) {

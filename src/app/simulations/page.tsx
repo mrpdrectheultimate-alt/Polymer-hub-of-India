@@ -122,12 +122,6 @@ const MICRO_SIMS = [
   { id: 'gpc', name: 'GPC / SEC Chromatography', icon: BarChart3, color: '#2563EB', description: 'Analyze retention volume elution curves, Mn, Mw, and polydispersity index (PDI).' },
 ]
 
-const IIT_LABS = [
-  { name: 'Polymerization Reactor', university: 'IIT Kharagpur', icon: FlaskConical, color: '#2563EB', url: 'https://virtual-labs.github.io/exp-polymerization-reactor-iitkgp/', description: 'Simulate reactor kinetics, free-radical rates, and thermal control profiles.' },
-  { name: 'Material Mechanics & Molecular Dynamics', university: 'IIT Madras', icon: Gauge, color: '#F59E0B', url: 'https://home.iitm.ac.in/', description: 'Molecular dynamics simulations for polymers, electrolytes, and composites.' },
-  { name: 'Mechanical DMA Testing', university: 'IIT Delhi', icon: Activity, color: '#10B981', url: 'https://nptel.ac.in/courses/', description: 'Verify stress-strain and dynamic mechanical analysis (DMA) under loading.' },
-]
-
 const STATS = [
   { value: '12', label: 'ASTM / ISO Standards', icon: Microscope },
   { value: '9', label: 'Micro-Simulators', icon: FlaskConical },
@@ -271,7 +265,7 @@ export default function SimulationsPage() {
             {/* Pricing Tiers Badge Bar */}
             <div className="flex flex-wrap items-center gap-2 mt-6">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-[11px] font-mono font-bold">
-                🟢 3 Core ASTM Labs Free Forever
+                🟢 3 Core ASTM Labs — Free on the Free tier
               </span>
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30 text-[11px] font-mono font-bold">
                 ⭐ 9 Advanced Benches in Premium (₹149/mo)
@@ -370,7 +364,7 @@ export default function SimulationsPage() {
             <div>
               <span className="text-xs font-mono font-bold text-[#2563EB] uppercase tracking-wider">Testing Apparatus</span>
               <h2 className="text-xl sm:text-2xl font-black text-[#111827]">12 ASTM &amp; ISO Standards Lab Benches</h2>
-              <p className="text-xs font-mono text-slate-500 mt-0.5">{filteredBenches.length} test benches calibrated and ready</p>
+              <p className="text-xs font-mono text-slate-500 mt-0.5">{filteredBenches.length} simulated test benches ready</p>
             </div>
           </div>
 
@@ -527,7 +521,7 @@ export default function SimulationsPage() {
                 </span>
               )}
               <span className="px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-300 font-mono text-xs font-bold uppercase">
-                CALIBRATED
+                SIMULATED
               </span>
             </div>
           </div>
@@ -667,57 +661,6 @@ export default function SimulationsPage() {
       </section>
 
       {/* ============================================================ */}
-      {/* IIT RESEARCH FACULTY VIRTUAL LABS */}
-      {/* ============================================================ */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        <div className="bg-gradient-to-r from-slate-900 to-indigo-950 text-white rounded-3xl p-6 sm:p-8 shadow-xl">
-          <div className="flex items-center gap-3 mb-4">
-            <span className="text-2xl">🏫</span>
-            <div>
-              <span className="text-xs font-mono font-bold text-amber-400 uppercase tracking-wider">Academic Simulators</span>
-              <h3 className="text-xl sm:text-2xl font-black text-white">Indian Institutes of Technology (IIT) Curated Simulators</h3>
-              <p className="text-xs sm:text-sm text-slate-300 font-light mt-0.5">Open lab simulations developed by premier Indian research faculties</p>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
-            {IIT_LABS.map((lab) => {
-              const LabIcon = lab.icon
-              return (
-                <div 
-                  key={lab.name}
-                  className="bg-white/10 border border-white/15 rounded-2xl p-5 flex flex-col justify-between hover:bg-white/15 transition-all"
-                >
-                  <div>
-                    <div className="flex items-center gap-2.5 mb-3">
-                      <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center">
-                        <LabIcon className="h-4 w-4 text-amber-400" />
-                      </div>
-                      <div>
-                        <span className="text-[10px] font-mono font-bold text-blue-300 uppercase block">{lab.university}</span>
-                        <h4 className="font-bold text-sm text-white">{lab.name}</h4>
-                      </div>
-                    </div>
-                    <p className="text-xs text-slate-300 font-light leading-relaxed">{lab.description}</p>
-                  </div>
-
-                  <a
-                    href={lab.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 mt-4 pt-3 border-t border-white/10 text-xs font-mono font-bold uppercase text-amber-400 hover:text-amber-300"
-                  >
-                    Open Research Lab
-                    <ChevronRight className="h-3 w-3" />
-                  </a>
-                </div>
-              )
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* ============================================================ */}
       {/* BRAND-ALIGNED AI LAB SPECIALIST */}
       {/* ============================================================ */}
       <section className="bg-gradient-to-r from-[#0B172A] via-[#0A2E1A] to-[#0B172A] py-14 border-t border-white/10 text-white">
@@ -787,7 +730,7 @@ function LockedBenchCard({ bench }: { bench: LabBenchItem }) {
         </h3>
         
         <p className="text-slate-300 text-xs sm:text-sm font-sans leading-relaxed">
-          {bench.description} Calibrated strictly according to international <strong>{bench.standard}</strong> protocol.
+          {bench.description} Simulated based on <strong>{bench.standard}</strong> methods.
         </p>
       </div>
 
@@ -810,7 +753,7 @@ function LockedBenchCard({ bench }: { bench: LabBenchItem }) {
         <div className="space-y-1">
           <div className="flex items-baseline gap-2">
             <span className="font-display font-black text-3xl text-white">₹149</span>
-            <span className="text-xs font-mono text-slate-300 uppercase">/ Month</span>
+            <span className="text-xs font-mono text-slate-300 uppercase">/ 30 days</span>
             <span className="text-[11px] font-mono text-amber-300 font-bold bg-amber-500/20 px-2 py-0.5 rounded border border-amber-400/30 ml-2">
               All 12 ASTM Labs Unlocked
             </span>

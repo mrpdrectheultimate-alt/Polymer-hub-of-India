@@ -101,7 +101,7 @@ export default function WaitlistForm({
           </div>
           <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 flex items-center gap-2.5">
             <CheckCircle2 className="w-4 h-4 text-amber-600 shrink-0" />
-            <span className="font-medium">50% Launch Code for Premium (₹74/mo)</span>
+            <span className="font-medium">Priority Launch &amp; Syllabus Updates</span>
           </div>
           <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 flex items-center gap-2.5">
             <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0" />

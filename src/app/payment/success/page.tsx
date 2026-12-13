@@ -13,7 +13,7 @@ export default function PaymentSuccessPage() {
     endDate: string | null
   }>({
     amount: 149,
-    planLabel: 'Monthly Plan',
+    planLabel: '30-day pass',
     endDate: null,
   })
 
@@ -44,7 +44,7 @@ export default function PaymentSuccessPage() {
       
       setPlanDetails({
         amount,
-        planLabel: isAnnual ? 'Annual Pro Plan' : 'Monthly Plan',
+        planLabel: isAnnual ? '365-day annual pass' : '30-day pass',
         endDate: profile?.subscription_end_date
           ? new Date(profile.subscription_end_date).toLocaleDateString('en-IN', {
               day: 'numeric',
@@ -85,7 +85,7 @@ export default function PaymentSuccessPage() {
             <div className="space-y-2 mb-6 text-left">
               {[
                 { icon: BookOpen, text: 'All 216 lessons across 19 subjects — unlocked', color: '#1D4ED8' },
-                { icon: Brain, text: 'Unlimited AI Tutor queries — zero limits', color: '#15803D' },
+                { icon: Brain, text: 'Unlimited AI Tutor queries (fair use)', color: '#15803D' },
                 { icon: Zap, text: 'GATE XE5 mock tests & industrial calculators', color: '#CA8A04' },
               ].map((item) => {
                 const Icon = item.icon
@@ -110,7 +110,7 @@ export default function PaymentSuccessPage() {
         </div>
 
         <p className="font-mono text-[9px] text-ink/30 text-center mt-4 uppercase tracking-wider">
-          Receipt sent to your registered email · Cancel anytime from profile
+          One-time pass · No auto-renewal
         </p>
       </div>
     </div>

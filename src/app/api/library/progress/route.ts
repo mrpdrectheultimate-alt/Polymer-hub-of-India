@@ -1,6 +1,7 @@
 // src/app/api/library/progress/route.ts
 import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
+import { getAdminClient } from '@/lib/supabase/admin'
 
 export async function GET(request: Request) {
   try {
@@ -100,10 +101,11 @@ export async function POST(request: Request) {
 
     // Award minor XP points for reading progress milestones (e.g. 5 XP per chapter completed)
     if (result && result.progress_percent >= 90 && (!existing || existing.progress_percent < 90)) {
-      await supabase.from('profiles').select('xp_points').eq('id', user.id).single().then(async ({ data }) => {
+      const adminDb = getAdminClient()
+      await adminDb.from('profiles').select('xp_points').eq('id', user.id).single().then(async ({ data }) => {
         if (data) {
           const currentXp = data.xp_points || 0
-          await supabase
+          await adminDb
             .from('profiles')
             .update({ xp_points: currentXp + 5 })
             .eq('id', user.id)

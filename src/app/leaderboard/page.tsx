@@ -144,14 +144,18 @@ export default function AchievementsPage() {
           if (ubData) setUserBadges(ubData)
         }
 
-        // 4. Fetch Colleges list for filter
-        const { data: collegeData } = await supabase
-          .from('profiles')
-          .select('college_name')
-          .not('college_name', 'is', null)
-        if (collegeData) {
-          const uniqueColleges = Array.from(new Set(collegeData.map(c => c.college_name).filter(Boolean))) as string[]
-          setColleges(uniqueColleges)
+        // 4. Fetch aggregated college names safely via API (never queries profiles directly for all users)
+        try {
+          const colRes = await fetch('/api/leaderboard?scope=colleges')
+          if (colRes.ok) {
+            const colJson = await colRes.json()
+            const uniqueColleges = Array.from(
+              new Set((colJson.data || []).map((c: { college_name?: string | null }) => c.college_name).filter(Boolean))
+            ) as string[]
+            setColleges(uniqueColleges)
+          }
+        } catch {
+          // non-fatal
         }
 
       } catch (err) {

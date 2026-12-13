@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
+import { getAdminClient } from '@/lib/supabase/admin'
 import OpenAI from 'openai'
 
 const GEMINI_MODELS = ['gemini-2.5-flash', 'gemini-flash-latest']
@@ -63,7 +64,7 @@ export async function POST(req: NextRequest) {
 
         if (needsReset) {
           userQueriesToday = 0
-          await supabase.from('profiles').update({
+          await getAdminClient().from('profiles').update({
             queries_used: 0,
             queries_reset_at: now.toISOString(),
           }).eq('id', user.id)
@@ -266,7 +267,7 @@ ${context ? `\nRELEVANT CURRICULUM CONTEXT:\n${context}` : ''}`
     // ── Update query count ────────────────────────────────────────────────────
     if (user && !isPremium) {
       try {
-        await supabase.from('profiles')
+        await getAdminClient().from('profiles')
           .update({ queries_used: userQueriesToday + 1 })
           .eq('id', user.id)
       } catch (profileErr) {

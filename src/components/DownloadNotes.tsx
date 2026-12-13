@@ -111,7 +111,7 @@ export default function DownloadNotes({
 
       <div className="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-[11px] font-mono text-slate-400">
         <span className="flex items-center gap-1.5">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block" /> Free Plan: 3 Lesson PDFs/mo · Unlimited in Premium Pro (₹149/mo)
+          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block" /> Free for all learners &mdash; print or export any lesson to PDF
         </span>
         <Link href="/pricing" className="text-blue-400 hover:text-blue-300 underline font-semibold flex items-center gap-1">
           <span>Compare All Tiers</span> &rarr;

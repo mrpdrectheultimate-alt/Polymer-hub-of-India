@@ -547,12 +547,17 @@ export default function ForumPage() {
     const userIds = Array.from(new Set(rawQuestions.map((q: { user_id: string }) => q.user_id)))
     const profileMap = new Map<string, { full_name: string | null; avatar_url: string | null }>()
     if (userIds.length > 0) {
-      const { data: profiles } = await supabase
-        .from('profiles')
-        .select('id, full_name, avatar_url')
-        .in('id', userIds)
-
-      profiles?.forEach(p => profileMap.set(p.id, { full_name: p.full_name, avatar_url: p.avatar_url }))
+      try {
+        const res = await fetch(`/api/public-profiles?ids=${encodeURIComponent(userIds.join(','))}`)
+        if (res.ok) {
+          const json = await res.json()
+          ;(json.profiles || []).forEach((p: { id: string; full_name: string | null; avatar_url: string | null }) =>
+            profileMap.set(p.id, { full_name: p.full_name, avatar_url: p.avatar_url })
+          )
+        }
+      } catch {
+        // fallback to Community Member
+      }
     }
 
     const formatted: Question[] = rawQuestions.map((q: {

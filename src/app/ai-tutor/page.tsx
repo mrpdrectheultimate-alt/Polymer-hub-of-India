@@ -322,13 +322,13 @@ export default function AITutorPage() {
       if (s) {
         const { data: profile } = await supabase
           .from('profiles')
-          .select('ai_queries_today, subscription_status')
+          .select('queries_used, subscription_status')
           .eq('id', s.user.id)
           .single()
         if (profile) {
           const isPremium = profile.subscription_status === 'premium' || profile.subscription_status === 'active'
           setQueryStatus({
-            used: profile.ai_queries_today ?? 0,
+            used: profile.queries_used ?? 0,
             limit: isPremium ? 9999 : 15,
             isPremium,
             isGuest: false,

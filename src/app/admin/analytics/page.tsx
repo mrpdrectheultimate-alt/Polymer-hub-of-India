@@ -128,113 +128,31 @@ export default function AdminAnalyticsPage() {
 
       setAuthorized(true)
 
-      // ── Overview stats ────────────────────────────────────────────────────
-      const [
-        { count: totalUsers },
-        { data: premiumProfiles },
-        { count: totalProgress },
-        { data: completedProgress },
-        { data: quizAttempts },
-        { data: allProfiles },
-        { count: totalBadges },
-        { count: totalGroups },
-      ] = await Promise.all([
-        supabase.from('profiles').select('*', { count: 'exact', head: true }),
-        supabase.from('profiles').select('id').eq('subscription_status', 'premium'),
-        supabase.from('user_progress').select('*', { count: 'exact', head: true }),
-        supabase.from('user_progress').select('quiz_score').eq('status', 'completed'),
-        supabase.from('quiz_attempts').select('score_percentage, passed'),
-        supabase.from('profiles').select('total_ai_queries, xp_points, current_streak'),
-        supabase.from('user_badges').select('*', { count: 'exact', head: true }),
-        supabase.from('study_groups').select('*', { count: 'exact', head: true }),
-      ])
-
-      const avgScore = completedProgress && completedProgress.length > 0
-        ? Math.round(completedProgress.filter(p => p.quiz_score !== null).reduce((a, b) => a + (b.quiz_score ?? 0), 0) / completedProgress.filter(p => p.quiz_score !== null).length)
-        : null
-
-      const totalAiQueries = allProfiles?.reduce((a, p) => a + (p.total_ai_queries ?? 0), 0) ?? 0
-      const totalXp = allProfiles?.reduce((a, p) => a + (p.xp_points ?? 0), 0) ?? 0
-      const totalStreak = allProfiles?.reduce((a, p) => a + (p.current_streak ?? 0), 0) ?? 0
-      const avgStreak = allProfiles && allProfiles.length > 0
-        ? Math.round((totalStreak / allProfiles.length) * 10) / 10
-        : 0
-      const premiumCount = premiumProfiles?.length ?? 0
-
-      setOverview({
-        total_users: totalUsers ?? 0,
-        premium_users: premiumCount,
-        total_lessons_read: totalProgress ?? 0,
-        total_quiz_attempts: quizAttempts?.length ?? 0,
-        avg_quiz_score: avgScore,
-        total_ai_queries: totalAiQueries,
-        revenue_estimate: premiumCount * 149,
-        total_xp: totalXp,
-        avg_streak: avgStreak,
-        total_badges: totalBadges ?? 0,
-        total_study_groups: totalGroups ?? 0,
-      })
-
-      // ── Lesson stats ──────────────────────────────────────────────────────
-      const { data: lessons } = await supabase
-        .from('lessons')
-        .select('id, title, subject_id, subjects(name, slug)')
-        .order('order_index')
-
-      const { data: allProgress } = await supabase
-        .from('user_progress')
-        .select('lesson_id, status, quiz_score, quiz_passed')
-
-      if (lessons && allProgress) {
-        const stats = lessons.map(lesson => {
-          const lessonProgress = allProgress.filter(p => p.lesson_id === lesson.id)
-          const reads = lessonProgress.length
-          const completions = lessonProgress.filter(p => p.status === 'completed').length
-          const scores = lessonProgress.filter(p => p.quiz_score !== null).map(p => p.quiz_score!)
-          const avgScore = scores.length > 0 ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : null
-
-          const subjects = lesson.subjects as unknown as { name: string; slug: string }
-
-          return {
-            lesson_id: lesson.id,
-            lesson_title: lesson.title,
-            subject_name: subjects?.name ?? '',
-            subject_slug: subjects?.slug ?? '',
-            reads,
-            completions,
-            avg_score: avgScore,
-            completion_rate: reads > 0 ? Math.round((completions / reads) * 100) : 0,
-          }
-        }).sort((a, b) => b.reads - a.reads)
-
-        setLessonStats(stats)
-
-        // Subject aggregation
-        const subjectMap: Record<string, SubjectStat> = {}
-        stats.forEach(s => {
-          if (!subjectMap[s.subject_slug]) {
-            subjectMap[s.subject_slug] = {
-              subject_name: s.subject_name,
-              subject_slug: s.subject_slug,
-              total_reads: 0,
-              total_completions: 0,
-              avg_score: null,
+      // ── Overview, lesson & recent user stats via service-role admin API ─────
+      const ovRes = await fetch('/api/admin/overview')
+      if (ovRes.ok) {
+        const ovData = await ovRes.json()
+        if (ovData.overview) setOverview(ovData.overview)
+        if (ovData.lessonStats) {
+          setLessonStats(ovData.lessonStats)
+          const subjectMap: Record<string, SubjectStat> = {}
+          ovData.lessonStats.forEach((s: LessonStat) => {
+            if (!subjectMap[s.subject_slug]) {
+              subjectMap[s.subject_slug] = {
+                subject_name: s.subject_name,
+                subject_slug: s.subject_slug,
+                total_reads: 0,
+                total_completions: 0,
+                avg_score: null,
+              }
             }
-          }
-          subjectMap[s.subject_slug].total_reads += s.reads
-          subjectMap[s.subject_slug].total_completions += s.completions
-        })
-        setSubjectStats(Object.values(subjectMap).sort((a, b) => b.total_reads - a.total_reads))
+            subjectMap[s.subject_slug].total_reads += s.reads
+            subjectMap[s.subject_slug].total_completions += s.completions
+          })
+          setSubjectStats(Object.values(subjectMap).sort((a, b) => b.total_reads - a.total_reads))
+        }
+        setRecentUsers(ovData.recentUsers ?? [])
       }
-
-      // ── Recent users ──────────────────────────────────────────────────────
-      const { data: users } = await supabase
-        .from('profiles')
-        .select('id, full_name, college_name, subscription_status, created_at, ai_queries_today')
-        .order('created_at', { ascending: false })
-        .limit(20)
-
-      setRecentUsers(users ?? [])
       setLoading(false)
     }
     load()

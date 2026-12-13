@@ -222,82 +222,33 @@ export default function QuizPage({ params }: { params?: Promise<{ lessonSlug: st
     const { data: { session } } = await supabase.auth.getSession()
     if (!session) return
 
-    // Calculate score
-    let correct = 0
-    const wrongQuestions: string[] = []
-    questions.forEach(q => {
-      if (selectedAnswers[q.id] === q.correct_index) {
-        correct++
-      } else {
-        wrongQuestions.push(q.id)
-      }
-    })
-
-    const scorePct = Math.round((correct / questions.length) * 100)
-    const didPass = scorePct >= quiz.passing_score
     const timeTaken = Math.round((Date.now() - startTime) / 1000)
 
-    setScore(correct)
-    setPassed(didPass)
-    setSubmitted(true)
-
-    // Save attempt to DB
-    await supabase.from('quiz_attempts').insert({
-      user_id: session.user.id,
-      quiz_id: quiz.id,
-      lesson_id: lesson.id,
-      score_percentage: scorePct,
-      passed: didPass,
-      answers_given: selectedAnswers,
-      wrong_questions: wrongQuestions,
-      time_taken_secs: timeTaken,
-    })
-
-    if (didPass) {
-      try {
-        await fetch('/api/xp/award', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            action: correct === questions.length ? 'quiz_perfect' : 'quiz_pass',
-            reference: lessonSlug,
-            quizScore: scorePct
-          })
-        })
-      } catch (err) {
-        console.error('Failed to award quiz XP:', err)
-      }
-    }
-
-    // Update user_progress
-    const { data: existing } = await supabase
-      .from('user_progress')
-      .select('id, quiz_attempts')
-      .eq('user_id', session.user.id)
-      .eq('lesson_id', lesson.id)
-      .single()
-
-    if (existing) {
-      await supabase.from('user_progress').update({
-        status: didPass ? 'completed' : 'reading',
-        quiz_score: scorePct,
-        quiz_attempts: (existing.quiz_attempts ?? 0) + 1,
-        quiz_passed: didPass,
-        completed_at: didPass ? new Date().toISOString() : null,
-        last_active_at: new Date().toISOString(),
-      }).eq('id', existing.id)
-    } else {
-      await supabase.from('user_progress').insert({
-        user_id: session.user.id,
-        lesson_id: lesson.id,
-        status: didPass ? 'completed' : 'reading',
-        quiz_score: scorePct,
-        quiz_attempts: 1,
-        quiz_passed: didPass,
-        completed_at: didPass ? new Date().toISOString() : null,
-        started_at: new Date().toISOString(),
-        last_active_at: new Date().toISOString(),
+    try {
+      const res = await fetch('/api/quiz/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          quizId: quiz.id,
+          lessonId: lesson.id,
+          answers: selectedAnswers,
+          timeTakenSecs: timeTaken,
+        }),
       })
+
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}))
+        setError(errData.error || 'Failed to submit quiz. Please try again.')
+        return
+      }
+
+      const result = await res.json()
+      setScore(typeof result.correctCount === 'number' ? result.correctCount : 0)
+      setPassed(Boolean(result.passed))
+      setSubmitted(true)
+    } catch (err) {
+      console.error('Quiz submit request failed:', err)
+      setError('Network error submitting quiz. Please try again.')
     }
   }
 

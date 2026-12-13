@@ -66,7 +66,7 @@ const getCachedLesson = unstable_cache(
     return data
   },
   ['lesson-detail-by-slug'],
-  { revalidate: 3600 }
+  { revalidate: 60 }
 )
 
 const getCachedSubjectLessons = unstable_cache(
@@ -80,7 +80,7 @@ const getCachedSubjectLessons = unstable_cache(
     return data ?? []
   },
   ['subject-lessons-rail'],
-  { revalidate: 3600 }
+  { revalidate: 60 }
 )
 
 const getCachedLessonHasActiveQuiz = unstable_cache(
@@ -165,7 +165,7 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
     }
   }
 
-  const isContentLocked = lesson.is_premium && !isPremium && !session
+  const isContentLocked = lesson.is_premium && !isPremium
 
   // Adjacent lessons & active quiz availability (cached)
   const [allLessons, hasActiveQuiz] = await Promise.all([
@@ -253,7 +253,7 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
                   ~35 min technical deep-dive
                 </span>
                 <span>·</span>
-                <span>Standard Indian Curricula (CIPET / Anna Univ / ICT)</span>
+                <span>Based on standard polymer engineering syllabi</span>
               </div>
             </header>
 
@@ -269,7 +269,7 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
               </div>
 
               <p className="text-xs sm:text-sm text-slate-700 font-sans leading-relaxed">
-                Applied directly across petrochemical refining, compounding plants, mold-flow simulations, and automotive part manufacturing (e.g., Reliance Industries, Supreme Petrochem, IOCL, CIPET testing protocols).
+                Applied across petrochemical refining, compounding plants, mold-flow simulations, and automotive part manufacturing using standard ASTM/ISO testing protocols.
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
@@ -292,31 +292,54 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
               </div>
             </div>
 
-            {/* ── PREMIUM LOCK BANNER (If unauthenticated on locked lesson) ── */}
+            {/* ── PREMIUM LOCK BANNER (If free/guest user opens a Premium lesson) ── */}
             {isContentLocked && (
               <div className="border border-amber-200 bg-amber-50/70 rounded-3xl p-8 text-center space-y-4 shadow-sm">
                 <div className="w-12 h-12 rounded-2xl bg-amber-100 border border-amber-300 text-amber-800 mx-auto flex items-center justify-center">
                   <Lock className="w-6 h-6" />
                 </div>
                 <div>
-                  <h3 className="font-display text-xl font-bold text-slate-900">Full Lesson Access</h3>
+                  <h3 className="font-display text-xl font-bold text-slate-900">
+                    {session ? 'Premium Lesson Locked' : 'Full Lesson Access'}
+                  </h3>
                   <p className="text-xs text-slate-600 mt-1 max-w-md mx-auto leading-relaxed">
-                    Sign in to access complete lesson text, formulas, and curriculum progress tracking across all 216 lessons.
+                    {session
+                      ? 'This lesson is part of the 25 Premium modules. Unlock all 216 lessons, unlimited AI Tutor queries (fair use), and all 12 virtual testing benches with a ₹149 / 30-day pass.'
+                      : 'Sign in or upgrade to access complete lesson text, formulas, and curriculum progress tracking across all 216 lessons.'}
                   </p>
                 </div>
-                <div className="flex justify-center gap-3 pt-2">
-                  <Link
-                    href="/login"
-                    className="px-5 py-2.5 bg-[#2563EB] hover:bg-blue-700 text-white font-mono text-xs font-bold rounded-xl transition-colors shadow-xs"
-                  >
-                    Sign In Free →
-                  </Link>
-                  <Link
-                    href="/pricing"
-                    className="px-5 py-2.5 bg-white border border-slate-300 text-slate-700 font-mono text-xs font-bold rounded-xl hover:bg-slate-50 transition-colors"
-                  >
-                    View Pro Features
-                  </Link>
+                <div className="flex justify-center gap-3 pt-2 flex-wrap">
+                  {session ? (
+                    <>
+                      <Link
+                        href="/pricing"
+                        className="px-5 py-2.5 bg-[#2563EB] hover:bg-blue-700 text-white font-mono text-xs font-bold rounded-xl transition-colors shadow-xs"
+                      >
+                        Upgrade to Premium (₹149 · 30 days) →
+                      </Link>
+                      <Link
+                        href="/subjects"
+                        className="px-5 py-2.5 bg-white border border-slate-300 text-slate-700 font-mono text-xs font-bold rounded-xl hover:bg-slate-50 transition-colors"
+                      >
+                        Browse Free Lessons
+                      </Link>
+                    </>
+                  ) : (
+                    <>
+                      <Link
+                        href="/login"
+                        className="px-5 py-2.5 bg-[#2563EB] hover:bg-blue-700 text-white font-mono text-xs font-bold rounded-xl transition-colors shadow-xs"
+                      >
+                        Sign In Free →
+                      </Link>
+                      <Link
+                        href="/pricing"
+                        className="px-5 py-2.5 bg-white border border-slate-300 text-slate-700 font-mono text-xs font-bold rounded-xl hover:bg-slate-50 transition-colors"
+                      >
+                        View Pro Features
+                      </Link>
+                    </>
+                  )}
                 </div>
               </div>
             )}

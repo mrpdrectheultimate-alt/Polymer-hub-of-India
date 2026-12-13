@@ -1,17 +1,22 @@
 // src/app/api/leaderboard/route.ts
-import { createClient } from '@/lib/supabase/server'
+import { getAdminClient } from '@/lib/supabase/admin'
 import { NextRequest, NextResponse } from 'next/server'
+
+function toDisplayName(fullName?: string | null): string {
+  const first = typeof fullName === 'string' ? fullName.trim().split(/\s+/)[0] : ''
+  return first || 'Learner'
+}
 
 export async function GET(req: NextRequest) {
   try {
-    const supabase = createClient()
+    const supabase = getAdminClient()
     const { searchParams } = new URL(req.url)
-    const scope = searchParams.get('scope') || 'global' // global, subject, college
+    const scope = searchParams.get('scope') || 'global' // global, subject, college, colleges
     const period = searchParams.get('period') || 'all' // weekly, monthly, all
     const subjectId = searchParams.get('subjectId')
     const college = searchParams.get('college')
 
-    // 1. Get base profiles (only those with some XP or active)
+    // 1. Institutional aggregate stats (college averages only; zero individual student PII)
     if (scope === 'colleges') {
       const { data: profiles, error: profError } = await supabase
         .from('profiles')
@@ -52,7 +57,7 @@ export async function GET(req: NextRequest) {
 
     let profileQuery = supabase
       .from('profiles')
-      .select('id, full_name, avatar_url, college_name, xp_points, current_streak, total_lessons_completed, total_quizzes_passed')
+      .select('id, full_name, avatar_url, xp_points, current_streak, total_lessons_completed, total_quizzes_passed')
       .order('xp_points', { ascending: false })
 
     if (scope === 'college' && college) {
@@ -62,7 +67,17 @@ export async function GET(req: NextRequest) {
     const { data: profiles, error: profError } = await profileQuery
     if (profError) throw profError
 
-    let filteredProfiles = profiles || []
+    // Mask individual entries to first-name display_name only; omit individual college_name
+    let filteredProfiles = (profiles || []).map(p => ({
+      id: p.id,
+      full_name: toDisplayName(p.full_name),
+      avatar_url: p.avatar_url ?? null,
+      college_name: null,
+      xp_points: p.xp_points ?? 0,
+      current_streak: p.current_streak ?? 0,
+      total_lessons_completed: p.total_lessons_completed ?? 0,
+      total_quizzes_passed: p.total_quizzes_passed ?? 0,
+    }))
 
     // 2. Filter by subject completion if scope is subject
     if (scope === 'subject' && subjectId) {

@@ -13,7 +13,6 @@ import {
   Activity,
   Building2
 } from 'lucide-react'
-import { CommercialGradeComparator } from '@/components/CommercialGradeComparator'
 import Footer from '@/components/Footer'
 
 // ==================== TYPES & DATA ====================
@@ -55,7 +54,6 @@ interface PolymerData {
     flammability: string
     chemical: string
     applications: string
-    india: string
   }
 }
 
@@ -92,8 +90,7 @@ const ALL_BASE_POLYMERS: PolymerData[] = [
       water: '<0.02%',
       flammability: 'UL94 HB',
       chemical: 'Excellent to acids/alkalis; susceptible to aromatic solvents',
-      applications: 'Automotive trim, woven sacks, food containers, battery cases',
-      india: 'Reliance (Repol), IOCL (Propel), GAIL, Haldia Petrochem'
+      applications: 'Automotive trim, woven sacks, food containers, battery cases'
     }
   },
   {
@@ -128,8 +125,7 @@ const ALL_BASE_POLYMERS: PolymerData[] = [
       water: '<0.01%',
       flammability: 'UL94 HB',
       chemical: 'Outstanding resistance to aqueous acids, bases, salts',
-      applications: 'PE100 pressure pipes, blow-molded jerrycans, geomembranes',
-      india: 'Reliance (Relene), IOCL (Propel), GAIL, OPaL'
+      applications: 'PE100 pressure pipes, blow-molded jerrycans, geomembranes'
     }
   },
   {
@@ -164,8 +160,7 @@ const ALL_BASE_POLYMERS: PolymerData[] = [
       water: '<0.01%',
       flammability: 'UL94 HB',
       chemical: 'High chemical inertness',
-      applications: 'Heavy duty shrink film, squeeze tubes, cable jacketing',
-      india: 'Reliance (Relene LD), OPaL, Haldia'
+      applications: 'Heavy duty shrink film, squeeze tubes, cable jacketing'
     }
   },
   {
@@ -200,8 +195,7 @@ const ALL_BASE_POLYMERS: PolymerData[] = [
       water: '0.04%',
       flammability: 'UL94 V-0 (Self-extinguishing)',
       chemical: 'Excellent mineral acid/alkali resistance',
-      applications: 'Rigid water pipes, window profiles, conduit channels',
-      india: 'Finolex Industries, Chemplast Sanmar, DCW'
+      applications: 'Rigid water pipes, window profiles, conduit channels'
     }
   },
   {
@@ -236,8 +230,7 @@ const ALL_BASE_POLYMERS: PolymerData[] = [
       water: '0.25%',
       flammability: 'UL94 HB / V-0 grades',
       chemical: 'Resistant to dilute acids; attacked by ketones',
-      applications: 'Automotive grilles, consumer electronics, power tool bodies',
-      india: 'INEOS Styrolution India, Bhansali Engineering Polymers'
+      applications: 'Automotive grilles, consumer electronics, power tool bodies'
     }
   },
   {
@@ -272,8 +265,7 @@ const ALL_BASE_POLYMERS: PolymerData[] = [
       water: '0.15%',
       flammability: 'UL94 V-2 to V-0',
       chemical: 'Good to aliphatic hydrocarbons; attacked by amines',
-      applications: 'Safety goggles, bulletproof glazing, headlamp lenses',
-      india: 'Covestro India, SABIC Innovative Plastics'
+      applications: 'Safety goggles, bulletproof glazing, headlamp lenses'
     }
   },
   {
@@ -308,8 +300,7 @@ const ALL_BASE_POLYMERS: PolymerData[] = [
       water: '2.5% (equilibrium at 50% RH)',
       flammability: 'UL94 V-2',
       chemical: 'Exceptional oil/grease/fuel resistance',
-      applications: 'Under-the-hood automotive manifolds, gears, cable ties',
-      india: 'DuPont / Celanese India, BASF India, SRF Limited'
+      applications: 'Under-the-hood automotive manifolds, gears, cable ties'
     }
   },
   {
@@ -344,8 +335,7 @@ const ALL_BASE_POLYMERS: PolymerData[] = [
       water: '0.20%',
       flammability: 'UL94 HB',
       chemical: 'Outstanding fatigue and solvent resistance; low friction',
-      applications: 'Precision gears, conveyor chains, fuel sender units',
-      india: 'Celanese India (Hostaform), Polyplastics India'
+      applications: 'Precision gears, conveyor chains, fuel sender units'
     }
   },
   {
@@ -380,8 +370,7 @@ const ALL_BASE_POLYMERS: PolymerData[] = [
       water: '0.10%',
       flammability: 'UL94 HB',
       chemical: 'Excellent gas barrier (O2, CO2); good acid resistance',
-      applications: 'Carbonated beverage bottles, thermoformed trays, strapping',
-      india: 'Reliance Industries (Relpet), Indorama Ventures, JBF'
+      applications: 'Carbonated beverage bottles, thermoformed trays, strapping'
     }
   },
   {
@@ -416,8 +405,7 @@ const ALL_BASE_POLYMERS: PolymerData[] = [
       water: '0.10%',
       flammability: 'UL94 V-0 (Low smoke/toxicity)',
       chemical: 'Insoluble in all common solvents except conc. H2SO4',
-      applications: 'Spine implants, aerospace thrust washers, semiconductor rings',
-      india: 'Victrex India, Evonik Specialty Polymers'
+      applications: 'Spine implants, aerospace thrust washers, semiconductor rings'
     }
   },
   {
@@ -452,8 +440,7 @@ const ALL_BASE_POLYMERS: PolymerData[] = [
       water: '<0.01%',
       flammability: 'UL94 V-0 (LOI >95%)',
       chemical: 'Universal chemical inertness; lowest coefficient of friction',
-      applications: 'Corrosive chemical valve seals, non-stick cookware coatings',
-      india: 'Gujarat Fluorochemicals (GFL - Inoflon)'
+      applications: 'Corrosive chemical valve seals, non-stick cookware coatings'
     }
   },
   {
@@ -488,8 +475,7 @@ const ALL_BASE_POLYMERS: PolymerData[] = [
       water: '0.35%',
       flammability: 'UL94 HB',
       chemical: 'Compostable under industrial conditions (EN 13432)',
-      applications: '3D printing filament, bio-based food takeaway packaging',
-      india: 'NatureWorks (Ingeo supply), TotalEnergies Corbion'
+      applications: '3D printing filament, bio-based food takeaway packaging'
     }
   }
 ]
@@ -589,7 +575,7 @@ export default function ComparatorPage() {
             >
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#10B981]/20 border border-[#10B981]/40 text-[#6EE7B7] text-xs font-mono font-bold tracking-wider uppercase shadow-sm">
                 <Scale className="h-3.5 w-3.5" />
-                Ashby Selection Engine &middot; CAMPUS Standards
+                Ashby Selection Engine &middot; Indicative Property Ranges
               </div>
 
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white leading-[1.15] pb-1 tracking-tight">
@@ -949,13 +935,13 @@ export default function ComparatorPage() {
             </section>
 
             {/* ============================================================ */}
-            {/* STEP 4: CAMPUS MULTIPOINT CURVES (Viscosity & Stress-Strain) */}
+            {/* STEP 4: INDICATIVE MULTIPOINT CURVES (Viscosity & Stress-Strain) */}
             {/* ============================================================ */}
             <section className="bg-white rounded-3xl border border-[#E2E8F0] shadow-sm p-6 sm:p-8 space-y-6">
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
                 <div>
                   <span className="text-xs font-mono font-bold text-[#10B981] uppercase tracking-wider">
-                    Step 4: CAMPUS Multipoint Rheology
+                    Step 4: Indicative Multipoint Rheology
                   </span>
                   <h3 className="text-xl sm:text-2xl font-black text-[#111827]">
                     Multipoint Dynamic Flow &amp; Tensile Stress-Strain Curves
@@ -1138,12 +1124,6 @@ export default function ComparatorPage() {
                       <td className="p-3 font-bold text-slate-700">Chemical Resistance Summary</td>
                       {selectedPolymers.map(p => (
                         <td key={p.id} className="p-3 text-slate-700">{p.properties.chemical}</td>
-                      ))}
-                    </tr>
-                    <tr>
-                      <td className="p-3 font-bold text-slate-700">Indian Industrial Producers</td>
-                      {selectedPolymers.map(p => (
-                        <td key={p.id} className="p-3 text-slate-700">{p.properties.india}</td>
                       ))}
                     </tr>
                   </tbody>

@@ -141,7 +141,7 @@ export default function LandingFooter() {
               Terms, Policies &amp; Governance
             </h4>
             <p className="text-[11px] text-slate-500 font-sans leading-relaxed">
-              All policies apply equally to our landing page, early-bird waitlist program, and full platform modules.
+              All policies apply equally to our landing page, priority waitlist program, and full platform modules.
             </p>
             <ul className="space-y-2 text-xs font-mono">
               <li>

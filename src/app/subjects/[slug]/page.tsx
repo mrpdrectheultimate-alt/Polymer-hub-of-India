@@ -30,8 +30,8 @@ interface DomainConfig {
   label: string
   tag: string
   image: string
-  quote: string
-  quoteAuthor: string
+  quote?: string
+  quoteAuthor?: string
   prerequisites: string[]
   learningOutcomes: string[]
   aiPrompts: string[]
@@ -45,8 +45,6 @@ const DOMAIN_DATA: Record<string, DomainConfig> = {
     label: 'Chemistry & Science',
     tag: 'Foundation',
     image: 'https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=1200&q=80',
-    quote: 'Understanding the macromolecule is understanding the material. Everything else is engineering from that physical foundation.',
-    quoteAuthor: 'Hermann Staudinger · Nobel Laureate in Chemistry',
     prerequisites: ['Basic Organic Chemistry (Functional groups)', 'Chemical Thermodynamics (Enthalpy & Entropy)', 'Introductory Reaction Kinetics'],
     learningOutcomes: [
       'Master molecular weight averages (Mn, Mw, Mz) and dispersity (PDI)',
@@ -67,8 +65,6 @@ const DOMAIN_DATA: Record<string, DomainConfig> = {
     label: 'Processing & Manufacturing',
     tag: 'Manufacturing',
     image: 'https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=1200&q=80',
-    quote: 'Every finished plastic product is the result of thousands of micro-decisions across temperature, pressure, and flow kinetics.',
-    quoteAuthor: 'Modern Plastics Processing & Rheology',
     prerequisites: ['Fluid Dynamics Basics', 'Polymer Melt Rheology', 'Industrial Heat Transfer'],
     learningOutcomes: [
       'Calculate clamping tonnage, screw recovery rates, and plasticizing capacity',
@@ -89,8 +85,6 @@ const DOMAIN_DATA: Record<string, DomainConfig> = {
     label: 'Processing & Manufacturing',
     tag: 'Engineering',
     image: 'https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?w=1200&q=80',
-    quote: 'The injection mould is where polymer physics meets precision mechanical tooling. Perfecting the steel geometry saves millions in production.',
-    quoteAuthor: 'Tool & Die Engineering Handbook',
     prerequisites: ['Engineering Graphics / CAD (SolidWorks/NX)', 'Material Shrinkage Mechanics', 'Machining & EDM Standards'],
     learningOutcomes: [
       'Design balanced two-plate and three-plate runner feed systems',
@@ -111,8 +105,6 @@ const DOMAIN_DATA: Record<string, DomainConfig> = {
     label: 'Testing & QA/QC',
     tag: 'QA / QC',
     image: 'https://images.unsplash.com/photo-1614935151651-0bea6508db6b?w=1200&q=80',
-    quote: 'A number on a technical datasheet is only as trustworthy as the ASTM/ISO standardized test that produced it.',
-    quoteAuthor: 'ASTM International Standards Committee',
     prerequisites: ['Strength of Materials', 'Quality Control & Metrology', 'Basic Statistics (Standard Deviation)'],
     learningOutcomes: [
       'Perform tensile, flexural, and Izod/Charpy impact tests (ASTM D638, D790, D256)',
@@ -133,8 +125,6 @@ const DOMAIN_DATA: Record<string, DomainConfig> = {
     label: 'Processing & Manufacturing',
     tag: 'Elastomers',
     image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1200&q=80',
-    quote: 'Vulcanization turned an unusable raw sap into the crosslinked elastomeric material that put the world on wheels.',
-    quoteAuthor: 'Charles Goodyear · Pioneer of Elastomer Science',
     prerequisites: ['Organic Chemistry of Diene Polymers', 'Viscoelasticity Basics', 'Compounding Ingredients'],
     learningOutcomes: [
       'Master sulfur and peroxide vulcanization crosslinking kinetics',
@@ -155,8 +145,6 @@ const DOMAIN_DATA: Record<string, DomainConfig> = {
     label: 'Circular Economy',
     tag: 'Recycling',
     image: 'https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?w=1200&q=80',
-    quote: 'The plastics engineer who understands post-consumer polymer separation at the molecular level possesses the most valuable skill in the circular economy.',
-    quoteAuthor: 'Plastics Circularity & Sustainability Institute',
     prerequisites: ['Polymer Compatibility & Miscibility', 'Solid Waste Management Basics', 'Extrusion Compounding'],
     learningOutcomes: [
       'Implement NIR optical sorting and sink-float density separation techniques',
@@ -177,8 +165,6 @@ const DOMAIN_DATA: Record<string, DomainConfig> = {
     label: 'Circular Economy',
     tag: 'Bioplastics',
     image: 'https://images.unsplash.com/photo-1569427830807-c1429cbabed9?w=1200&q=80',
-    quote: 'Bio-based does not automatically mean biodegradable. True sustainability requires rigorous life-cycle analysis from feedstock to soil.',
-    quoteAuthor: 'Bio-based Polymers & Environmental Engineering',
     prerequisites: ['Polymer Synthesis', 'Biodegradation Standards (ISO 17088)', 'Agricultural Biomass Chemistry'],
     learningOutcomes: [
       'Synthesize Polylactic Acid (PLA), Polyhydroxyalkanoates (PHA), and bio-PET',
@@ -199,8 +185,6 @@ const DOMAIN_DATA: Record<string, DomainConfig> = {
     label: 'Advanced Materials',
     tag: 'Composites',
     image: 'https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=1200&q=80',
-    quote: 'Fiber-reinforced composites deliver higher specific strength than aerospace alloys at one-fifth the density. That is pure engineering design.',
-    quoteAuthor: 'Advanced Composite Materials Handbook',
     prerequisites: ['Anisotropic Mechanics', 'Thermoset Resin Systems', 'Fiber-Matrix Interfacial Chemistry'],
     learningOutcomes: [
       'Calculate laminate stiffness using Classical Lamination Theory (CLT)',
@@ -225,8 +209,6 @@ const DEFAULT_CONFIG: DomainConfig = {
   label: 'Polymer Engineering',
   tag: 'Curriculum',
   image: 'https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=1200&q=80',
-  quote: 'The fundamental physical laws of polymer science and processing technology empower modern industrial manufacturing.',
-  quoteAuthor: 'PolymerHub Curriculum Notes',
   prerequisites: ['Undergraduate Science / Chemistry Foundation', 'Engineering Mathematics Basics'],
   learningOutcomes: [
     'Gain comprehensive mastery over polymer molecular structures and synthesis',
@@ -413,7 +395,7 @@ export default async function SubjectDetailPage({
                 </span>
                 {freeLessons > 0 && (
                   <span className="px-3 py-1 rounded-full bg-[#10B981]/20 text-[#6EE7B7] text-xs font-mono font-bold uppercase border border-[#10B981]/40">
-                    {freeLessons} Open Access Lessons
+                    {freeLessons} Free Lessons
                   </span>
                 )}
               </div>
@@ -426,15 +408,19 @@ export default async function SubjectDetailPage({
                 {subject.description}
               </p>
 
-              {/* Authoritative Quote */}
-              <div className="p-4 rounded-2xl bg-white/5 border border-white/10 max-w-2xl space-y-1.5">
-                <p className="text-xs sm:text-sm italic text-amber-300 font-serif leading-relaxed">
-                  &ldquo;{domain.quote}&rdquo;
-                </p>
-                <p className="text-[10px] font-mono text-slate-400 uppercase tracking-widest text-right">
-                  — {domain.quoteAuthor}
-                </p>
-              </div>
+              {/* Curriculum Focus Quote (only shown when explicitly provided) */}
+              {domain.quote && (
+                <div className="p-4 rounded-2xl bg-white/5 border border-white/10 max-w-2xl space-y-1.5">
+                  <p className="text-xs sm:text-sm italic text-amber-300 font-serif leading-relaxed">
+                    &ldquo;{domain.quote}&rdquo;
+                  </p>
+                  {domain.quoteAuthor && (
+                    <p className="text-[10px] font-mono text-slate-400 uppercase tracking-widest text-right">
+                      — {domain.quoteAuthor}
+                    </p>
+                  )}
+                </div>
+              )}
             </div>
 
             {/* Right 5 Cols: Interactive Progress Card */}
@@ -606,7 +592,7 @@ export default async function SubjectDetailPage({
 
           <div className="flex items-center gap-2 text-xs font-mono">
             <span className="px-3 py-1 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold">
-              ✓ {freeLessons} Free Open Access
+              ✓ {freeLessons} Free
             </span>
             <span className="px-3 py-1 rounded-xl bg-purple-50 text-purple-800 border border-purple-200 font-bold">
               ★ {totalLessons - freeLessons} Premium Advanced
@@ -749,7 +735,7 @@ export default async function SubjectDetailPage({
                   Unlock All {totalLessons} Lessons in {subject.name}
                 </h2>
                 <p className="text-xs sm:text-sm text-slate-300 font-light">
-                  Includes full downloadable lecture notes, formula sheets, unlimited AI queries, and GATE mock test series.
+                  Includes all advanced subject lessons, 8 engineering calculators, 12 virtual ASTM benches, and unlimited AI queries.
                 </p>
               </div>
 
@@ -758,7 +744,7 @@ export default async function SubjectDetailPage({
                   href="/pricing"
                   className="px-6 py-3 rounded-xl font-mono font-bold text-xs uppercase bg-white text-slate-950 hover:bg-slate-100 transition-colors shadow-lg"
                 >
-                  Start Free Trial &rarr;
+                  Get Premium (₹149, 30 days) &rarr;
                 </Link>
               </div>
             </div>

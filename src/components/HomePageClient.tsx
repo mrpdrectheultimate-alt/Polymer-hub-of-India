@@ -65,7 +65,7 @@ const ALL_SUBJECTS = [
 const BASE_STATS = [
   { value: String(PLATFORM_COUNTS.lessons), label: 'Lessons', icon: <BookOpen className="h-5 w-5" /> },
   { value: String(PLATFORM_COUNTS.subjects), label: 'Subjects', icon: <GraduationCap className="h-5 w-5" /> },
-  { value: `${PLATFORM_COUNTS.videos}+`, label: 'Videos', icon: <Play className="h-5 w-5" /> },
+  { value: String(PLATFORM_COUNTS.videos), label: 'Videos', icon: <Play className="h-5 w-5" /> },
 ]
 
 const ECOSYSTEM_STEPS = [
@@ -141,9 +141,9 @@ const HOMEPAGE_3D_SAMPLES = [
 
 const TOOLS = [
   { name: 'Defect Troubleshooter', icon: '🔧', description: 'Diagnose sink marks, warpage, flash, and voids with root causes from Rosato', href: '/troubleshooter' },
-  { name: 'Polymer Comparator', icon: '⚖️', description: 'Compare 35+ polymer systems and 1,000+ TDS grades side-by-side', href: '/comparator' },
+  { name: 'Polymer Comparator', icon: '⚖️', description: 'Compare 50 polymer specs side-by-side across key properties', href: '/comparator' },
   { name: 'Industrial Calculators', icon: '🧮', description: '8 engineering tools for clamping tonnage, cooling cycle time, and shrinkage', href: '/calculators' },
-  { name: 'Material Database & 3D Lab', icon: '📊', description: '35+ base polymers with complete ASTM properties and 100+ 3D models', href: '/materials' },
+  { name: 'Material Database & 3D Lab', icon: '📊', description: '50 polymers with typical ASTM properties and 3D molecular models', href: '/materials' },
 ]
 
 const INDUSTRIES = [
@@ -660,7 +660,7 @@ export default function HomePageClient({ realSignupCount }: { realSignupCount: n
               </h2>
               <p className="text-white/85 text-xs sm:text-sm mt-2 max-w-xl font-light leading-relaxed">
                 Ask technical questions and get answers grounded in PolymerHub&apos;s 216 curriculum lessons &mdash; 
-                calibrated for exams and shop-floor diagnostics.
+                structured for exams and shop-floor diagnostics.
               </p>
               
               <div className="mt-6 bg-white/10 backdrop-blur-md rounded-2xl border border-white/20 p-4 max-w-xl shadow-xl">

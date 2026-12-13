@@ -13,7 +13,7 @@ export default function FinalCTA({ realSignupCount }: { realSignupCount?: number
         
         {/* Top Priority Badge */}
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-mono font-bold uppercase tracking-wider shadow-xs">
-          <Sparkles className="w-3.5 h-3.5 text-blue-600" /> Early-Bird Launch Access &middot; Zero Cost Core
+          <Sparkles className="w-3.5 h-3.5 text-blue-600" /> Priority Launch Access &middot; Zero Cost Core
         </div>
 
         {/* Master Heading */}
@@ -23,7 +23,7 @@ export default function FinalCTA({ realSignupCount }: { realSignupCount?: number
 
         {/* Subtitle */}
         <p className="text-slate-600 text-base sm:text-lg max-w-2xl mx-auto font-sans leading-relaxed">
-          Join students, GATE XE5 (Polymer Science and Engineering) aspirants, and shop-floor engineers across India. Secure your early-bird position, get instant community access, and unlock day-one platform privileges.
+          Join students, GATE XE5 (Polymer Science and Engineering) aspirants, and shop-floor engineers across India. Reserve your priority waitlist spot, get instant community access, and follow upcoming syllabus releases.
         </p>
 
         {/* Integrated Centered Waitlist Form Container */}

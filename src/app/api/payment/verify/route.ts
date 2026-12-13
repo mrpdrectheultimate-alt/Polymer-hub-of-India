@@ -71,6 +71,13 @@ export async function POST(req: NextRequest) {
 
     const adminSupabase = getAdminClient()
 
+    // Idempotency guard: prevent double extension if webhook or a prior verify call already applied this payment
+    const { data: existingPayment } = await adminSupabase
+      .from('payment_history')
+      .select('status')
+      .eq('razorpay_payment_id', razorpay_payment_id)
+      .maybeSingle()
+
     // Fetch current user's profile to preserve unexpired subscription days
     const { data: currentProfile } = await adminSupabase
       .from('profiles')
@@ -78,17 +85,27 @@ export async function POST(req: NextRequest) {
       .eq('id', user.id)
       .single()
 
+    if (
+      existingPayment?.status === 'success' &&
+      currentProfile?.subscription_status === 'premium' &&
+      currentProfile?.subscription_end_date
+    ) {
+      return NextResponse.json({
+        success: true,
+        already_processed: true,
+        message: 'Payment already verified and active',
+        plan: planCode,
+        subscription_end_date: currentProfile.subscription_end_date,
+      })
+    }
+
     const now = new Date()
     const baseDate = (currentProfile?.subscription_status === 'premium' && currentProfile?.subscription_end_date && new Date(currentProfile.subscription_end_date) > now)
       ? new Date(currentProfile.subscription_end_date)
       : now
 
-    const subscriptionEnd = new Date(baseDate)
-    if (isAnnualPlan) {
-      subscriptionEnd.setFullYear(subscriptionEnd.getFullYear() + 1)
-    } else {
-      subscriptionEnd.setMonth(subscriptionEnd.getMonth() + 1)
-    }
+    const durationDays = isAnnualPlan ? 365 : 30
+    const subscriptionEnd = new Date(baseDate.getTime() + durationDays * 24 * 60 * 60 * 1000)
 
     // Upgrade user to premium via elevated admin client (protected from client manipulation)
     const { error: updateError } = await adminSupabase

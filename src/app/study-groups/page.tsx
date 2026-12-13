@@ -165,26 +165,10 @@ export default function StudyGroupsPage() {
   const fetchGroupMembers = async (groupId: string) => {
     setMembersLoading(true)
     try {
-      const { data: memberLinks, error } = await supabase
-        .from('study_group_members')
-        .select('user_id')
-        .eq('group_id', groupId)
-
-      if (error) throw error
-
-      if (memberLinks && memberLinks.length > 0) {
-        const userIds = memberLinks.map(m => m.user_id)
-        const { data: profiles, error: profilesError } = await supabase
-          .from('profiles')
-          .select('id, full_name, avatar_url, college_name, xp_points')
-          .in('id', userIds)
-          .order('xp_points', { ascending: false })
-
-        if (profilesError) throw profilesError
-        setGroupMembers(profiles || [])
-      } else {
-        setGroupMembers([])
-      }
+      const res = await fetch(`/api/public-profiles?groupId=${encodeURIComponent(groupId)}`)
+      if (!res.ok) throw new Error('Failed to load group members')
+      const json = await res.json()
+      setGroupMembers(json.members || [])
     } catch (err) {
       console.error('Failed to load group members:', err)
     } finally {

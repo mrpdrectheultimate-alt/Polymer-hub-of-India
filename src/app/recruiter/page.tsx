@@ -248,40 +248,6 @@ export default function RecruiterPage() {
     }
   }
 
-  // Enable Demo recruiter status
-  const handleEnableDemoMode = async () => {
-    setLoading(true)
-    try {
-      const { data: { session } } = await supabase.auth.getSession()
-      if (!session) {
-        alert('Please log in first!')
-        setLoading(false)
-        return
-      }
-
-      await supabase
-        .from('profiles')
-        .update({
-          is_recruiter: true,
-          recruiter_company: 'Reliance Industries'
-        })
-        .eq('id', session.user.id)
-
-      window.location.reload()
-    } catch {
-      alert('Failed to enable recruiter demo mode')
-      setLoading(false)
-    }
-  }
-
-  if (loading) {
-    return (
-      <div className="min-h-screen bg-slate-50 flex items-center justify-center p-6">
-        <div className="font-mono text-xs uppercase tracking-widest text-ink animate-pulse">Loading Recruiter Portal...</div>
-      </div>
-    )
-  }
-
   if (isRecruiter === false) {
     return (
       <div className="min-h-screen bg-slate-50 flex items-center justify-center p-6">
@@ -289,21 +255,14 @@ export default function RecruiterPage() {
           <ShieldAlert className="w-12 h-12 text-blue-600 mx-auto mb-4" />
           <h2 className="font-display text-2xl font-black text-ink mb-2">Recruiter Access Required</h2>
           <p className="text-sm text-ink/70 leading-relaxed mb-6">
-            Access to Recruiter Talent search and Sponsored Challenges requires a recruiter account (preview mode available below).
+            Access to the Recruiter Portal is restricted to approved institutional partners. Please contact our team via the Enterprise page to request access.
           </p>
-          <div className="border-4 border-blue-200 bg-blue-50 p-4 mb-6 text-left">
-            <p className="font-mono text-[9px] font-black text-blue-700 uppercase mb-1">💡 Sandbox Testing Mode</p>
-            <p className="text-xs text-blue-900 leading-normal">
-              You can activate a recruiter profile on your current sandbox account immediately to test out the talent search directory and challenges.
-            </p>
-          </div>
           <div className="flex gap-3 justify-center">
-            <button onClick={handleEnableDemoMode}
-              className="border-4 border-ink bg-yellow-bright text-ink px-4 py-2 font-mono text-xs font-black uppercase shadow-hard-sm hover:translate-x-[-2px] hover:translate-y-[-2px] transition-transform">
-              Activate Recruiter Demo Mode
-            </button>
-            <Link href="/profile" className="border-4 border-ink bg-white text-ink px-4 py-2 font-mono text-xs font-black uppercase shadow-hard-sm hover:translate-x-[-2px] hover:translate-y-[-2px] transition-transform">
-              Edit Profile
+            <Link href="/enterprise" className="border-4 border-ink bg-yellow-bright text-ink px-4 py-2 font-mono text-xs font-black uppercase shadow-hard-sm hover:translate-x-[-2px] hover:translate-y-[-2px] transition-transform">
+              Enterprise Inquiry
+            </Link>
+            <Link href="/dashboard" className="border-4 border-ink bg-white text-ink px-4 py-2 font-mono text-xs font-black uppercase shadow-hard-sm hover:translate-x-[-2px] hover:translate-y-[-2px] transition-transform">
+              Back to Dashboard
             </Link>
           </div>
         </div>

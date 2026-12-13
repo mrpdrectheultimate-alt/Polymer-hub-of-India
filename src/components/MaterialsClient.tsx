@@ -33,8 +33,7 @@ export default function MaterialsClient({ materials, isPremiumUser }: MaterialsC
     // 1. Search filter
     const matchesSearch = 
       m.name.toLowerCase().includes(search.toLowerCase()) || 
-      m.family.toLowerCase().includes(search.toLowerCase()) ||
-      m.indian_trade_names?.some((t) => t.toLowerCase().includes(search.toLowerCase()))
+      m.family.toLowerCase().includes(search.toLowerCase())
       
     // 2. Family filter
     const matchesFamily = selectedFamily === 'All' || m.family === selectedFamily
@@ -226,17 +225,6 @@ export default function MaterialsClient({ materials, isPremiumUser }: MaterialsC
                   </div>
                 </div>
 
-                {/* Trade Names */}
-                <div className="space-y-2">
-                  <h4 className="font-bold text-xs text-slate-800 uppercase tracking-wider text-[10px]">Indian Industry Trade Names</h4>
-                  <div className="flex flex-wrap gap-1.5">
-                    {selectedMaterial.indian_trade_names?.map((trade, idx) => (
-                      <span key={idx} className="bg-slate-100 text-slate-600 px-2.5 py-1 rounded-xl text-[10px] font-semibold">
-                        {trade}
-                      </span>
-                    ))}
-                  </div>
-                </div>
               </div>
             )}
           </div>

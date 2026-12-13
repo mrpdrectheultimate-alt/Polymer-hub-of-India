@@ -292,14 +292,14 @@ export default function CalculatorsPage() {
               </h1>
 
               <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-light max-w-2xl">
-                8 calibrated design engines for injection clamping force, Fourier cooling kinetics, 
+                8 interactive design calculators for injection clamping force, Fourier cooling kinetics, 
                 shrinkage compensation, shear rate limits, and desiccant drying equilibrium.
               </p>
 
               {/* Pricing & Access Tier Badges */}
               <div className="flex flex-wrap items-center gap-2 pt-2">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-[11px] font-mono font-bold">
-                  🟢 3 Core Solvers Free Forever
+                  🟢 3 Core Solvers — Free on the Free tier
                 </span>
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30 text-[11px] font-mono font-bold">
                   ⭐ 5 Advanced Solvers in Premium (₹149/mo)
@@ -589,7 +589,7 @@ function LockedCalculatorCard({ meta }: { meta: CalculatorMeta }) {
         </h3>
         
         <p className="text-slate-300 text-xs sm:text-sm font-sans leading-relaxed">
-          {meta.description} Calibrated strictly according to <strong>{meta.standard}</strong> for industrial mold design and rheology.
+          {meta.description} Based on standard <strong>{meta.standard}</strong> equations for industrial mold design and rheology.
         </p>
       </div>
 

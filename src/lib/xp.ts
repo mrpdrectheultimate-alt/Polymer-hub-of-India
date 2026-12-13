@@ -1,4 +1,5 @@
 import { SupabaseClient } from '@supabase/supabase-js'
+import { getAdminClient } from '@/lib/supabase/admin'
 
 export const XP_VALUES: Record<string, number> = {
   lesson_start:         5,
@@ -46,6 +47,8 @@ export const CLIENT_BLOCKED_XP_ACTIONS = new Set([
   'badge_earned',
   'lesson_complete',
   'lesson_start',
+  'quiz_pass',
+  'quiz_perfect',
 ])
 
 const VALID_SIMULATION_IDS = new Set([
@@ -65,9 +68,10 @@ const VALID_SIMULATION_IDS = new Set([
 ])
 
 export async function awardUserXP(
-  supabase: SupabaseClient,
+  _supabase: SupabaseClient,
   { userId, action, reference }: AwardXPParams
 ): Promise<AwardXPResult> {
+  const adminDb = getAdminClient()
   const xp = XP_VALUES[action] ?? 0
   if (xp === 0) {
     return {
@@ -115,7 +119,7 @@ export async function awardUserXP(
 
   // 1. Check idempotency against xp_log using the normalized reference
   if (effectiveReference) {
-    const { data: existingLog } = await supabase
+    const { data: existingLog } = await adminDb
       .from('xp_log')
       .select('id')
       .eq('user_id', userId)
@@ -124,7 +128,7 @@ export async function awardUserXP(
       .limit(1)
 
     if (existingLog && existingLog.length > 0) {
-      const { data: currentProfile } = await supabase
+      const { data: currentProfile } = await adminDb
         .from('profiles')
         .select('xp_points, current_streak')
         .eq('id', userId)
@@ -141,7 +145,7 @@ export async function awardUserXP(
   }
 
   // 2. Award XP log entry
-  await supabase.from('xp_log').insert({
+  await adminDb.from('xp_log').insert({
     user_id: userId,
     action,
     xp_earned: xp,
@@ -149,7 +153,7 @@ export async function awardUserXP(
   })
 
   // 3. Fetch current profile
-  const { data: profile } = await supabase
+  const { data: profile } = await adminDb
     .from('profiles')
     .select('xp_points, current_streak, longest_streak, total_lessons_completed, total_quizzes_passed, last_active_date')
     .eq('id', userId)
@@ -194,7 +198,7 @@ export async function awardUserXP(
     updates.longest_streak = Math.max(profile.longest_streak ?? 0, newStreak)
     updates.xp_points = updates.xp_points + XP_VALUES.streak_day
 
-    await supabase.from('xp_log').insert({
+    await adminDb.from('xp_log').insert({
       user_id: userId,
       action: 'streak_day',
       xp_earned: XP_VALUES.streak_day,
@@ -202,12 +206,12 @@ export async function awardUserXP(
     })
   }
 
-  await supabase.from('profiles').update(updates).eq('id', userId)
+  await adminDb.from('profiles').update(updates).eq('id', userId)
 
   // 4. Badges verification
   const newBadges: string[] = []
-  const { data: allBadges } = await supabase.from('badges').select('*')
-  const { data: earnedBadges } = await supabase.from('user_badges').select('badge_id').eq('user_id', userId)
+  const { data: allBadges } = await adminDb.from('badges').select('*')
+  const { data: earnedBadges } = await adminDb.from('user_badges').select('badge_id').eq('user_id', userId)
   const earnedIds = new Set((earnedBadges ?? []).map((b: { badge_id: string }) => b.badge_id))
 
   const lessonsCompleted = updates.total_lessons_completed ?? profile.total_lessons_completed ?? 0
@@ -240,16 +244,16 @@ export async function awardUserXP(
     if (earnedIds.has(badge.id)) continue
     if (!badgeConditions[badge.slug]) continue
 
-    const { error } = await supabase.from('user_badges').insert({ user_id: userId, badge_id: badge.id })
+    const { error } = await adminDb.from('user_badges').insert({ user_id: userId, badge_id: badge.id })
     if (!error) {
       newBadges.push(badge.name)
-      await supabase.from('xp_log').insert({
+      await adminDb.from('xp_log').insert({
         user_id: userId,
         action: 'badge_earned',
         xp_earned: badge.xp_reward,
         reference: badge.slug
       })
-      await supabase.from('profiles').update({ xp_points: updates.xp_points + badge.xp_reward }).eq('id', userId)
+      await adminDb.from('profiles').update({ xp_points: updates.xp_points + badge.xp_reward }).eq('id', userId)
       updates.xp_points += badge.xp_reward
     }
   }

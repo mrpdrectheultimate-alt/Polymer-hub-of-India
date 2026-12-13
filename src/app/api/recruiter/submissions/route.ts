@@ -24,7 +24,7 @@ export async function GET() {
       return NextResponse.json({ error: 'Unauthorized: Recruiter access required' }, { status: 403 })
     }
 
-    const companyName = profile.recruiter_company || 'Reliance Petrochemicals'
+    const companyName = profile.recruiter_company || 'Hiring partner'
 
     // Fetch challenges sponsored by this company
     const { data: challenges } = await supabase
@@ -83,7 +83,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Unauthorized: Recruiter access required' }, { status: 403 })
     }
 
-    const companyName = profile.recruiter_company || 'Reliance Petrochemicals'
+    const companyName = profile.recruiter_company || 'Hiring partner'
 
     const { title, description, prizePool, difficulty, deadline, criteria } = await request.json()
 
