@@ -19,6 +19,7 @@ import {
 } from 'lucide-react'
 import { GATE_CONFIG } from '@/lib/config/gate-config'
 import { createClient } from '@/lib/supabase/client'
+import { hasActivePremium } from '@/lib/subscription'
 
 // ─── GATE Questions (30 questions mapped to 216 curriculum lessons) ───────────
 
@@ -860,10 +861,10 @@ export default function GATEMockPage() {
         try {
           const { data: profile } = await supabase
             .from('profiles')
-            .select('subscription_status')
+            .select('subscription_status, subscription_end_date')
             .eq('id', user.id)
             .single()
-          setIsPremium(profile?.subscription_status === 'premium' || profile?.subscription_status === 'active')
+          setIsPremium(hasActivePremium(profile))
         } catch (err) {
           console.warn('Could not load subscription status:', err)
         }

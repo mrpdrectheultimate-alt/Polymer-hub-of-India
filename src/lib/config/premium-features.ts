@@ -97,7 +97,7 @@ export const PREMIUM_FEATURES: readonly FeatureSpec[] = [
   },
   {
     id: 'prem-ai',
-    label: 'Unlimited AI Polymer Copilot & GATE Coach queries',
+    label: 'AI Polymer Copilot & GATE Coach without a daily cap, subject to fair use',
     iconKey: 'cpu',
   },
   {
@@ -127,11 +127,11 @@ export const GATE_TIER_FEATURES = {
   ],
   premium: [
     { label: 'Step-by-step rationales & explanations on Q6–Q30 (not yet expert-reviewed)', available: true },
-    { label: 'Unlimited AI GATE Coach (answers can make mistakes — check against your textbook)', available: true },
+    { label: 'AI GATE Coach without a daily cap, subject to fair use (answers can make mistakes — check against your textbook)', available: true },
     { label: `All 25 advanced Premium lessons & all ${PLATFORM_COUNTS.industrialCalculators} press calculators`, available: true },
     { label: `All ${PLATFORM_COUNTS.astmTestingBenches} virtual ASTM/ISO testing benches`, available: true },
   ],
 } as const
 
 export const LEGAL_PREMIUM_SUMMARY =
-  `Premium subscriptions (₹149/mo or ₹1,429/yr) unlock all 25 advanced/specialty Premium lessons, unlimited AI Polymer Copilot queries, all ${PLATFORM_COUNTS.industrialCalculators} industrial calculators, all ${PLATFORM_COUNTS.astmTestingBenches} virtual ASTM benches, specialty polymer specs, and GATE XE5 MCQ practice rationales on Q6–Q30 (not yet expert-reviewed). Core curriculum lessons (${CORE_FREE_LESSONS} lessons), printable A4 study notes, and the ${PLATFORM_COUNTS.canonicalFormulas}-formula revision sheet remain free to access.`
+  `Premium is a one-time pass: ₹149 for 30 days or ₹1,429 for 365 days. It does not renew automatically. Premium includes AI Tutor access without a daily cap, subject to fair use. It unlocks all 25 advanced/specialty Premium lessons, all ${PLATFORM_COUNTS.industrialCalculators} industrial calculators, all ${PLATFORM_COUNTS.astmTestingBenches} virtual ASTM benches, specialty polymer specs, and GATE XE5 MCQ practice rationales on Q6–Q30 (not yet expert-reviewed). Core curriculum lessons (${CORE_FREE_LESSONS} lessons), printable A4 study notes, and the ${PLATFORM_COUNTS.canonicalFormulas}-formula revision sheet remain free to access.`

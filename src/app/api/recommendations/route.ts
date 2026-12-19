@@ -4,6 +4,7 @@
 
 import { createClient } from '@/lib/supabase/server'
 import { NextResponse } from 'next/server'
+import { hasActivePremium } from '@/lib/subscription'
 
 export const dynamic = 'force-dynamic'
 
@@ -27,12 +28,12 @@ export async function GET() {
       supabase.from('lessons').select('id, title, slug, subject_id, order_index, is_premium').order('order_index'),
       supabase.from('user_progress').select('*').eq('user_id', userId),
       supabase.from('quiz_attempts').select('lesson_id, score_percentage, passed, attempted_at').eq('user_id', userId).order('attempted_at', { ascending: false }),
-      supabase.from('profiles').select('subscription_status, target_path, xp_points, current_streak').eq('id', userId).single(),
+      supabase.from('profiles').select('subscription_status, subscription_end_date, target_path, xp_points, current_streak').eq('id', userId).single(),
     ])
 
     if (!subjects || !lessons) return NextResponse.json({ recommendations: [] })
 
-    const isPremium = profile?.subscription_status === 'premium' || profile?.subscription_status === 'active'
+    const isPremium = hasActivePremium(profile)
     const completedIds = new Set((progress ?? []).filter(p => p.quiz_passed).map(p => p.lesson_id))
 
     // ── Subject performance analysis ──────────────────────────────────────────

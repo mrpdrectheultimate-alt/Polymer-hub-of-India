@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase/client'
+import { hasActivePremium } from '@/lib/subscription'
 import type { User } from '@supabase/supabase-js'
 import { 
   CheckCircle2, 
@@ -46,8 +47,8 @@ const PREMIUM_BENEFITS = [
   },
   {
     icon: Cpu,
-    title: 'Unlimited AI Tutor Queries',
-    desc: `No daily cap. ${AI_TUTOR_DISCLAIMER}`
+    title: 'AI Tutor Without a Daily Cap',
+    desc: `Subject to fair use. ${AI_TUTOR_DISCLAIMER}`
   },
   {
     icon: Database,
@@ -224,7 +225,7 @@ export default function UpgradePage() {
     )
   }
 
-  const isPremium = profile?.subscription_status === 'premium' || profile?.subscription_status === 'active'
+  const isPremium = hasActivePremium(profile)
 
   return (
     <div className="min-h-screen bg-[#F8FAFC] flex flex-col justify-between">
@@ -265,7 +266,7 @@ export default function UpgradePage() {
                 You are a Premium Member!
               </h2>
               <p className="text-slate-600 text-sm max-w-md mx-auto leading-relaxed">
-                You have full, unrestricted access to the complete polymer engineering platform, 50 polymer property specs, and unlimited AI Copilot queries.
+                You have active pass access to the complete polymer engineering platform, 50 polymer specs, and AI Copilot without a daily cap, subject to fair use.
               </p>
               {profile?.subscription_end_date && (
                 <div className="text-xs font-mono text-slate-500 pt-1">
@@ -329,7 +330,7 @@ export default function UpgradePage() {
                         : 'text-slate-600 hover:text-slate-900'
                     }`}
                   >
-                    Monthly (₹149)
+                    30-Day Pass (₹149)
                   </button>
                   <button
                     type="button"
@@ -340,7 +341,7 @@ export default function UpgradePage() {
                         : 'text-slate-600 hover:text-slate-900'
                     }`}
                   >
-                    Annual (₹1,429)
+                    365-Day Pass (₹1,429)
                     <span className="px-1.5 py-0.2 rounded-full bg-[#F5C518] text-[#0A1628] text-[9px] font-mono font-black">
                       -20%
                     </span>
@@ -356,11 +357,11 @@ export default function UpgradePage() {
                       ₹{currentPrice}
                     </span>
                     <span className="text-xs font-mono text-slate-500 uppercase">
-                      {isAnnual ? '/ year (save ₹359)' : '/ month'}
+                      {isAnnual ? '/ 365 days (save ₹359)' : '/ 30 days'}
                     </span>
                   </div>
                   <p className="text-xs text-emerald-600 font-mono font-semibold mt-1">
-                    {isAnnual ? '✓ Equivalent to only ₹119 / month' : '✓ Less than ₹5 / day &middot; Cancel anytime'}
+                    {isAnnual ? '✓ One-time 365-day pass · No auto-renewal' : '≈ ₹4.90 / day · 30-day pass, no auto-renewal'}
                   </p>
                 </div>
 

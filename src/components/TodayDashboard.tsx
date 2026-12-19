@@ -39,7 +39,6 @@ export interface NewsItem {
 
 import {
   INDIAN_POLYMER_PRICES,
-  DEFAULT_ON_THIS_DAY,
   DEFAULT_EXECUTIVE_DIGEST,
   type PolymerPriceIndex,
   type OnThisDayInfo,
@@ -69,12 +68,12 @@ const SHOP_FLOOR_TIPS = [
 export default function TodayDashboard({
   initialItems,
   polymerPrices = INDIAN_POLYMER_PRICES,
-  onThisDay = DEFAULT_ON_THIS_DAY,
+  onThisDay = null,
   executiveDigest = DEFAULT_EXECUTIVE_DIGEST,
 }: {
   initialItems: NewsItem[]
   polymerPrices?: PolymerPriceIndex[]
-  onThisDay?: OnThisDayInfo
+  onThisDay?: OnThisDayInfo | null
   executiveDigest?: ExecutiveDigestInfo
 }) {
   const [selectedRegion, setSelectedRegion] = useState<string>('all')
@@ -183,6 +182,7 @@ export default function TodayDashboard({
               <option value="Sustainability">Sustainability &amp; Circularity</option>
               <option value="Policy">Policy &amp; EPR</option>
               <option value="Innovation">Material Innovation</option>
+              <option value="Safety">Plant Safety &amp; Operations</option>
               <option value="Recycling">Mechanical &amp; Chemical Recycling</option>
               <option value="Bioplastics">Bioplastics &amp; PHA/PLA</option>
             </select>
@@ -249,8 +249,8 @@ export default function TodayDashboard({
                           }`}>
                             {featured.category}
                           </span>
-                          <span className="text-[11px] font-mono text-slate-400 font-medium">
-                            {featured.source_name} &middot; {new Date(featured.published_at).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })} IST
+                          <span className="text-[11px] font-mono text-slate-500 font-medium">
+                            {featured.source_name} &middot; {new Date(featured.publish_date).toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', year: 'numeric' })}
                           </span>
                         </div>
 
@@ -314,13 +314,14 @@ export default function TodayDashboard({
 
                         {/* Text */}
                         <div className="p-5 space-y-2.5">
-                          <div className="flex items-center justify-between text-[11px] font-mono text-slate-400 font-medium">
+                          <div className="flex items-center justify-between gap-2 text-[11px] font-mono text-slate-500 font-medium flex-wrap">
                             <span className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded border uppercase ${
                               catConfig?.badgeBg || 'bg-slate-900'
                             } ${catConfig?.badgeText || 'text-white'} ${catConfig?.badgeBorder || 'border-slate-700'}`}>
                               {item.category}
                             </span>
-                            <span>{new Date(item.published_at).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })} IST</span>
+                            <span className="truncate max-w-[200px]">{item.source_name}</span>
+                            <span>{new Date(item.publish_date).toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', year: 'numeric' })}</span>
                           </div>
 
                           <h3 className="font-display text-base font-bold text-slate-900 leading-snug group-hover:text-blue-600 transition-colors line-clamp-2">
@@ -416,20 +417,30 @@ export default function TodayDashboard({
             </div>
           </div>
 
-          {/* 2. On This Day in Polymer History */}
-          <div className="bg-[#FAF5FF] border-2 border-purple-300 rounded-2xl p-6 shadow-sm space-y-3">
-            <div className="flex items-center justify-between">
-              <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-purple-700 bg-purple-100 px-2.5 py-0.5 rounded">
-                📜 On This Day ({onThisDay.year})
-              </span>
+          {/* 2. On This Day (rendered only if a verified source URL is attached) */}
+          {onThisDay && onThisDay.sourceUrl && (
+            <div className="bg-[#FAF5FF] border-2 border-purple-300 rounded-2xl p-6 shadow-sm space-y-3">
+              <div className="flex items-center justify-between">
+                <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-purple-700 bg-purple-100 px-2.5 py-0.5 rounded">
+                  📜 On This Day ({onThisDay.year})
+                </span>
+              </div>
+              <h4 className="font-display font-bold text-base text-slate-900">
+                {onThisDay.headline}
+              </h4>
+              <p className="text-xs text-slate-600 leading-relaxed font-medium">
+                {onThisDay.body}
+              </p>
+              <a
+                href={onThisDay.sourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-[11px] font-mono font-bold text-purple-700 hover:text-purple-900"
+              >
+                Source{onThisDay.sourceName ? `: ${onThisDay.sourceName}` : ''} <ExternalLink className="w-3 h-3" />
+              </a>
             </div>
-            <h4 className="font-display font-bold text-base text-slate-900">
-              {onThisDay.headline}
-            </h4>
-            <p className="text-xs text-slate-600 leading-relaxed font-medium">
-              {onThisDay.body}
-            </p>
-          </div>
+          )}
 
           {/* 3. Shop-Floor Quick Tips */}
           <div className="bg-white border-2 border-slate-900 rounded-2xl p-6 shadow-sm space-y-4">
@@ -456,7 +467,8 @@ export default function TodayDashboard({
             </div>
           </div>
 
-          {/* 4. Indicative Indian Domestic Polymer Spot Prices */}
+          {/* 4. Indicative Indian Domestic Polymer Benchmarks (shown only when per-item source and date exist) */}
+          {polymerPrices.length > 0 && (
           <div className="bg-white border-2 border-slate-900 rounded-2xl p-5 shadow-sm space-y-3.5">
             <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
               <div>
@@ -471,7 +483,7 @@ export default function TodayDashboard({
             </div>
 
             <div className="p-2.5 bg-amber-50/80 border border-amber-200/90 text-amber-950 text-[10px] rounded-lg font-medium leading-normal">
-              ⚠️ <strong>Educational Reference Notice:</strong> These figures represent indicative market benchmark ranges for CIPET curriculum exercises and mould costing projects. They do not constitute real-time financial trading quotes.
+              ⚠️ <strong>Educational Reference Notice:</strong> These figures represent indicative market benchmark ranges for B.Tech and Diploma curriculum exercises. They do not constitute real-time financial trading quotes.
             </div>
 
             <div className="space-y-2 max-h-[380px] overflow-y-auto pr-1">
@@ -490,8 +502,9 @@ export default function TodayDashboard({
                       {p.change}
                     </span>
                   </div>
-                  <div className="text-[9px] font-mono text-slate-400">
-                    📍 {p.location}
+                  <div className="text-[9px] font-mono text-slate-500 flex items-center justify-between gap-2">
+                    <span>📍 {p.location}</span>
+                    <span>Indicative · {p.source} ({p.date})</span>
                   </div>
                 </div>
               ))}
@@ -500,6 +513,7 @@ export default function TodayDashboard({
               Indicative prices; source and date shown on each item.
             </div>
           </div>
+          )}
 
           {/* 5. AI Tutor Shortcut Widget */}
           <div className="bg-[#0A1628] text-white border-2 border-slate-900 rounded-2xl p-6 shadow-xl space-y-3">
@@ -510,7 +524,7 @@ export default function TodayDashboard({
               Connect Today&apos;s News to Your GATE &amp; B.Tech Exams
             </h4>
             <p className="text-xs text-slate-300 leading-relaxed font-light">
-              Ask the RAG AI Tutor to summarize today&apos;s headlines and generate 3 practice numericals.
+              Ask the AI Tutor to summarize today&apos;s headlines and generate 3 practice numericals.
             </p>
             <Link
               href={`/ai-tutor?prompt=${encodeURIComponent("Summarize today's polymer headlines and connect them to B.Tech Plastic Processing and Polymer Chemistry concepts.")}`}

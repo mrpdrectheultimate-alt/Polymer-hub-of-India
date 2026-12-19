@@ -31,8 +31,6 @@ export const PLATFORM_COUNTS = {
   totalVirtualLabs: 21,
   /** Active consenting mentors in Supabase `mentorship_profiles` (0 until written consent) */
   activeMentors: 0,
-  /** Verified industry events in src/lib/industry_events_data.ts */
-  tradeExpos: 26,
   /** Curated reference books / guides highlighted across curriculum */
   referenceBooks: 20,
 } as const

@@ -78,7 +78,7 @@ export default function PrivacyPolicyPage() {
           <ul className="space-y-2 text-xs sm:text-sm text-slate-700">
             <li className="flex items-start gap-2">
               <CheckCircle2 className="w-4 h-4 text-emerald-600 mt-0.5 flex-shrink-0" />
-              <span><strong>Account Credentials:</strong> Email address, name, college affiliation (e.g. CIPET, IIT, ICT Mumbai), and graduation year.</span>
+              <span><strong>Account Credentials:</strong> Email address, name, college affiliation, and graduation year.</span>
             </li>
             <li className="flex items-start gap-2">
               <CheckCircle2 className="w-4 h-4 text-emerald-600 mt-0.5 flex-shrink-0" />
@@ -101,13 +101,20 @@ export default function PrivacyPolicyPage() {
             <span className="text-blue-600 font-mono text-base">02.</span> How We Use and Protect Data
           </h2>
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Data collected is used exclusively for providing educational content, calculating GATE rank readiness, and rendering AI explanations grounded in actual course lessons. We do not share learner profiles with recruiters. We will ask for your explicit opt-in before ever doing so.
+            Data collected is used to provide educational content, calculate practice scores, operate rate limits, and deliver AI Tutor responses. We do not share learner profiles with recruiters. We will ask for your explicit opt-in before ever doing so.
           </p>
           <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs sm:text-sm space-y-2">
-            <p className="font-bold text-slate-800">Security Safeguards Implemented:</p>
-            <p className="text-slate-600">&bull; Row-Level Security (RLS) policies on all database tables enforcing strict user-boundary isolation.</p>
-            <p className="text-slate-600">&bull; Automated rate limiting on AI Tutor endpoints to prevent abusive querying.</p>
-            <p className="text-slate-600">&bull; Strict Transport Security (HSTS) with mandatory TLS 1.3 cryptographic transport.</p>
+            <p className="font-bold text-slate-800">Third-Party Service Providers (Who Receives Data):</p>
+            <p className="text-slate-600">&bull; <strong>Supabase:</strong> Hosts user authentication, learner profiles, curriculum progress, quiz records, and AI rate-limit counters.</p>
+            <p className="text-slate-600">&bull; <strong>Netlify:</strong> Hosts the web application and serverless API routes, processing standard HTTP request headers and client IP addresses for delivery and guest rate limiting.</p>
+            <p className="text-slate-600">&bull; <strong>Razorpay:</strong> Processes one-time pass payments and refunds. PolymerHub receives payment IDs and order metadata; card/UPI credentials remain with Razorpay.</p>
+            <p className="text-slate-600">&bull; <strong>Google Gemini &amp; OpenRouter:</strong> Receive the prompts you enter into the AI Tutor (along with any active lesson excerpt) in order to generate responses. Avoid entering sensitive personal or confidential information in chat prompts.</p>
+          </div>
+          <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs sm:text-sm space-y-2">
+            <p className="font-bold text-slate-800">Data Retention &amp; Security Safeguards:</p>
+            <p className="text-slate-600">&bull; <strong>How Long We Keep Data:</strong> Account profiles and learning progress are retained while your account remains active and deleted upon account erasure request. Payment, order, and refund records are retained as needed for accounting, tax, and dispute resolution. Guest IP and AI fair-use rate-limit counters use automated expiry windows (60 seconds / 24 hours).</p>
+            <p className="text-slate-600">&bull; Row-Level Security (RLS) policies on database tables enforcing user-boundary isolation.</p>
+            <p className="text-slate-600">&bull; Automated per-minute and daily rate limiting on AI Tutor endpoints and TLS cryptographic transport.</p>
           </div>
         </section>
 
@@ -153,7 +160,7 @@ export default function PrivacyPolicyPage() {
             <span className="text-blue-600 font-mono text-base">04.</span> Protection of Minors &amp; Students (DPDP Act Sec 9)
           </h2>
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            PolymerHub serves polytechnic, diploma, and undergraduate engineering students across India, some of whom may be under 18 years of age. In strict compliance with <strong>Section 9 of the DPDP Act 2023</strong>:
+            PolymerHub serves polytechnic, diploma, and undergraduate engineering students across India, some of whom may be under 18 years of age. For younger learners and minors:
           </p>
           <ul className="space-y-2 text-xs sm:text-sm text-slate-700">
             <li className="flex items-start gap-2">
@@ -177,7 +184,7 @@ export default function PrivacyPolicyPage() {
             <span className="text-blue-600 font-mono text-base">05.</span> Cookie &amp; Storage Architecture
           </h2>
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            We use strictly necessary and performance cookies under the DPDP Act consent guidelines:
+            We use strictly necessary and preference cookies as described below:
           </p>
           <div className="overflow-x-auto text-xs">
             <table className="w-full border-collapse border border-slate-200">
@@ -207,12 +214,12 @@ export default function PrivacyPolicyPage() {
                 <tr>
                   <td className="p-2 font-mono font-semibold text-slate-900">polymerhub_cookie_consent</td>
                   <td className="p-2">Preferences</td>
-                  <td className="p-2">Preserves user cookie preference selection in LocalStorage under DPDP Act 2023 (1 Year).</td>
+                  <td className="p-2">Preserves user cookie preference selection in LocalStorage (1 Year).</td>
                 </tr>
                 <tr>
                   <td className="p-2 font-mono font-semibold text-slate-900">ph_cookie_consent</td>
                   <td className="p-2">Preferences</td>
-                  <td className="p-2">Synchronizes cookie preference settings via secure HTTP cookie for SSR page compliance (1 Year).</td>
+                  <td className="p-2">Synchronizes cookie preference settings via secure HTTP cookie for SSR rendering (1 Year).</td>
                 </tr>
                 <tr>
                   <td className="p-2 font-mono font-semibold text-slate-900">ph_waitlist_pos</td>
@@ -229,25 +236,24 @@ export default function PrivacyPolicyPage() {
           </div>
         </section>
 
-        {/* Section 6: Statutory Grievance Redressal Officer */}
+        {/* Section 6: Grievance Contact */}
         <section className="bg-slate-900 text-white rounded-2xl p-6 sm:p-8 border-2 border-slate-900 shadow-xl space-y-4">
           <div className="flex items-center gap-2 text-amber-400 font-mono font-bold text-xs uppercase tracking-wider">
-            <ShieldCheck className="w-4 h-4" /> Statutory Mandatory Disclosure (IT Rules 2021 &middot; Rule 3(2))
+            <ShieldCheck className="w-4 h-4" /> Grievance Contact
           </div>
           <h3 className="font-display text-xl sm:text-2xl font-bold text-white">
-            Designated Grievance Redressal &amp; Data Protection Officer
+            Grievance Contact &amp; Privacy Requests
           </h3>
           <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-light">
-            In compliance with Rule 3(2) of the Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021, and Section 12 of the Digital Personal Data Protection Act, 2023, the details of our designated Grievance Officer and Data Protection Officer are published below:
+            To request access, correction, export, or deletion of your personal data under India&apos;s Digital Personal Data Protection Act, 2023 (or to raise any privacy concern), reach our grievance contact below:
           </p>
           
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs font-mono text-slate-300 bg-slate-800/80 p-5 rounded-xl border border-slate-700">
             <div className="space-y-1.5">
-              <p className="text-slate-400 font-bold uppercase text-[10px]">Officer Details:</p>
-              <p><strong>Designated Officer:</strong> Mr. L.P.K. Naidu</p>
-              <p><strong>Designation:</strong> Director &amp; Head of Academic Compliance</p>
+              <p className="text-slate-400 font-bold uppercase text-[10px]">Grievance Contact Details:</p>
+              <p><strong>Name:</strong> Mr. L.P.K. Naidu</p>
+              <p><strong>Role:</strong> Founder</p>
               <p><strong>Platform:</strong> Polymer Hub of India (NextGen India)</p>
-              <p><strong>Nodal Office:</strong> Technology Hub, Visakhapatnam, Andhra Pradesh – 530003, India</p>
             </div>
             <div className="space-y-1.5">
               <p className="text-slate-400 font-bold uppercase text-[10px]">Contact &amp; Statutory Timelines:</p>

@@ -52,23 +52,23 @@ export default function LandingNavbar() {
           >
             Sign In
           </Link>
-          <a
-            href="#waitlist"
+          <Link
+            href="/signup"
             className="px-5 py-2.5 rounded-xl text-xs font-mono font-bold uppercase tracking-wider text-white bg-blue-600 hover:bg-blue-700 shadow-md shadow-blue-600/25 transition-all flex items-center gap-1.5 hover:shadow-lg"
           >
-            <span>Join Waitlist</span>
+            <span>Start Free</span>
             <ArrowRight className="w-3.5 h-3.5" />
-          </a>
+          </Link>
         </div>
 
         {/* Mobile Hamburger Toggle */}
         <div className="flex lg:hidden items-center gap-2">
-          <a
-            href="#waitlist"
+          <Link
+            href="/signup"
             className="px-3 py-1.5 rounded-lg text-[11px] font-mono font-bold uppercase tracking-wider text-white bg-blue-600 shadow-xs"
           >
-            Waitlist
-          </a>
+            Start Free
+          </Link>
           <button
             type="button"
             onClick={() => setMobileOpen(!mobileOpen)}
@@ -105,13 +105,13 @@ export default function LandingNavbar() {
             >
               Sign In
             </Link>
-            <a
-              href="#waitlist"
+            <Link
+              href="/signup"
               onClick={() => setMobileOpen(false)}
               className="w-full py-3.5 rounded-xl bg-blue-600 font-mono font-bold text-xs uppercase tracking-wider text-center text-white shadow-md hover:bg-blue-700"
             >
-              Join Priority Waitlist &rarr;
-            </a>
+              Start Learning Free &rarr;
+            </Link>
           </div>
         </div>
       )}

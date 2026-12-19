@@ -457,7 +457,7 @@ export const POLYMER_3D_KNOWLEDGE: Record<string, Polymer3DModelDetails> = {
     tm: 'Amorphous (Continuous service at 170°C, UL94 V-0 at 0.4 mm)',
     density: '1.270 – 1.280 g/cm³',
     tensileStrength: '105 – 115 MPa',
-    topApplications: ['Aircraft interior air/fuel ducting (FAA FAR 25.853 compliant)', 'High-temperature burn-in semiconductor sockets', 'High-temp FDM 3D printing filaments for aerospace'],
+    topApplications: ['Aircraft interior air/fuel ducting (low-smoke, flame-retardant aerospace grades)', 'High-temperature burn-in semiconductor sockets', 'High-temp FDM 3D printing filaments for aerospace'],
     curriculumLessonUrl: '/subjects/polymer-chemistry',
     aiPrompt: 'Explain why Ultem PEI has an inherently high Limiting Oxygen Index (LOI 47%) and passes stringent aerospace smoke-toxicity tests without halogenated flame retardants.'
   },

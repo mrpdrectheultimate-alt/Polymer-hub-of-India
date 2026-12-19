@@ -4,6 +4,8 @@ import { cookies } from 'next/headers'
 import { unstable_cache } from 'next/cache'
 import { createClient } from '@/lib/supabase/server'
 import { createPublicClient } from '@/lib/supabase/public'
+import { getAdminClient } from '@/lib/supabase/admin'
+import { hasActivePremium } from '@/lib/subscription'
 
 import {
   ArrowLeft,
@@ -57,7 +59,9 @@ const DOMAIN: Record<string, { color: string; bg: string; label: string; tag: st
 
 const getCachedLesson = unstable_cache(
   async (slug: string) => {
-    const supabase = createPublicClient()
+    const supabase = process.env.SUPABASE_SERVICE_ROLE_KEY
+      ? getAdminClient()
+      : createPublicClient()
     const { data } = await supabase
       .from('lessons')
       .select('*, subjects(name, slug)')
@@ -71,7 +75,9 @@ const getCachedLesson = unstable_cache(
 
 const getCachedSubjectLessons = unstable_cache(
   async (subjectId: string) => {
-    const supabase = createPublicClient()
+    const supabase = process.env.SUPABASE_SERVICE_ROLE_KEY
+      ? getAdminClient()
+      : createPublicClient()
     const { data } = await supabase
       .from('lessons')
       .select('id, title, slug, order_index, is_premium')
@@ -139,10 +145,10 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
   if (session && supabase) {
     const { data: profile } = await supabase
       .from('profiles')
-      .select('subscription_status')
+      .select('subscription_status, subscription_end_date')
       .eq('id', session.user.id)
       .single()
-    isPremium = profile?.subscription_status === 'premium' || profile?.subscription_status === 'active'
+    isPremium = hasActivePremium(profile)
 
     // Get user progress for this lesson
     const { data: prog } = await supabase
@@ -203,12 +209,14 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
 
         <div className="flex items-center gap-2 flex-shrink-0">
           <LessonReadingProgress lessonTitle={lesson.title} />
-          <DownloadNotes
-            lessonSlug={lesson.slug}
-            lessonTitle={lesson.title}
-            isPremium={isPremium}
-            compact={true}
-          />
+          {!isContentLocked && (
+            <DownloadNotes
+              lessonSlug={lesson.slug}
+              lessonTitle={lesson.title}
+              isPremium={isPremium}
+              compact={true}
+            />
+          )}
           {isCompleted && (
             <span className="inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-mono font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
               <CheckCircle2 className="w-3 h-3 text-emerald-600" />
@@ -304,7 +312,7 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
                   </h3>
                   <p className="text-xs text-slate-600 mt-1 max-w-md mx-auto leading-relaxed">
                     {session
-                      ? 'This lesson is part of the 25 Premium modules. Unlock all 216 lessons, unlimited AI Tutor queries (fair use), and all 12 virtual testing benches with a ₹149 / 30-day pass.'
+                      ? 'This lesson is part of the 25 Premium modules. Unlock all 216 lessons, AI Tutor queries without a daily cap (subject to fair use), and all 12 virtual testing benches with a ₹149 / 30-day pass.'
                       : 'Sign in or upgrade to access complete lesson text, formulas, and curriculum progress tracking across all 216 lessons.'}
                   </p>
                 </div>
@@ -489,7 +497,7 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
       </div>
 
       {/* ─── SINGLE STICKY AI COPILOT LAUNCH BUTTON ─── */}
-      <div className="fixed bottom-6 right-6 z-40">
+      <div className="fixed bottom-20 right-4 sm:right-6 z-40">
         <Link
           href={`/ai-tutor`}
           className="flex items-center gap-2 px-4 py-3 bg-[#2563EB] hover:bg-blue-700 text-white rounded-2xl font-mono text-xs font-bold shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all"

@@ -70,10 +70,10 @@ const PLANS = [
     id: 'premium',
     name: ACCESS_PROMISE.premiumTierName,
     monthlyPrice: PRICING_AMOUNTS.monthlyInr,
-    period: '/ MONTH',
+    period: '/ 30 days',
     tagline: ACCESS_PROMISE.premiumTierTagline,
     bestFor: 'Engineers & aspirants serious about polymer science & GATE',
-    badge: '⭐ Most Popular',
+    badge: null,
     icon: Crown,
     color: '#2563EB',
     features: PREMIUM_FEATURES.map((f) => ({ icon: FEATURE_ICON_MAP[f.iconKey], text: f.label })),
@@ -85,7 +85,7 @@ const PLANS = [
     name: 'Institutional Campus',
     monthlyPrice: PRICING_AMOUNTS.institutionalPerSeatInr,
     period: '/ SEAT / MO',
-    tagline: 'For colleges, universities, CIPET centers & engineering departments.',
+    tagline: 'For colleges, polytechnics, universities & engineering departments.',
     bestFor: 'Polymer & Chemical Engineering Departments',
     badge: '🏛️ For Colleges',
     icon: Building2,
@@ -179,13 +179,13 @@ export default function PricingPage() {
             </h1>
 
             <p className="text-sm sm:text-base md:text-lg text-slate-300 mt-4 max-w-2xl mx-auto leading-relaxed font-light">
-              {ACCESS_PROMISE.short} Printable notes and our {PLATFORM_COUNTS.canonicalFormulas}-formula sheet are free for everyone; upgrade to unlock the {PLATFORM_COUNTS.premiumLessons} advanced Premium lessons, full calculators, and unlimited AI queries.
+              {ACCESS_PROMISE.short} Printable notes and our {PLATFORM_COUNTS.canonicalFormulas}-formula sheet are free for everyone; upgrade to unlock the {PLATFORM_COUNTS.premiumLessons} advanced Premium lessons, full calculators, and AI queries without a daily cap, subject to fair use.
             </p>
 
             {/* Billing Toggle */}
             <div className="flex items-center justify-center gap-3 mt-8">
               <span className={`text-xs sm:text-sm font-semibold transition-colors ${billingPeriod === 'monthly' ? 'text-white' : 'text-white/40'}`}>
-                Monthly
+                30-day pass
               </span>
               <button
                 type="button"
@@ -201,7 +201,7 @@ export default function PricingPage() {
                 />
               </button>
               <span className={`text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-colors ${billingPeriod === 'annual' ? 'text-white' : 'text-white/40'}`}>
-                Annual
+                365-day pass
                 <span className="px-2 py-0.5 rounded-full bg-[#F5C518]/20 text-[#F5C518] text-[10px] font-mono font-bold">
                   Save 20%
                 </span>
@@ -216,8 +216,8 @@ export default function PricingPage() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {PLANS.map((plan, index) => {
             const isAnnual = billingPeriod === 'annual' && plan.id === 'premium'
-            const displayPrice = isAnnual ? '₹119' : `₹${plan.monthlyPrice}`
-            const displayPeriod = isAnnual ? '/ MO (BILLED ₹1,429 ANNUALLY)' : plan.period
+            const displayPrice = isAnnual ? '₹1,429' : `₹${plan.monthlyPrice}`
+            const displayPeriod = isAnnual ? '/ 365 days' : plan.period
 
             return (
               <motion.div
@@ -300,7 +300,7 @@ export default function PricingPage() {
                   {plan.id === 'premium' ? (
                     <div>
                       <RazorpayCheckout 
-                        buttonText={isAnnual ? 'Start Annual Pro — ₹1,429/yr' : 'Start Premium — ₹149/mo'}
+                        buttonText={isAnnual ? 'Start 365-Day Pass — ₹1,429' : 'Start 30-Day Pass — ₹149'}
                         buttonClass="w-full py-3.5 rounded-xl font-bold text-white bg-[#2563EB] hover:bg-blue-700 shadow-md transition-all text-xs font-mono uppercase tracking-wider flex items-center justify-center gap-2"
                         planName={plan.name}
                         amount={isAnnual ? 1429 : 149}

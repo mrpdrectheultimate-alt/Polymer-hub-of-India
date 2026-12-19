@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import Link from 'next/link'
 import { ArrowRight, CheckCircle2, Sparkles, MessageCircle, Send, Loader2 } from 'lucide-react'
 import { PLATFORM_COUNTS } from '@/lib/config/platform-counts'
 
@@ -13,7 +14,7 @@ interface WaitlistFormProps {
 }
 
 const PERSONAS = [
-  { id: 'student', label: '🎓 Student (B.Tech / CIPET)' },
+  { id: 'student', label: '🎓 Student (B.Tech / Diploma)' },
   { id: 'gate', label: '🎯 GATE XE5 Aspirant' },
   { id: 'engineer', label: '🏭 Plant & Process Engineer' },
   { id: 'academician', label: '🔬 Academician / R&D' },
@@ -79,29 +80,27 @@ export default function WaitlistForm({
           </div>
           <div className={centered ? 'text-left' : ''}>
             <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-emerald-700 block">
-              {successData.alreadyRegistered ? "You're on the list" : 'Priority Access Granted'}
+              {successData.alreadyRegistered ? 'Already Subscribed' : 'Email Updates Enabled'}
             </span>
             <h4 className="text-xl sm:text-2xl font-bold font-display text-slate-950">
-              {successData.position
-                ? `You're #${successData.position.toLocaleString()} in Queue!`
-                : 'Priority Spot Reserved!'}
+              You&apos;re subscribed for platform updates!
             </h4>
           </div>
         </div>
 
         <p className="text-xs sm:text-sm text-slate-600 font-sans leading-relaxed mb-6">
-          We&apos;ve secured your priority position. As an early waitlist member, you&apos;ve unlocked launch privileges:
+          Core curriculum access is already live — you can create a free account immediately or explore these open resources:
         </p>
 
-        {/* Unlocked Perks Grid */}
+        {/* Open Resources Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-6 text-xs font-sans text-slate-800 text-left">
           <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 flex items-center gap-2.5">
             <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-            <span className="font-medium">Day-1 100% Free Core Access</span>
+            <span className="font-medium">191 Core Lessons Free to Read</span>
           </div>
           <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 flex items-center gap-2.5">
             <CheckCircle2 className="w-4 h-4 text-amber-600 shrink-0" />
-            <span className="font-medium">Priority Launch &amp; Syllabus Updates</span>
+            <span className="font-medium">Curriculum &amp; Quiz Release Emails</span>
           </div>
           <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 flex items-center gap-2.5">
             <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0" />
@@ -109,7 +108,7 @@ export default function WaitlistForm({
           </div>
           <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 flex items-center gap-2.5">
             <CheckCircle2 className="w-4 h-4 text-purple-600 shrink-0" />
-            <span className="font-medium">Early Access to GATE XE5 CBT Engine</span>
+            <span className="font-medium">GATE XE5 Practice Workspace</span>
           </div>
         </div>
 
@@ -188,16 +187,23 @@ export default function WaitlistForm({
             {loading ? (
               <>
                 <Loader2 className="w-4 h-4 animate-spin" />
-                <span>Reserving Spot...</span>
+                <span>Subscribing...</span>
               </>
             ) : (
               <>
-                <span>Join Priority Waitlist</span>
+                <span>Get Syllabus Updates</span>
                 <ArrowRight className="w-4 h-4" />
               </>
             )}
           </button>
         </div>
+
+        <p className={`text-[11px] font-sans text-slate-500 px-1 ${centered ? 'text-center' : ''}`}>
+          Receive email notifications when new curriculum lessons, GATE XE5 notes, or practice quizzes are added.{' '}
+          <Link href="/privacy" className="underline text-slate-700 hover:text-blue-600 font-medium">
+            Privacy Policy
+          </Link>
+        </p>
 
         {errorMsg && (
           <div className="text-xs font-mono text-rose-600 flex items-center gap-1.5 px-2">
@@ -207,18 +213,12 @@ export default function WaitlistForm({
         )}
       </form>
 
-      {/* Trust Micro-Proof */}
+      {/* Open Access Note (No fluctuating counts or unverifiable guarantees) */}
       <div className={`flex flex-wrap items-center gap-3 text-xs font-mono text-slate-500 px-1 ${centered ? 'justify-center' : ''}`}>
         <span className="flex items-center gap-1.5 text-emerald-700 font-semibold">
           <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-          {typeof realSignupCount === 'number' && realSignupCount >= 1
-            ? `${realSignupCount} registered signups · Priority access open`
-            : 'Priority access queue open'}
+          Open access live &middot; Sign up free anytime
         </span>
-        <span className="text-slate-300">&middot;</span>
-        <span>🔒 Zero spam guarantee</span>
-        <span className="text-slate-300">&middot;</span>
-        <span>⚡ Instant queue position</span>
       </div>
 
     </div>

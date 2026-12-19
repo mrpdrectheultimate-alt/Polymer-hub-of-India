@@ -63,7 +63,7 @@ export default function ProjectDetailPage() {
       // Fetch project details
       const { data: proj, error: projErr } = await supabase
         .from('student_projects')
-        .select('*, profiles(id, full_name, email)')
+        .select('*')
         .eq('id', projectId)
         .single()
 
@@ -72,17 +72,42 @@ export default function ProjectDetailPage() {
         return
       }
 
-      setProject(proj)
-
       // Fetch comments
       const { data: comms, error: commsErr } = await supabase
         .from('project_comments')
-        .select('*, profiles(id, full_name, email)')
+        .select('*')
         .eq('project_id', projectId)
         .order('created_at', { ascending: true })
 
+      const commentRows = (!commsErr && comms) ? comms : []
+      const ids = Array.from(new Set([proj.user_id, ...commentRows.map((c: { user_id?: string | null }) => c.user_id)].filter(Boolean))) as string[]
+      const authorMap = new Map<string, { id: string; full_name: string | null; email: string }>()
+      if (ids.length > 0) {
+        try {
+          const res = await fetch(`/api/public-profiles?ids=${encodeURIComponent(ids.join(','))}`)
+          if (res.ok) {
+            const json = await res.json()
+            ;(json.profiles || []).forEach((p: { id: string; full_name: string | null }) =>
+              authorMap.set(p.id, { id: p.id, full_name: p.full_name, email: '' })
+            )
+          }
+        } catch {
+          // non-fatal fallback
+        }
+      }
+
+      setProject({
+        ...proj,
+        profiles: proj.user_id ? (authorMap.get(proj.user_id) || { id: proj.user_id, full_name: 'Learner', email: '' }) : null,
+      })
+
       if (!commsErr && comms) {
-        setComments(comms)
+        setComments(
+          commentRows.map((c: Comment) => ({
+            ...c,
+            profiles: c.user_id ? (authorMap.get(c.user_id) || { id: c.user_id, full_name: 'Learner', email: '' }) : null,
+          }))
+        )
       }
     } catch (err: unknown) {
       console.error('Failed to load project details:', err)

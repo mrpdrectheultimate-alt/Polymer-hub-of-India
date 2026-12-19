@@ -1,10 +1,12 @@
 import Link from 'next/link'
 import { Flame, ArrowRight, Newspaper } from 'lucide-react'
-import { TODAY_CURATED_UPDATES } from '@/lib/data/today-updates'
+import { TODAY_CURATED_UPDATES, isVerifiedArticleItem } from '@/lib/data/today-updates'
 
 export default function IndustrySection() {
-  // Hide spot resin price tables on /launch until single verified feed & timestamps are enabled; show non-price policy/engineering dispatches with date + source.
-  const featuredNews = TODAY_CURATED_UPDATES.filter((item) => !/₹|\$\d/.test(`${item.headline} ${item.summary}`)).slice(0, 3)
+  // Only surface dispatches with a verified article-path URL and publish date, without spot-price tables on /launch.
+  const featuredNews = TODAY_CURATED_UPDATES.filter(
+    (item) => isVerifiedArticleItem(item) && !/₹|\$\d/.test(`${item.headline} ${item.summary}`)
+  ).slice(0, 3)
 
   return (
     <section id="industry" className="py-20 sm:py-24 bg-white text-slate-900 border-b border-slate-200">
@@ -56,7 +58,7 @@ export default function IndustrySection() {
                       {news.category}
                     </span>
                     <span className="text-[10px] font-mono text-slate-500">
-                      {news.publish_date} &middot; {news.source_name.split('&')[0].trim()}
+                      {news.publish_date} &middot; {news.source_name}
                     </span>
                   </div>
 
@@ -69,10 +71,15 @@ export default function IndustrySection() {
                   </p>
                 </div>
 
-                <div className="mt-4 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px] font-mono">
-                  <span className="text-slate-500 truncate max-w-[160px]">
-                    {news.related_subject_slug ?? 'polymer-processing'}
-                  </span>
+                <div className="mt-4 pt-2.5 border-t border-slate-100 flex items-center justify-between gap-2 text-[11px] font-mono">
+                  <a
+                    href={news.source_url || '/today'}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-slate-600 hover:text-blue-600 truncate max-w-[180px] underline"
+                  >
+                    Source: {news.source_name.split('&')[0].trim()} &nearr;
+                  </a>
                   <Link href="/today" className="text-blue-600 font-bold group-hover:translate-x-1 transition-transform shrink-0">
                     Read on /today &rarr;
                   </Link>

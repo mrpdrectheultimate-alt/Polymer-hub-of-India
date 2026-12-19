@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
+import { getAdminClient } from '@/lib/supabase/admin'
 import { isUserAdmin } from '@/lib/admin'
 
 export const dynamic = 'force-dynamic'
@@ -25,9 +26,10 @@ export async function GET() {
     }
 
     const companyName = profile.recruiter_company || 'Hiring partner'
+    const adminDb = getAdminClient()
 
     // Fetch challenges sponsored by this company
-    const { data: challenges } = await supabase
+    const { data: challenges } = await adminDb
       .from('sponsored_challenges')
       .select('id')
       .eq('company_name', companyName)
@@ -38,8 +40,8 @@ export async function GET() {
       return NextResponse.json({ submissions: [] })
     }
 
-    // Fetch submissions for these challenges with student profiles
-    const { data: submissions, error } = await supabase
+    // Fetch submissions for these challenges with student profiles via adminDb
+    const { data: submissions, error } = await adminDb
       .from('challenge_submissions')
       .select(`
         *,

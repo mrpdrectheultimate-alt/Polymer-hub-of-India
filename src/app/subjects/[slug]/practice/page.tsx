@@ -220,7 +220,7 @@ export default function SubjectPracticePage() {
             Subject: {subject?.name}
           </p>
           <p className="text-sm text-slate-600 leading-relaxed mb-6 font-sans">
-            Practice questions for this domain are currently being peer-reviewed by CIPET and GATE faculties.
+            Practice questions for this domain are not yet added. (Practice sets on PolymerHub are not yet expert-reviewed — verify answers against standard textbooks.)
           </p>
           <Link
             href={`/subjects/${slug}`}
@@ -255,7 +255,7 @@ export default function SubjectPracticePage() {
               </Link>
               <span className="text-slate-500 font-mono">/</span>
               <span className="text-xs font-mono text-amber-400 font-bold uppercase tracking-wider">
-                GATE &amp; Exam Practice
+                GATE &amp; Exam Practice &middot; Not Yet Expert-Reviewed
               </span>
             </div>
             <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-white tracking-tight">

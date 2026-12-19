@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from 'react'
 import { createClient } from '@/lib/supabase/client'
 import { isUserAdmin } from '@/lib/admin'
+import { hasActivePremium } from '@/lib/subscription'
 import Link from 'next/link'
 import {
   Users, BookOpen, Brain, TrendingUp, Trophy, BarChart2, FlaskConical,
@@ -49,6 +50,7 @@ type RecentUser = {
   full_name: string | null
   college_name: string | null
   subscription_status: string | null
+  subscription_end_date?: string | null
   created_at: string
   ai_queries_today: number | null
 }
@@ -454,12 +456,12 @@ export default function AdminAnalyticsPage() {
                       <td className="px-4 py-3">
                         <span
                            className="font-mono text-[9px] font-black border-2 px-2 py-0.5 uppercase tracking-wider"
-                           style={user.subscription_status === 'premium'
+                           style={hasActivePremium(user)
                              ? { borderColor: '#CA8A04', color: '#CA8A04', backgroundColor: '#FEFCE8' }
                              : { borderColor: '#D1D5DB', color: '#6B7280' }
                            }
                         >
-                          {user.subscription_status === 'premium' ? '⭐ Premium' : 'Free'}
+                          {hasActivePremium(user) ? '⭐ Premium' : 'Free'}
                         </span>
                       </td>
                       <td className="px-4 py-3 font-mono text-sm font-black text-green">{user.ai_queries_today ?? 0}</td>

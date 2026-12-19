@@ -281,7 +281,25 @@ function QuestionDetail({
       .order('upvotes', { ascending: false })
 
     if (rawAnswers) {
-      setAnswers(rawAnswers)
+      const answerUserIds = Array.from(new Set(rawAnswers.map((a: { user_id: string }) => a.user_id).filter(Boolean)))
+      const profileMap = new Map<string, { full_name: string | null; avatar_url: string | null }>()
+      if (answerUserIds.length > 0) {
+        try {
+          const res = await fetch(`/api/public-profiles?ids=${encodeURIComponent(answerUserIds.join(','))}`)
+          if (res.ok) {
+            const json = await res.json()
+            ;(json.profiles || []).forEach((p: { id: string; full_name: string | null; avatar_url: string | null }) =>
+              profileMap.set(p.id, { full_name: p.full_name, avatar_url: p.avatar_url })
+            )
+          }
+        } catch {
+          // non-fatal fallback
+        }
+      }
+      setAnswers(rawAnswers.map((a: Answer) => ({
+        ...a,
+        profiles: profileMap.get(a.user_id) || { full_name: 'Student', avatar_url: null }
+      })))
     }
   }, [supabase, question.id])
 

@@ -82,7 +82,7 @@ export default function AboutPage() {
               Students preparing for semester exams at CIPET centers and engineering universities were relying on photocopied handwritten notes, blurry PDF scans of old handbooks, and fragmented YouTube playlists. Meanwhile, on the shop floor, machine operators and junior tooling engineers lacked quick digital calculators for clamp tonnages, mould shrinkage, and cooling cycles, having to guess or thumb through dense paper manuals.
             </p>
             <p>
-              I founded PolymerHub of India to build the unified platform our engineering community deserves. Over months of relentless development, I architected a comprehensive platform featuring {PLATFORM_COUNTS.subjects} subjects, {PLATFORM_COUNTS.lessons} curriculum lessons, 100+ 3D molecular structures, {PLATFORM_COUNTS.industrialCalculators} industrial calculators, {PLATFORM_COUNTS.astmTestingBenches} ASTM/ISO testing benches (plus {PLATFORM_COUNTS.processSimulators} interactive process visualizers), and dedicated GATE XE5 (Polymer Science and Engineering) preparation.
+              I founded PolymerHub of India to build the unified platform our engineering community deserves. Over months of relentless development, I architected a comprehensive platform featuring {PLATFORM_COUNTS.subjects} subjects, {PLATFORM_COUNTS.lessons} curriculum lessons, 100 3D molecular &amp; process models, {PLATFORM_COUNTS.industrialCalculators} industrial calculators, {PLATFORM_COUNTS.astmTestingBenches} ASTM/ISO testing benches (plus {PLATFORM_COUNTS.processSimulators} interactive process visualizers), and dedicated GATE XE5 (Polymer Science and Engineering) preparation.
             </p>
           </div>
         </section>

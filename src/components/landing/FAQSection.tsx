@@ -20,7 +20,7 @@ export default function FAQSection() {
     },
     {
       q: 'Who can use PolymerHub?',
-      a: 'PolymerHub is built for three primary groups: (1) B.Tech, M.Tech, and CIPET diploma students preparing for semester exams and vivas; (2) GATE XE5 (Polymer Science and Engineering) aspirants; and (3) Shop-floor tooling, injection moulding, and quality engineers working in manufacturing plants.',
+      a: 'PolymerHub is built for three primary groups: (1) B.Tech, M.Tech, and diploma polymer students preparing for semester exams and vivas; (2) GATE XE5 (Polymer Science and Engineering) aspirants; and (3) Shop-floor tooling, injection moulding, and quality engineers working in manufacturing plants.',
     },
     {
       q: 'Is PolymerHub free?',
@@ -28,19 +28,19 @@ export default function FAQSection() {
     },
     {
       q: 'What is included in Premium?',
-      a: `PolymerHub Premium unlocks all ${PLATFORM_COUNTS.premiumLessons} advanced/specialty Premium lessons (completing the ${PLATFORM_COUNTS.lessons}-lesson library), all ${PLATFORM_COUNTS.industrialCalculators} industrial engineering solvers, all ${PLATFORM_COUNTS.astmTestingBenches} virtual ASTM/ISO testing benches, specialty polymer specs, step-by-step GATE XE5 Q6–Q30 rationales (not yet expert-reviewed), and unlimited AI Polymer Copilot queries.`,
+      a: `PolymerHub Premium unlocks all ${PLATFORM_COUNTS.premiumLessons} advanced/specialty Premium lessons (completing the ${PLATFORM_COUNTS.lessons}-lesson library), all ${PLATFORM_COUNTS.industrialCalculators} industrial engineering solvers, all ${PLATFORM_COUNTS.astmTestingBenches} virtual ASTM/ISO testing benches, specialty polymer specs, step-by-step GATE XE5 Q6–Q30 rationales (not yet expert-reviewed), and AI Polymer Copilot queries without a daily cap, subject to fair use.`,
     },
     {
-      q: 'Is there only one Premium subscription?',
-      a: `Yes. We maintain a simple, transparent business model: one single Premium plan at ₹${PRICING_AMOUNTS.monthlyInr} per month (or ₹${PRICING_AMOUNTS.annualInr.toLocaleString('en-IN')} per year). We do not lock features behind multiple confusing enterprise tiers.`,
+      q: 'Is there only one Premium pass tier?',
+      a: `Yes. We keep pricing straightforward: one Premium one-time pass at ₹${PRICING_AMOUNTS.monthlyInr} for 30 days or ₹${PRICING_AMOUNTS.annualInr.toLocaleString('en-IN')} for 365 days, with no auto-renewal. We do not lock features behind multiple confusing tiers.`,
     },
     {
       q: 'How does PolymerHub help GATE XE5 aspirants?',
       a: 'PolymerHub provides paper-specific preparation tailored to GATE XE5 (Polymer Science and Engineering): official syllabus topic breakdown, mathematical derivations (Carothers equation, Flory-Huggins, rheology), daily numerical practice, and a 30-question 60-minute MCQ practice set (not yet expert-reviewed) with GATE MCQ marking (+1/+2, −1/3 and −2/3). Real GATE XE is 3 hours and also includes NAT and MSQ questions.',
     },
     {
-      q: 'Does PolymerHub cover college and CIPET learning topics?',
-      a: `Yes. The ${PLATFORM_COUNTS.subjects} subjects and ${PLATFORM_COUNTS.lessons} lessons align with curricula taught across CIPET centers (DPT, DPMT, PGD-PPT, B.Tech) and leading universities including ICT Mumbai, MIT-WPU Pune, Anna University, and HBTU Kanpur.`,
+      q: 'Does PolymerHub cover B.Tech and Diploma polymer topics?',
+      a: `Yes. The ${PLATFORM_COUNTS.subjects} subjects and ${PLATFORM_COUNTS.lessons} lessons are based on common B.Tech and Diploma polymer syllabi, covering polymer chemistry, processing, testing, and GATE XE5 preparation.`,
     },
     {
       q: 'Are the lessons suitable for beginners?',

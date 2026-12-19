@@ -141,7 +141,6 @@ export default function SubjectForumPage() {
       .from('forum_questions')
       .select(`
         *,
-        author:profiles(id, full_name, avatar_url),
         lesson:lessons(id, title, slug, order_index)
       `)
       .eq('subject_id', subject.id)
@@ -155,7 +154,27 @@ export default function SubjectForumPage() {
     const { data, error } = await query
 
     if (!error && data) {
-      setQuestions(data as unknown as ForumQuestion[])
+      const ids = Array.from(new Set(data.map((q: { user_id: string }) => q.user_id).filter(Boolean)))
+      const authorMap = new Map<string, Author>()
+      if (ids.length > 0) {
+        try {
+          const res = await fetch(`/api/public-profiles?ids=${encodeURIComponent(ids.join(','))}`)
+          if (res.ok) {
+            const json = await res.json()
+            ;(json.profiles || []).forEach((p: { id: string; full_name: string | null; avatar_url: string | null }) =>
+              authorMap.set(p.id, { id: p.id, full_name: p.full_name, avatar_url: p.avatar_url })
+            )
+          }
+        } catch {
+          // non-fatal fallback
+        }
+      }
+      setQuestions(
+        data.map((q: Omit<ForumQuestion, 'author'>) => ({
+          ...q,
+          author: authorMap.get(q.user_id) || { id: q.user_id, full_name: 'Student', avatar_url: null },
+        })) as ForumQuestion[]
+      )
     }
     setLoading(false)
   }, [subject, sort, supabase])
@@ -166,17 +185,34 @@ export default function SubjectForumPage() {
 
     const { data, error } = await supabase
       .from('forum_answers')
-      .select(`
-        *,
-        author:profiles(id, full_name, avatar_url)
-      `)
+      .select('*')
       .eq('question_id', activeQuestionId)
       .order('is_accepted', { ascending: false })
       .order('upvotes', { ascending: false })
       .order('created_at', { ascending: true })
 
     if (!error && data) {
-      setAnswers(data as unknown as ForumAnswer[])
+      const ids = Array.from(new Set(data.map((a: { user_id: string }) => a.user_id).filter(Boolean)))
+      const authorMap = new Map<string, Author>()
+      if (ids.length > 0) {
+        try {
+          const res = await fetch(`/api/public-profiles?ids=${encodeURIComponent(ids.join(','))}`)
+          if (res.ok) {
+            const json = await res.json()
+            ;(json.profiles || []).forEach((p: { id: string; full_name: string | null; avatar_url: string | null }) =>
+              authorMap.set(p.id, { id: p.id, full_name: p.full_name, avatar_url: p.avatar_url })
+            )
+          }
+        } catch {
+          // non-fatal fallback
+        }
+      }
+      setAnswers(
+        data.map((a: Omit<ForumAnswer, 'author'>) => ({
+          ...a,
+          author: authorMap.get(a.user_id) || { id: a.user_id, full_name: 'Student', avatar_url: null },
+        })) as ForumAnswer[]
+      )
     }
     setAnswersLoading(false)
   }, [activeQuestionId, supabase])

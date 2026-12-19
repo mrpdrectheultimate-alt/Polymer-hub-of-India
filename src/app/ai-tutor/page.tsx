@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect, useCallback } from 'react'
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase/client'
+import { hasActivePremium } from '@/lib/subscription'
 import type { Session } from '@supabase/supabase-js'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
@@ -322,11 +323,11 @@ export default function AITutorPage() {
       if (s) {
         const { data: profile } = await supabase
           .from('profiles')
-          .select('queries_used, subscription_status')
+          .select('queries_used, subscription_status, subscription_end_date')
           .eq('id', s.user.id)
           .single()
         if (profile) {
-          const isPremium = profile.subscription_status === 'premium' || profile.subscription_status === 'active'
+          const isPremium = hasActivePremium(profile)
           setQueryStatus({
             used: profile.queries_used ?? 0,
             limit: isPremium ? 9999 : 15,
@@ -596,7 +597,7 @@ export default function AITutorPage() {
                     {session.user.email?.split('@')[0]}
                   </p>
                   <p className="text-[10px] font-mono text-[#8a8a8a]">
-                    {queryStatus.isPremium ? 'Unlimited Pro Access' : `${queriesLeft} queries left`}
+                    {queryStatus.isPremium ? 'Premium Pass (No Daily Cap)' : `${queriesLeft} queries left`}
                   </p>
                 </div>
                 <Link href="/profile" className="text-xs text-blue-400 font-medium hover:underline">
@@ -608,7 +609,7 @@ export default function AITutorPage() {
                   href="/pricing"
                   className="block text-center py-1.5 bg-[#2563EB] hover:bg-blue-600 text-white rounded-lg text-[10px] font-bold font-mono transition-colors shadow-xs"
                 >
-                  Upgrade Unlimited (₹149/mo) →
+                  Upgrade Pass (₹149 / 30d) →
                 </Link>
               )}
             </div>

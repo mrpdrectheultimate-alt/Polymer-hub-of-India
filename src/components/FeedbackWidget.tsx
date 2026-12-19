@@ -153,10 +153,10 @@ export default function FeedbackWidget() {
           onClick={handleOpen}
           className={`fixed z-40 bg-[#2563EB] hover:bg-[#1D4ED8] text-white items-center gap-2 px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-full font-mono text-xs font-bold transition-all shadow-lg hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0 cursor-pointer ${
             isAiTutorPage 
-              ? 'hidden md:flex bottom-6 right-6' 
+              ? 'hidden md:flex bottom-20 right-6' 
               : isLessonPage
               ? 'flex bottom-[calc(1rem+env(safe-area-inset-bottom,0px))] left-4 sm:bottom-6 sm:left-6'
-              : 'flex bottom-[calc(1rem+env(safe-area-inset-bottom,0px))] right-4 sm:bottom-6 sm:right-6'
+              : 'flex bottom-[calc(4.75rem+env(safe-area-inset-bottom,0px))] right-4 sm:bottom-20 sm:right-6'
           }`}
         >
           <MessageSquarePlus className="w-4 h-4" />
@@ -166,10 +166,10 @@ export default function FeedbackWidget() {
 
       {/* Modern Feedback Modal */}
       {open && (
-        <div className={`fixed z-50 w-[calc(100vw-2rem)] sm:w-96 max-h-[85vh] overflow-y-auto bg-white border border-slate-200 rounded-3xl shadow-2xl animate-in slide-in-from-bottom-5 duration-200 font-sans ${
+        <div className={`fixed z-50 w-[calc(100vw-2rem)] sm:w-96 max-h-[80vh] overflow-y-auto bg-white border border-slate-200 rounded-3xl shadow-2xl animate-in slide-in-from-bottom-5 duration-200 font-sans ${
           isLessonPage
             ? 'bottom-4 left-4 sm:bottom-6 sm:left-6'
-            : 'bottom-4 right-4 sm:bottom-6 sm:right-6'
+            : 'bottom-20 right-4 sm:bottom-20 sm:right-6'
         }`}>
 
           {/* Header */}

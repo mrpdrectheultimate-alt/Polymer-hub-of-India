@@ -4,6 +4,8 @@ import { cookies } from 'next/headers'
 import { unstable_cache } from 'next/cache'
 import { createClient } from '@/lib/supabase/server'
 import { createPublicClient } from '@/lib/supabase/public'
+import { getAdminClient } from '@/lib/supabase/admin'
+import { hasActivePremium } from '@/lib/subscription'
 import {
   ArrowRight,
   ArrowLeft,
@@ -241,7 +243,9 @@ const getCachedSubject = unstable_cache(
 
 const getCachedSubjectLessonSummaries = unstable_cache(
   async (subjectId: string) => {
-    const supabase = createPublicClient()
+    const supabase = process.env.SUPABASE_SERVICE_ROLE_KEY
+      ? getAdminClient()
+      : createPublicClient()
     const { data } = await supabase
       .from('lessons')
       .select('id, title, slug, summary, order_index, is_premium')
@@ -283,10 +287,10 @@ export default async function SubjectDetailPage({
     if (session) {
       const { data: profile } = await supabase
         .from('profiles')
-        .select('subscription_status')
+        .select('subscription_status, subscription_end_date')
         .eq('id', session.user.id)
         .single()
-      isPremium = profile?.subscription_status === 'premium' || profile?.subscription_status === 'active'
+      isPremium = hasActivePremium(profile)
     }
   }
 
@@ -735,7 +739,7 @@ export default async function SubjectDetailPage({
                   Unlock All {totalLessons} Lessons in {subject.name}
                 </h2>
                 <p className="text-xs sm:text-sm text-slate-300 font-light">
-                  Includes all advanced subject lessons, 8 engineering calculators, 12 virtual ASTM benches, and unlimited AI queries.
+                  Includes all advanced subject lessons, 8 engineering calculators, 12 virtual ASTM benches, and AI queries without a daily cap, subject to fair use.
                 </p>
               </div>
 

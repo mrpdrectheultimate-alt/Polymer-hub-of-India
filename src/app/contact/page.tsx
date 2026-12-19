@@ -33,7 +33,7 @@ export default function ContactPage() {
     },
     {
       title: 'Institutional Campus & Enterprise',
-      desc: 'For college HODs, CIPET center administrators, and plastics company HR teams seeking group seat allocations.',
+      desc: 'For college HODs, department coordinators, and plastics company HR teams seeking group seat allocations.',
       email: 'enterprise@polymerhubofindia.com',
       badge: 'Campus Licences',
       sla: 'Response within 12 hours',

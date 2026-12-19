@@ -50,7 +50,7 @@ export default function AiTutorClient({ initialQueriesUsed, isPremium, userFullN
 
     // If free and query limit exceeded, block client side
     if (!isPremium && queriesUsed >= maxQueries) {
-      setError('You have reached your limit of 5 free queries for today. Upgrade to Premium for unlimited tutor queries!')
+      setError('You have reached your daily limit for today. Upgrade to a Premium pass for AI Tutor queries without a daily cap, subject to fair use!')
       return
     }
 
@@ -101,7 +101,7 @@ export default function AiTutorClient({ initialQueriesUsed, isPremium, userFullN
             </div>
             <div>
               <h2 className="font-bold text-sm">PolymerHub AI Tutor</h2>
-              <p className="text-[9px] text-blue-200">Trained on standard CIPET & B.Tech notes</p>
+              <p className="text-[9px] text-blue-200">AI-generated answers. Verify with your textbook.</p>
             </div>
           </div>
 
@@ -109,7 +109,7 @@ export default function AiTutorClient({ initialQueriesUsed, isPremium, userFullN
             {isPremium ? (
               <span className="bg-emerald-500/20 text-emerald-200 font-semibold px-2.5 py-1 rounded-full border border-emerald-500/30 flex items-center gap-1 text-[10px]">
                 <Sparkles className="w-3 h-3 text-yellow-400" />
-                Unlimited Active
+                No Daily Cap Active
               </span>
             ) : (
               <span className="bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700 flex items-center gap-1 text-[10px] font-semibold">
@@ -180,7 +180,7 @@ export default function AiTutorClient({ initialQueriesUsed, isPremium, userFullN
                     href="/pricing"
                     className="block font-bold text-[#F97316] hover:underline mt-1.5"
                   >
-                    Unlock Unlimited Queries Now →
+                    Remove Daily Query Cap →
                   </Link>
                 )}
               </div>
@@ -249,16 +249,16 @@ export default function AiTutorClient({ initialQueriesUsed, isPremium, userFullN
           <div className="bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-100 rounded-3xl p-6 shadow-sm space-y-3">
             <div className="text-amber-800 font-extrabold text-xs flex items-center gap-1.5">
               <Sparkles className="w-4 h-4 text-[#F97316]" />
-              Need Unlimited Queries?
+              Need Higher AI Query Limits?
             </div>
             <p className="text-[11px] text-amber-700/80 leading-relaxed">
-              Upgrade to Premium for ₹149/month and remove all daily limits. Get unlimited answers grounded in B.Tech PPE notes.
+              Upgrade to a ₹149 / 30-day pass for AI Tutor access without a daily cap, subject to fair use.
             </p>
             <Link
               href="/pricing"
               className="w-full inline-flex items-center justify-center gap-1.5 bg-[#F97316] hover:bg-[#EA6C0A] text-white text-xs font-bold py-2.5 rounded-xl transition-all shadow-md shadow-orange-950/10"
             >
-              Get Unlimited AI Tutor <ArrowRight className="w-3.5 h-3.5" />
+              Get 30-Day AI Tutor Pass <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
         )}

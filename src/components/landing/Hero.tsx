@@ -23,7 +23,7 @@ export default function Hero({ realSignupCount }: { realSignupCount?: number }) 
         {/* 1. Top Launch Pill */}
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-mono font-bold tracking-wider shadow-xs">
           <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-          ✨ India&apos;s Dedicated Polymer Engineering Ecosystem &middot; Waitlist Open
+          ✨ India&apos;s Dedicated Polymer Engineering Ecosystem &middot; Open Access
         </div>
 
         {/* 2. Grand Centered Headline */}
@@ -43,9 +43,9 @@ export default function Hero({ realSignupCount }: { realSignupCount?: number }) 
         <div className="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-2 rounded-2xl bg-slate-50 border border-slate-200 text-xs font-mono text-slate-700 shadow-2xs">
           <span className="font-bold text-emerald-700">100% Free Core Access</span>
           <span className="text-slate-300">&middot;</span>
-          <span>Single Transparent ₹149/mo Plan</span>
+          <span>One-time pass: ₹149 / 30 days</span>
           <span className="text-slate-300">&middot;</span>
-          <span className="text-amber-700 font-semibold">Priority Launch Perks Active</span>
+          <span className="text-amber-700 font-semibold">₹1,429 / 365 days &middot; No auto-renewal</span>
         </div>
 
         {/* 5. Centered Waitlist Intake Form (Front & Center) */}

@@ -6,9 +6,9 @@ import MarketSparkline from '@/components/MarketSparkline'
 import {
   TODAY_CURATED_UPDATES,
   DEFAULT_TICKER_DATA,
-  DEFAULT_ON_THIS_DAY,
   DEFAULT_EXECUTIVE_DIGEST,
   INDIAN_POLYMER_PRICES,
+  isVerifiedArticleItem,
   type TickerBenchmarkItem,
   type PolymerPriceIndex,
   type OnThisDayInfo,
@@ -79,19 +79,13 @@ function LiveTicker({
   tickerData: TickerBenchmarkItem[]
   dateLabel?: string
 }) {
-  const displayDate =
-    dateLabel ||
-    new Date().toLocaleDateString('en-IN', {
-      timeZone: 'Asia/Kolkata',
-      day: 'numeric',
-      month: 'short',
-      year: 'numeric',
-    })
+  if (!tickerData || tickerData.length === 0) return null
+
   return (
     <div className="bg-[#070F1E] border-b-2 border-slate-900 overflow-hidden h-11 flex items-center select-none">
       <div className="bg-[#F5C518] text-slate-950 font-mono text-xs font-black px-4 h-full flex items-center gap-1.5 flex-shrink-0 border-r-2 border-slate-900 uppercase tracking-widest z-10 shadow-md">
         <span className="w-2 h-2 rounded-full bg-amber-600 animate-pulse" />
-        Indicative Spot Benchmarks ({displayDate})
+        Indicative Benchmarks
       </div>
       <div className="overflow-hidden flex-1">
         <div className="flex animate-ticker whitespace-nowrap items-center">
@@ -100,6 +94,7 @@ function LiveTicker({
               <span className="text-white font-bold">{item.name}</span>
               <span className="text-amber-400 font-bold">{item.price}</span>
               <span className={`font-bold text-[10px] ${item.isUp ? 'text-emerald-400' : 'text-rose-400'}`}>{item.change}</span>
+              <span className="text-[10px] text-slate-400">Indicative · {item.source} ({item.date})</span>
               <MarketSparkline isUp={item.isUp} points={item.points} width={64} height={20} />
             </div>
           ))}
@@ -139,16 +134,20 @@ export default async function TodayPage() {
     }
   }
 
-  const tickerData = snapshot.tickerData?.length ? snapshot.tickerData : DEFAULT_TICKER_DATA
-  const polymerPrices = snapshot.polymerPrices?.length ? snapshot.polymerPrices : INDIAN_POLYMER_PRICES
-  const onThisDay = snapshot.onThisDay || DEFAULT_ON_THIS_DAY
+  const tickerData = (snapshot.tickerData?.length ? snapshot.tickerData : DEFAULT_TICKER_DATA)
+    .filter((item) => Boolean(item.source?.trim() && item.date?.trim()))
+  const polymerPrices = (snapshot.polymerPrices?.length ? snapshot.polymerPrices : INDIAN_POLYMER_PRICES)
+    .filter((item) => Boolean(item.source?.trim() && item.date?.trim()))
+  const onThisDay = snapshot.onThisDay?.sourceUrl ? snapshot.onThisDay : null
   const executiveDigest = snapshot.executiveDigest || DEFAULT_EXECUTIVE_DIGEST
 
   const rawList = (updatesData && updatesData.length > 0)
     ? (updatesData as unknown as DBUpdate[])
     : TODAY_CURATED_UPDATES
 
-  const items = rawList.map((item) => ({
+  const items = rawList
+    .filter((item) => isVerifiedArticleItem(item))
+    .map((item) => ({
     id: item.id,
     headline: item.headline,
     summary: item.summary,
@@ -197,7 +196,7 @@ export default async function TodayPage() {
             </h1>
 
             <p className="text-sm sm:text-base text-slate-300 max-w-2xl leading-relaxed font-light">
-              Curated daily breakthroughs in Indian manufacturing, EPR policies, biopolymer patents, and global research &mdash; connected directly to your B.Tech syllabus.
+              Curated daily news from Indian manufacturing, EPR policy and global polymer research, with a source link on every story.
             </p>
           </div>
 

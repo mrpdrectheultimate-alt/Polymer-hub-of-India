@@ -14,7 +14,7 @@ export default function CommunitySection() {
             Learn together. Grow together.
           </h2>
           <p className="text-slate-600 text-base sm:text-lg mt-3 font-sans leading-relaxed">
-            Connect with polymer science students, CIPET trainees, and industrial converters across India. Never prepare or troubleshoot alone.
+            Connect with polymer science students and industrial processing professionals across India. Never prepare or troubleshoot alone.
           </p>
         </div>
 
@@ -38,7 +38,7 @@ export default function CommunitySection() {
               </h3>
 
               <p className="text-xs sm:text-sm text-slate-600 font-sans leading-relaxed mb-6">
-                Official community for B.Tech, Diploma, and CIPET plastics &amp; polymer engineering students across India. Daily morning formulas, spot price intelligence, and platform updates.
+                Community channel for B.Tech, M.Tech, and Diploma plastics &amp; polymer engineering students across India. Daily morning formulas, spot price intelligence, and platform updates.
               </p>
 
               <div className="space-y-2.5 text-xs font-mono text-slate-700 mb-8">

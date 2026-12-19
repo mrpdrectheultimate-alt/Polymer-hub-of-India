@@ -3,6 +3,7 @@
 import { useState, useEffect, useMemo } from 'react'
 import Link from 'next/link'
 import { motion, AnimatePresence } from 'framer-motion'
+import { hasActivePremium } from '@/lib/subscription'
 import { 
   ArrowRight, 
   Sparkles, 
@@ -151,10 +152,10 @@ export default function SimulationsPage() {
         try {
           const { data: profile } = await supabase
             .from('profiles')
-            .select('subscription_status')
+            .select('subscription_status, subscription_end_date')
             .eq('id', session.user.id)
             .single()
-          setIsPremium(profile?.subscription_status === 'premium' || profile?.subscription_status === 'active')
+          setIsPremium(hasActivePremium(profile))
         } catch (err) {
           console.warn('Subscription fetch error:', err)
         }
@@ -236,8 +237,8 @@ export default function SimulationsPage() {
             </h1>
 
             <p className="text-sm sm:text-base md:text-lg text-slate-300 mt-4 max-w-2xl leading-relaxed font-light">
-              High-fidelity mechanical tensile pulls, MFI melt flow, DSC crystallization, Izod impact strikes, 
-              and GPC molecular weight distributions &mdash; grounded in international ASTM &amp; ISO standards.
+              Simulated tests for mechanical tensile pulls, MFI melt flow, DSC crystallization, Izod impact strikes,
+              and GPC molecular weight distributions &mdash; based on common ASTM &amp; ISO methods.
             </p>
 
             {/* Metrics */}
@@ -268,7 +269,7 @@ export default function SimulationsPage() {
                 🟢 3 Core ASTM Labs — Free on the Free tier
               </span>
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30 text-[11px] font-mono font-bold">
-                ⭐ 9 Advanced Benches in Premium (₹149/mo)
+                ⭐ 9 Advanced Benches in Premium (₹149 / 30 days)
               </span>
               <Link
                 href="/pricing"
@@ -572,7 +573,7 @@ export default function SimulationsPage() {
 
           {/* Learning Objectives Box */}
           <div className="p-6 bg-white border-t border-slate-200">
-            <p className="text-xs font-mono font-bold text-[#2563EB] uppercase tracking-wider mb-2">Core Experimental Competencies Acquired</p>
+            <p className="text-xs font-mono font-bold text-[#2563EB] uppercase tracking-wider mb-2">Concepts You Practise</p>
             <div className="flex flex-wrap gap-2">
               {[
                 "ASTM / ISO Standard Specimen Dimensions",
@@ -600,7 +601,7 @@ export default function SimulationsPage() {
             <div className="flex items-center gap-2.5">
               <BookMarked className="h-6 w-6 text-[#2563EB]" />
               <div>
-                <span className="text-xs font-mono font-bold text-[#2563EB] uppercase tracking-wider">Permanent Research Records</span>
+                <span className="text-xs font-mono font-bold text-[#2563EB] uppercase tracking-wider">Saved Lab Notebook</span>
                 <h2 className="text-xl sm:text-2xl font-black text-[#111827]">Virtual Lab Notebook</h2>
               </div>
             </div>
@@ -759,7 +760,7 @@ function LockedBenchCard({ bench }: { bench: LabBenchItem }) {
             </span>
           </div>
           <p className="text-xs text-slate-300 font-sans">
-            Full thermal calorimetry (DSC/TGA), HDT/Vicat deflection, 8 engineering calculators, and unlimited AI tutor queries for one simple monthly rate.
+            Full thermal calorimetry (DSC/TGA), HDT/Vicat deflection, 8 engineering calculators, and AI tutor access without a daily cap (subject to fair use) for one 30-day pass.
           </p>
         </div>
 
@@ -768,7 +769,7 @@ function LockedBenchCard({ bench }: { bench: LabBenchItem }) {
             href="/upgrade"
             className="w-full md:w-auto px-6 py-3.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-mono font-bold text-xs uppercase tracking-wider rounded-xl transition-all shadow-lg text-center flex items-center justify-center gap-2 hover:translate-y-[-1px]"
           >
-            <span>Upgrade to Premium (₹149/mo)</span>
+            <span>Upgrade to Premium (₹149 / 30d)</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>

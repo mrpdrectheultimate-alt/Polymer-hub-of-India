@@ -17,7 +17,7 @@ export const CONTACT_CHANNELS: Record<ContactChannel, ChannelMeta> = {
     channel: 'support',
     email: 'support@polymerhubofindia.com',
     title: 'PolymerHub Support Desk',
-    subtitle: 'Technical assistance, simulator issues, account access, or subscription inquiries.',
+    subtitle: 'Technical assistance, simulator issues, account access, or pass & billing inquiries.',
     defaultSubject: '[Technical Support] ',
     badgeLabel: 'Technical Support',
     badgeClass: 'bg-blue-50 text-blue-700 border-blue-200',

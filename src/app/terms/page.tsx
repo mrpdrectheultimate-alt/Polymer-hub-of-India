@@ -25,7 +25,7 @@ export default function TermsPage() {
             Terms of Service &amp; User Agreement
           </h1>
           <p className="text-slate-300 text-sm sm:text-base max-w-2xl font-light">
-            Effective Date: August 2026 &middot; Governed under the Information Technology Act, 2000 and the Laws of India.
+            Effective Date: August 2026 &middot; Governed by the laws of India.
           </p>
         </div>
       </div>
@@ -93,11 +93,11 @@ export default function TermsPage() {
           <ul className="space-y-2 text-xs sm:text-sm text-slate-700">
             <li className="flex items-start gap-2">
               <CheckCircle2 className="w-4 h-4 text-blue-600 mt-0.5 flex-shrink-0" />
-              <span>Each free account receives up to 15 AI queries per day to guarantee server availability for all students.</span>
+              <span>Guests receive up to 10 AI queries per day (enforced per network IP and browser session), and each free account receives up to 15 AI queries per day.</span>
             </li>
             <li className="flex items-start gap-2">
               <CheckCircle2 className="w-4 h-4 text-blue-600 mt-0.5 flex-shrink-0" />
-              <span>Premium pass holders receive unlimited manual study queries subject to fair-use protections against automated scraping, scripted bulk querying, or account sharing.</span>
+              <span>Premium pass holders are protected from automated abuse by fair-use rate limits of up to 10 requests per minute and 150 queries per day (resetting daily).</span>
             </li>
             <li className="flex items-start gap-2">
               <CheckCircle2 className="w-4 h-4 text-blue-600 mt-0.5 flex-shrink-0" />
@@ -106,20 +106,20 @@ export default function TermsPage() {
           </ul>
         </section>
 
-        {/* Section 4: Subscriptions, Payments & Refunds */}
+        {/* Section 4: One-Time Passes, Payments & Refunds */}
         <section className="bg-white border-2 border-slate-900 rounded-2xl p-6 sm:p-8 shadow-sm space-y-4">
           <h2 className="font-display text-xl sm:text-2xl font-black text-slate-900 flex items-center gap-2">
-            <span className="text-blue-600 font-mono text-base">04.</span> Subscriptions, Payments &amp; Cancellation
+            <span className="text-blue-600 font-mono text-base">04.</span> One-Time Passes, Payments &amp; Refunds
           </h2>
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
             {LEGAL_PREMIUM_SUMMARY} {ACCESS_PROMISE.noCertificatesNote}
           </p>
           <div className="bg-emerald-50 border border-emerald-200 p-4 rounded-xl text-xs sm:text-sm text-emerald-950 space-y-2">
             <p className="font-bold flex items-center gap-1.5 text-emerald-800">
-              <ShieldCheck className="w-4 h-4" /> 7-Day Money-Back Guarantee &amp; Cancellation Policy
+              <ShieldCheck className="w-4 h-4" /> 7-Day Money-Back Guarantee &amp; Pass Expiry Policy
             </p>
             <p className="text-emerald-900 leading-relaxed">
-              If you are unsatisfied with your Premium subscription for any reason within 7 days of initial purchase, contact support@polymerhubofindia.com for a full, no-questions-asked refund processed via Razorpay. For detailed claim steps, bank turnaround times, and cancellation rules, review our dedicated policy:
+              Premium is a one-time pass: ₹149 for 30 days or ₹1,429 for 365 days. It does not renew automatically. If you are unsatisfied with your pass within 7 calendar days of purchase, contact support@polymerhubofindia.com for a full refund via Razorpay; when a refund is processed, your Premium access ends and your account returns to the free tier. For detailed claim steps and settlement timelines, review our policy:
             </p>
             <Link
               href="/refund"
@@ -204,18 +204,17 @@ export default function TermsPage() {
           </ul>
         </section>
 
-        {/* Section 8: Legal Jurisdiction & Statutory Grievance Redressal */}
+        {/* Section 8: Jurisdiction & Grievance Contact */}
         <section className="bg-slate-900 text-white rounded-2xl p-6 sm:p-8 border-2 border-slate-900 shadow-xl space-y-4">
-          <h3 className="font-display text-xl font-bold text-amber-400">08. Jurisdiction &amp; Statutory Grievance Redressal</h3>
+          <h3 className="font-display text-xl font-bold text-amber-400">08. Jurisdiction &amp; Grievance Contact</h3>
           <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-light">
-            These Terms are governed by the laws of India, including the Indian Copyright Act 1957 (Sec 52 Fair Dealing), Information Technology Act 2000 (Sec 79 Intermediary Protection), and DPDP Act 2023. Any dispute shall be subject to the exclusive jurisdiction of the competent courts of India.
+            These Terms are governed by the laws of India. Any dispute shall be subject to the exclusive jurisdiction of the competent courts of India.
           </p>
           
           <div className="bg-slate-800/80 p-4 rounded-xl border border-slate-700 text-xs font-mono text-slate-300 space-y-1">
-            <p className="text-amber-400 font-bold uppercase text-[10px]">Statutory Grievance Officer (IT Rules 2021):</p>
-            <p><strong>Officer Name:</strong> Mr. L.P.K. Naidu (Director &amp; Designated Compliance Officer)</p>
-            <p><strong>Nodal Office:</strong> Technology Hub, Visakhapatnam, Andhra Pradesh – 530003, India</p>
-            <p><strong>Grievance Email:</strong> <a href="mailto:grievance@polymerhubofindia.com" className="text-blue-400 hover:underline">grievance@polymerhubofindia.com</a></p>
+            <p className="text-amber-400 font-bold uppercase text-[10px]">Grievance Contact:</p>
+            <p><strong>Name:</strong> Mr. L.P.K. Naidu (Founder)</p>
+            <p><strong>Email:</strong> <a href="mailto:grievance@polymerhubofindia.com" className="text-blue-400 hover:underline">grievance@polymerhubofindia.com</a></p>
             <p><strong>Response Timelines:</strong> Acknowledgment within 24 hours &middot; Final resolution within 15 working days.</p>
           </div>
 

@@ -42,8 +42,8 @@ const FAQ_DATA: FAQCategory[] = [
         a: 'The curriculum spans three structured tiers: Foundation (Polymer Chemistry, Structure & Properties), Core Engineering Fundamentals (Processing, Mould Design, Testing, Rheology, Rubber Technology, Packaging, Additives, and Composites), and Applied/Advanced Topics (Medical Plastics, Recycling, Bioprocessing, Robotics, Digital Twins, Color Science, LCA, and Entrepreneurship).'
       },
       {
-        q: 'Does PolymerHub cover the official AICTE and CIPET syllabi?',
-        a: 'Yes. The 216 lessons directly map to AICTE Model Guidelines and the standardized curricula used across CIPET centers (DPT, DPMT, PGD-PPT, B.Tech) as well as university departments such as ICT Mumbai, MIT-WPU, Anna University, and HBTU Kanpur.'
+        q: 'Does PolymerHub cover standard B.Tech and Diploma polymer syllabi?',
+        a: 'Yes. The 216 lessons are based on common B.Tech and Diploma polymer syllabi, covering polymer chemistry, processing, testing, moulds, and GATE XE5 preparation topics.'
       },
       {
         q: 'How is lesson completion tracked?',
@@ -82,11 +82,11 @@ const FAQ_DATA: FAQCategory[] = [
     ]
   },
   {
-    title: 'Subscriptions & Billing',
+    title: 'Premium Passes & Billing',
     items: [
       {
-        q: `What does the ₹${PRICING_AMOUNTS.monthlyInr}/month Premium plan include?`,
-        a: `Premium gives serious engineers and GATE aspirants full access to all ${PLATFORM_COUNTS.premiumLessons} advanced/specialty Premium lessons, all ${PLATFORM_COUNTS.industrialCalculators} industrial engineering solvers, ${PLATFORM_COUNTS.astmTestingBenches} virtual ASTM/ISO testing benches, specialty polymer data, step-by-step GATE XE5 Q6–Q30 rationales (not yet expert-reviewed), and unlimited AI Copilot queries.`
+        q: `What does the ₹${PRICING_AMOUNTS.monthlyInr} / 30-day Premium pass include?`,
+        a: `Premium gives serious engineers and GATE aspirants full access to all ${PLATFORM_COUNTS.premiumLessons} advanced/specialty Premium lessons, all ${PLATFORM_COUNTS.industrialCalculators} industrial engineering solvers, ${PLATFORM_COUNTS.astmTestingBenches} virtual ASTM/ISO testing benches, specialty polymer data, step-by-step GATE XE5 Q6–Q30 rationales (not yet expert-reviewed), and AI Copilot queries without a daily cap, subject to fair use.`
       },
       {
         q: 'What is your refund policy?',

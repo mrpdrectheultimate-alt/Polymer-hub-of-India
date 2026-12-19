@@ -5,18 +5,18 @@ export default function ComparisonTable({ realSignupCount }: { realSignupCount?:
   const features = [
     {
       name: 'Structured University Curriculum',
-      desc: `${PLATFORM_COUNTS.subjects} subjects & ${PLATFORM_COUNTS.lessons} lessons mapped to Indian college & CIPET syllabi`,
-      youtube: 'Fragmented playlists',
-      textbooks: 'Dense, static text',
-      coaching: 'Generic engineering only',
+      desc: `${PLATFORM_COUNTS.subjects} subjects & ${PLATFORM_COUNTS.lessons} lessons based on Indian polymer engineering degree & diploma curricula`,
+      youtube: 'Standalone video lessons',
+      textbooks: 'Static text',
+      coaching: 'Broad exam coaching',
       polymerhub: `Complete ${PLATFORM_COUNTS.lessons}-lesson sequence`,
     },
     {
       name: 'Master Formula Library with Derivations',
       desc: `${PLATFORM_COUNTS.canonicalFormulas} canonical LaTeX formulas with step-by-step proofs and interactive calculators`,
       youtube: false,
-      textbooks: 'Unverified manual proofs',
-      coaching: 'Brief summary sheets',
+      textbooks: 'Static proofs',
+      coaching: 'Printed summary sheets',
       polymerhub: `${PLATFORM_COUNTS.canonicalFormulas} canonical LaTeX formulas`,
     },
     {
@@ -29,17 +29,17 @@ export default function ComparisonTable({ realSignupCount }: { realSignupCount?:
     },
     {
       name: 'Dedicated GATE XE5 (Polymer Science and Engineering) CBT Engine',
-      desc: 'Official 60-minute timed mock tests, NAT questions, and negative marking',
+      desc: '60-minute timed MCQ practice set with virtual scientific calculator and negative marking',
       youtube: false,
       textbooks: false,
-      coaching: 'General aptitude only',
-      polymerhub: 'Full GATE XE5 simulated CBT',
+      coaching: 'General exam prep',
+      polymerhub: 'Simulated GATE XE5 MCQ practice',
     },
     {
       name: 'Moulding Defect Diagnostic Matrices',
       desc: '24 shop-floor injection moulding defects with parameter adjustments',
-      youtube: 'Scattered clips',
-      textbooks: 'High-level theory only',
+      youtube: 'Individual topic videos',
+      textbooks: 'Reference theory',
       coaching: false,
       polymerhub: 'Rosato-grounded decision tree',
     },
@@ -54,8 +54,8 @@ export default function ComparisonTable({ realSignupCount }: { realSignupCount?:
     {
       name: '3D Molecular & Machine Simulator',
       desc: 'Interactive 3D crystal structures, repeat units, and machine assemblies',
-      youtube: 'Static video clips',
-      textbooks: '2D flat diagrams',
+      youtube: 'Video demonstrations',
+      textbooks: 'Static 2D diagrams',
       coaching: false,
       polymerhub: 'Interactive 3D WebGL viewer',
     },
@@ -173,15 +173,10 @@ export default function ComparisonTable({ realSignupCount }: { realSignupCount?:
         {/* Bottom CTA Hook */}
         <div className="mt-8 text-center">
           <a
-            href="#waitlist"
+            href="/signup"
             className="inline-flex items-center gap-2 text-xs font-mono font-bold text-blue-600 hover:text-blue-800 transition-colors uppercase tracking-wider"
           >
-            <span>
-              {realSignupCount !== undefined && realSignupCount >= 1
-                ? `Lock in your free access alongside ${realSignupCount} early registered learners`
-                : 'Lock in your free access on the priority launch cohort'}{' '}
-              &rarr;
-            </span>
+            <span>Start with the Free Core Tier &rarr;</span>
           </a>
         </div>
 

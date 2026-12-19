@@ -20,7 +20,7 @@ export const HOMEPAGE_MAP_CARDS: HomepageMapCard[] = [
     secondaryLinks: [
       { label: `GATE ${GATE_CONFIG.paperCode} Mock Arena`, link: '/gate-mock', badge: '30 Qs · 60m' },
       { label: 'GATE Formula Cheat Sheet', link: '/formulas/sheet', badge: 'Print PDF' },
-      { label: 'Practice MCQs by Topic', link: '/practice', badge: '1,080+ MCQs' },
+      { label: 'Practice questions in every lesson and topic quizzes', link: '/practice', badge: 'Quizzes' },
       { label: 'Syllabus Section Map', link: '/start#gate-sections', badge: '9 Sections' }
     ]
   },
@@ -50,7 +50,7 @@ export const HOMEPAGE_MAP_CARDS: HomepageMapCard[] = [
     icon: 'Wrench',
     title: 'Use Engineering Tools',
     subtitle: 'Calculators · Formulas · Specs',
-    description: `${PLATFORM_COUNTS.canonicalFormulas} canonical formulas · ${PLATFORM_COUNTS.industrialCalculators} industrial calculators · Rosato moulding defect troubleshooter · 35+ ASTM polymer specs.`,
+    description: `${PLATFORM_COUNTS.canonicalFormulas} canonical formulas · ${PLATFORM_COUNTS.industrialCalculators} industrial calculators · Rosato moulding defect troubleshooter · 50 polymers (Materials) · 13 resins (Comparator).`,
     color: '#CA8A04',
     bgColor: '#FEFCE8',
     borderColor: '#FEF08A',
@@ -62,7 +62,7 @@ export const HOMEPAGE_MAP_CARDS: HomepageMapCard[] = [
       { label: 'Master Formula Library', link: '/formulas', badge: `${PLATFORM_COUNTS.canonicalFormulas} Formulas` },
       { label: 'Injection & Cooling Calculators', link: '/calculators', badge: `${PLATFORM_COUNTS.industrialCalculators} Calculators` },
       { label: 'Defect Troubleshooter', link: '/troubleshooter', badge: 'Rosato Guide' },
-      { label: 'Property Comparator', link: '/comparator', badge: '35+ Resins' }
+      { label: 'Property Comparator', link: '/comparator', badge: '13 Resins' }
     ]
   },
   {
@@ -70,7 +70,7 @@ export const HOMEPAGE_MAP_CARDS: HomepageMapCard[] = [
     icon: 'MessageCircle',
     title: 'Ask & Connect',
     subtitle: 'AI Tutor · Forum · Careers',
-    description: 'Instant AI problem solving · CIPET & student Q&A forum · Specialized polymer career tracks & student portfolios.',
+    description: 'Instant AI problem solving · Student Q&A forum · Specialized polymer career tracks & student portfolios.',
     color: '#15803D',
     bgColor: '#F0FDF4',
     borderColor: '#BBF7D0',
@@ -81,7 +81,7 @@ export const HOMEPAGE_MAP_CARDS: HomepageMapCard[] = [
     secondaryLinks: [
       { label: 'Ask Polymer AI Copilot', link: '/ai-tutor', badge: 'Instant AI' },
       { label: 'Student Q&A Forum', link: '/forum', badge: 'Community' },
-      { label: 'Plastics Career Pathways', link: '/careers', badge: '₹4–40 LPA' },
+      { label: 'Plastics Career Pathways', link: '/careers', badge: '6 Tracks' },
       { label: 'Student Projects Showcase', link: '/projects', badge: 'Portfolios' }
     ]
   }

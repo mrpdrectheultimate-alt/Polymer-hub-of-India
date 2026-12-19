@@ -103,10 +103,10 @@ export default function WhyPolymerHub() {
             </div>
 
             <a
-              href="#waitlist"
+              href="/signup"
               className="px-8 py-4 rounded-xl bg-white hover:bg-blue-50 text-blue-900 font-mono font-bold text-xs uppercase tracking-wider transition-all flex items-center gap-2 shadow-lg hover:shadow-xl shrink-0"
             >
-              <span>Join Priority Waitlist</span>
+              <span>Start Learning Free</span>
               <ArrowRight className="w-4 h-4 text-blue-600" />
             </a>
           </div>

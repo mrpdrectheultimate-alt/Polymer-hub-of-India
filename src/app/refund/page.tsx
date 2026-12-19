@@ -5,7 +5,7 @@ import { LEGAL_PREMIUM_SUMMARY } from '@/lib/config/premium-features'
 
 export const metadata = {
   title: 'Cancellation, Refund & Digital Delivery Policy | PolymerHub',
-  description: 'Official Cancellation, Refund, and Digital Fulfillment Policy for PolymerHub subscriptions under the Consumer Protection (E-Commerce) Rules, 2020 and RBI Payment Aggregator Guidelines.',
+  description: 'Official Cancellation, Refund, and Digital Fulfillment Policy for PolymerHub one-time Premium passes under the Consumer Protection (E-Commerce) Rules, 2020 and RBI Payment Aggregator Guidelines.',
 }
 
 export default function RefundPolicyPage() {
@@ -25,7 +25,7 @@ export default function RefundPolicyPage() {
             Cancellation, Refund &amp; Digital Fulfillment Policy
           </h1>
           <p className="text-slate-300 text-sm sm:text-base max-w-2xl font-light">
-            Effective Date: August 2026 &middot; Compliant with the Consumer Protection (E-Commerce) Rules, 2020 and RBI Guidelines for Payment Aggregators (Razorpay).
+            Effective Date: August 2026 &middot; Published refund terms (payments processed via Razorpay).
           </p>
         </div>
       </div>
@@ -42,7 +42,7 @@ export default function RefundPolicyPage() {
             100% Risk-Free 7-Day Money-Back Guarantee
           </h3>
           <p className="text-xs sm:text-sm text-emerald-900 leading-relaxed font-normal">
-            At PolymerHub of India, we are committed to providing the highest quality engineering education. If you subscribe to our Premium Monthly (₹149) or Premium Annual (₹1,429) plan and feel the platform does not meet your academic or professional expectations, you are entitled to a full, no-questions-asked refund within <strong>7 calendar days</strong> from the transaction date.
+            At PolymerHub of India, we are committed to providing the highest quality engineering education. If you purchase a one-time Premium 30-Day Pass (₹149) or 365-Day Annual Pass (₹1,429) and feel the platform does not meet your academic or professional expectations, you are entitled to a full, no-questions-asked refund within <strong>7 calendar days</strong> from the transaction date.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
             <div className="bg-white/80 p-3 rounded-xl border border-emerald-200 text-xs">
@@ -84,34 +84,14 @@ export default function RefundPolicyPage() {
           </ul>
         </section>
 
-        {/* Section 2: Cancellation Policy */}
+        {/* Section 2: One-Time Pass & Non-Renewal Policy */}
         <section className="bg-white border-2 border-slate-900 rounded-2xl p-6 sm:p-8 shadow-sm space-y-4">
           <h2 className="font-display text-xl sm:text-2xl font-black text-slate-900 flex items-center gap-2">
-            <span className="text-blue-600 font-mono text-base">02.</span> Subscription Cancellation Policy
+            <span className="text-blue-600 font-mono text-base">02.</span> One-Time Pass &amp; Non-Renewal Policy
           </h2>
-          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            You maintain full autonomy over your subscription and can cancel recurring renewals at any time:
+          <p className="text-xs sm:text-sm text-slate-700 leading-relaxed bg-slate-50 p-4 rounded-xl border border-slate-200">
+            Passes are one-time purchases and do not renew, so there is nothing to cancel. Your access runs until the end date of your pass. Refunds are for the full amount, requested within 7 calendar days of payment. When a refund is processed, your Premium access ends and your account returns to the free tier. Your free lessons and progress stay.
           </p>
-          <div className="space-y-3 text-xs sm:text-sm text-slate-700 bg-slate-50 p-4 rounded-xl border border-slate-200">
-            <div className="flex items-start gap-2">
-              <Clock className="w-4 h-4 text-blue-600 mt-0.5 flex-shrink-0" />
-              <div>
-                <strong className="text-slate-900">Cancel Anytime from Profile:</strong>
-                <p className="text-slate-600 mt-0.5">
-                  Navigate to your <Link href="/profile" className="text-blue-600 underline font-semibold">Profile Settings</Link> or contact our billing desk to cancel recurring renewal.
-                </p>
-              </div>
-            </div>
-            <div className="flex items-start gap-2">
-              <CheckCircle2 className="w-4 h-4 text-emerald-600 mt-0.5 flex-shrink-0" />
-              <div>
-                <strong className="text-slate-900">Access Retention Through Billing Period:</strong>
-                <p className="text-slate-600 mt-0.5">
-                  When you cancel, your premium privileges remain completely active until the end of your prepaid billing period (end of the monthly or annual cycle). You will never be billed again.
-                </p>
-              </div>
-            </div>
-          </div>
         </section>
 
         {/* Section 3: Refund Claims & Settlement Timelines */}
@@ -182,34 +162,10 @@ export default function RefundPolicyPage() {
           </ul>
         </section>
 
-        {/* Section 5: Landing Page Waitlist */}
-        <section className="bg-white border-2 border-slate-900 rounded-2xl p-6 sm:p-8 shadow-sm space-y-4">
-          <h2 className="font-display text-xl sm:text-2xl font-black text-slate-900 flex items-center gap-2">
-            <span className="text-blue-600 font-mono text-base">05.</span> Landing Page Waitlist
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Special guidelines apply to users participating in our pre-launch waitlist program on <code className="text-blue-600 font-mono">/launch</code> or <code className="text-blue-600 font-mono">/landing</code>:
-          </p>
-          <ul className="space-y-2 text-xs sm:text-sm text-slate-700">
-            <li className="flex items-start gap-2">
-              <CheckCircle2 className="w-4 h-4 text-emerald-600 mt-0.5 flex-shrink-0" />
-              <span><strong>Zero Financial Obligation During Waitlist:</strong> Joining the waitlist does not trigger any financial charge, card authorization, or automatic debit.</span>
-            </li>
-            <li className="flex items-start gap-2">
-              <CheckCircle2 className="w-4 h-4 text-emerald-600 mt-0.5 flex-shrink-0" />
-              <span><strong>Standard 7-Day Refund Eligibility:</strong> Any subsequent Premium pass checkout is covered by our standard 7-calendar-day refund policy as detailed above.</span>
-            </li>
-            <li className="flex items-start gap-2">
-              <CheckCircle2 className="w-4 h-4 text-blue-600 mt-0.5 flex-shrink-0" />
-              <span><strong>Safe Reversion to Free Tier:</strong> If a refund is requested on a launch subscription, the user is immediately refunded in full and their account safely reverts to the 100% Free Core Learning tier without penalty.</span>
-            </li>
-          </ul>
-        </section>
-
-        {/* Section 6: Billing Desk & Grievance Contact */}
+        {/* Section 5: Billing Desk & Grievance Contact */}
         <section className="bg-slate-900 text-white rounded-2xl p-6 sm:p-8 border-2 border-slate-900 shadow-xl space-y-4">
           <h3 className="font-display text-xl font-bold text-amber-400">
-            06. Billing Support &amp; Grievance Redressal
+            05. Billing Support &amp; Grievance Redressal
           </h3>
           <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-light">
             If you have questions regarding an existing transaction, need assistance with invoice generation, or wish to follow up on a pending refund:
@@ -217,8 +173,7 @@ export default function RefundPolicyPage() {
           <div className="pt-2 text-xs font-mono text-slate-300 space-y-1.5 bg-slate-800/80 p-4 rounded-xl border border-slate-700">
             <p><strong>Platform:</strong> Polymer Hub of India (NextGen India)</p>
             <p><strong>Billing Support Email:</strong> <a href="mailto:support@polymerhubofindia.com" className="text-blue-400 hover:underline">support@polymerhubofindia.com</a></p>
-            <p><strong>Escalation / Grievance Officer:</strong> <a href="mailto:grievance@polymerhubofindia.com" className="text-amber-400 hover:underline">grievance@polymerhubofindia.com</a></p>
-            <p><strong>Nodal Office:</strong> Technology Hub, Visakhapatnam, Andhra Pradesh – 530003, India</p>
+            <p><strong>Escalation / Grievance Contact:</strong> <a href="mailto:grievance@polymerhubofindia.com" className="text-amber-400 hover:underline">grievance@polymerhubofindia.com</a></p>
             <p><strong>Support Desk Hours:</strong> 09:30 AM to 06:30 PM IST (Monday to Friday)</p>
           </div>
           <div className="pt-2 flex flex-wrap gap-4 text-xs font-mono text-slate-400">

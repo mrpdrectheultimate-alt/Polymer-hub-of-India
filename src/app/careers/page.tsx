@@ -377,20 +377,16 @@ export default function CareersHubPage() {
           {/* Quick Metrics */}
           <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
             <div className="bg-white/10 border border-white/15 px-4 py-2 rounded-xl text-center">
-              <span className="font-display text-xl font-bold text-white block">20+</span>
-              <span className="text-[10px] font-mono text-slate-400 uppercase tracking-wider">Career Paths</span>
-            </div>
-            <div className="bg-white/10 border border-white/15 px-4 py-2 rounded-xl text-center">
-              <span className="font-display text-xl font-bold text-amber-400 block">&#8377;4&ndash;28L</span>
-              <span className="text-[10px] font-mono text-slate-400 uppercase tracking-wider">Salary Range</span>
-            </div>
-            <div className="bg-white/10 border border-white/15 px-4 py-2 rounded-xl text-center">
-              <span className="font-display text-xl font-bold text-emerald-400 block">95%</span>
-              <span className="text-[10px] font-mono text-slate-400 uppercase tracking-wider">Placement Rate</span>
-            </div>
-            <div className="bg-white/10 border border-white/15 px-4 py-2 rounded-xl text-center">
-              <span className="font-display text-xl font-bold text-blue-400 block">6</span>
+              <span className="font-display text-xl font-bold text-white block">6</span>
               <span className="text-[10px] font-mono text-slate-400 uppercase tracking-wider">Specialized Tracks</span>
+            </div>
+            <div className="bg-white/10 border border-white/15 px-4 py-2 rounded-xl text-center">
+              <span className="font-display text-xl font-bold text-amber-400 block">ASTM &amp; ISO</span>
+              <span className="text-[10px] font-mono text-slate-400 uppercase tracking-wider">Testing Standards</span>
+            </div>
+            <div className="bg-white/10 border border-white/15 px-4 py-2 rounded-xl text-center">
+              <span className="font-display text-xl font-bold text-emerald-400 block">Resume + AI</span>
+              <span className="text-[10px] font-mono text-slate-400 uppercase tracking-wider">Interview Prep</span>
             </div>
           </div>
         </div>
@@ -1095,7 +1091,7 @@ export default function CareersHubPage() {
           </h2>
 
           <p className="text-slate-300 text-sm max-w-xl mx-auto leading-relaxed font-light">
-            Generate custom technical questions on Moldflow, compounding let-down calculations, ASTM testing procedures, and salary benchmarking.
+            Generate custom technical questions on Moldflow, compounding let-down calculations, ASTM testing procedures, and plant troubleshooting scenarios.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
@@ -1135,8 +1131,7 @@ function TrackCard({ track }: { track: typeof TRACKS[0] }) {
               <h3 className="font-display text-base font-bold text-white leading-tight">{track.title}</h3>
             </div>
             <div className="flex flex-col items-end gap-1 shrink-0">
-              <span className="font-mono text-[10px] font-bold text-white bg-white/20 px-2.5 py-0.5 rounded-lg border border-white/30">{track.salary}</span>
-              <span className="font-mono text-[9px] text-white/80 uppercase">{track.growth}</span>
+              <span className="font-mono text-[9px] text-white/80 uppercase bg-white/15 px-2.5 py-0.5 rounded-lg border border-white/20">{track.growth}</span>
             </div>
           </div>
         </div>

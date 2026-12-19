@@ -260,7 +260,7 @@ export default function StudyGroupsPage() {
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#F5C518] hover:bg-amber-400 text-slate-950 font-mono font-bold text-xs uppercase px-5 py-3 rounded-xl border-2 border-slate-900 shadow-[2px_2px_0px_0px_#000] hover:translate-x-0.5 hover:translate-y-0.5 transition-all cursor-pointer"
           >
             {createOpen ? <X className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
-            {createOpen ? 'Close Form ✕' : 'Create Study Circle &darr;'}
+            {createOpen ? 'Close Form ✕' : 'Create Study Circle ↓'}
           </button>
         </div>
 

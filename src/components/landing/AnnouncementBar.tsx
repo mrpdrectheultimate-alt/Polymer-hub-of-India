@@ -14,19 +14,19 @@ export default function AnnouncementBar() {
         <div className="flex items-center gap-2 overflow-hidden text-ellipsis whitespace-nowrap mx-auto sm:mx-0">
           <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-blue-100 border border-blue-200 text-blue-800 text-[10px] font-mono font-bold uppercase tracking-wider shrink-0">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-            Launch Waitlist Live
+            Core Platform Open
           </span>
           <p className="font-sans text-[11px] sm:text-xs text-slate-700 truncate">
-            <strong className="font-semibold text-slate-900">Join India&apos;s Dedicated Polymer Engineering Platform:</strong> Exclusive Day-1 perks, GATE XE5 vault &amp; priority access.
+            <strong className="font-semibold text-slate-900">PolymerHub of India:</strong> 191 core lessons, 32 formulas, press solvers &amp; GATE XE5 practice workspace.
           </p>
         </div>
 
         <div className="flex items-center gap-3 shrink-0">
           <a
-            href="#waitlist"
+            href="/signup"
             className="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-mono font-bold text-[11px] uppercase tracking-wider transition-all shadow-xs shrink-0"
           >
-            <span>Claim Priority Spot</span>
+            <span>Start Learning Free</span>
             <ArrowRight className="w-3 h-3" />
           </a>
           <button

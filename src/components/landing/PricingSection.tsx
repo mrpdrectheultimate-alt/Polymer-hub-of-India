@@ -16,7 +16,7 @@ export default function PricingSection() {
             One platform. One simple plan.
           </h2>
           <p className="text-slate-600 text-base sm:text-lg mt-3 font-sans leading-relaxed">
-            {ACCESS_PROMISE.short} Unlock the {PLATFORM_COUNTS.premiumLessons} advanced Premium lessons, all shop-floor press solvers, and full virtual ASTM benches with one transparent subscription.
+            {ACCESS_PROMISE.short} Unlock the {PLATFORM_COUNTS.premiumLessons} advanced Premium lessons, all shop-floor press solvers, and full virtual ASTM benches with a transparent one-time pass.
           </p>
         </div>
 
@@ -37,7 +37,7 @@ export default function PricingSection() {
 
               <div className="flex items-baseline gap-1 mb-2">
                 <span className="text-4xl sm:text-5xl font-extrabold font-display text-white">₹0</span>
-                <span className="text-xs font-mono text-slate-400 uppercase">/ Month</span>
+                <span className="text-xs font-mono text-slate-400 uppercase">/ Free Core</span>
               </div>
 
               <p className="text-xs text-slate-300 font-sans mb-6 leading-relaxed">
@@ -55,10 +55,10 @@ export default function PricingSection() {
             </div>
 
             <a
-              href="#waitlist"
+              href="/signup"
               className="w-full py-4 rounded-xl font-mono font-bold text-slate-200 bg-slate-800/90 hover:bg-slate-700 hover:text-white text-xs uppercase tracking-wider transition-all text-center flex items-center justify-center gap-2 border border-slate-700 shadow-md"
             >
-              <span>Get Free Access</span>
+              <span>Start Learning Free</span>
               <ArrowRight className="w-4 h-4" />
             </a>
           </div>
@@ -83,9 +83,9 @@ export default function PricingSection() {
 
               <div className="flex items-baseline gap-2 mb-2">
                 <span className="text-4xl sm:text-5xl font-extrabold font-display text-white">₹{PRICING_AMOUNTS.monthlyInr}</span>
-                <span className="text-xs font-mono text-slate-400 uppercase">/ Month</span>
+                <span className="text-xs font-mono text-slate-400 uppercase">/ 30 days</span>
                 <span className="text-[11px] font-mono text-amber-400 font-bold ml-1">
-                  (or ₹{PRICING_AMOUNTS.annualInr.toLocaleString('en-IN')}/yr)
+                  (or ₹{PRICING_AMOUNTS.annualInr.toLocaleString('en-IN')} / 365 days &middot; one-time pass)
                 </span>
               </div>
 

@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback } from 'react'
 import { createClient } from '@/lib/supabase/client'
+import { hasActivePremium } from '@/lib/subscription'
 import Link from 'next/link'
 import {
   ArrowRight,
@@ -40,6 +41,7 @@ type Profile = {
   education_level: string | null
   target_path: string | null
   subscription_status: string | null
+  subscription_end_date?: string | null
   ai_queries_today?: number | null
   queries_used?: number | null
   xp_points: number
@@ -140,7 +142,8 @@ export default function DashboardPage() {
         college_name: 'Polymer Engineering Institute',
         education_level: 'B.Tech / CIPET / Diploma',
         target_path: 'gate-xe',
-        subscription_status: 'active',
+        subscription_status: 'free',
+        subscription_end_date: null,
         ai_queries_today: 0,
         xp_points: 450,
         current_streak: 3,
@@ -240,7 +243,7 @@ export default function DashboardPage() {
 
   if (!profile) return null
 
-  const isPremium = profile.subscription_status === 'premium' || profile.subscription_status === 'active'
+  const isPremium = hasActivePremium(profile)
   const totalCompleted = subjectStats.reduce((a, b) => a + b.completed, 0)
   const quizzesPassed = quizzesPassedCount
   const allScores = subjectStats.filter(s => s.avgScore !== null).map(s => s.avgScore!)

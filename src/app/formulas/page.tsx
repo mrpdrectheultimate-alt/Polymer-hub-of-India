@@ -171,7 +171,7 @@ function FormulasContent() {
             </span>
             <span className="px-3 py-1 bg-amber-50 border border-amber-300 text-amber-900 rounded-full flex items-center gap-1.5 font-bold shadow-xs">
               <Award className="w-3.5 h-3.5 text-amber-600" />
-              ⭐ Advanced Industrial Solvers &amp; Derivations in Premium (₹{PRICING_AMOUNTS.monthlyInr}/mo)
+              ⭐ Advanced Industrial Solvers &amp; Derivations in Premium (₹{PRICING_AMOUNTS.monthlyInr} / 30d)
             </span>
             <Link href="/pricing" className="text-blue-600 hover:text-blue-800 underline font-semibold ml-1">
               View All Plans &rarr;
@@ -390,7 +390,7 @@ function FormulasContent() {
               <div>
                 <h2 className="text-lg font-black text-slate-900 flex items-center gap-2 font-display">
                   <FileText className="w-5 h-5 text-blue-600" />
-                  GATE {GATE_CONFIG.year} {GATE_CONFIG.paperCode} &amp; CIPET Master Revision Matrix
+                  GATE {GATE_CONFIG.year} {GATE_CONFIG.paperCode} &amp; University Master Revision Matrix
                 </h2>
                 <p className="text-xs text-slate-600 mt-1">
                   High-density formula cheat sheet for rapid exam revision and plant floor reference.

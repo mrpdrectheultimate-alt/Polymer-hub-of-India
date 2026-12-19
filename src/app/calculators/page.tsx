@@ -3,6 +3,7 @@
 import { useState, useMemo, useEffect } from 'react'
 import Link from 'next/link'
 import { motion, AnimatePresence } from 'framer-motion'
+import { hasActivePremium } from '@/lib/subscription'
 import {
   Gauge,
   Thermometer,
@@ -222,10 +223,10 @@ export default function CalculatorsPage() {
         try {
           const { data: profile } = await supabase
             .from('profiles')
-            .select('subscription_status')
+            .select('subscription_status, subscription_end_date')
             .eq('id', user.id)
             .single()
-          setIsPremium(profile?.subscription_status === 'premium' || profile?.subscription_status === 'active')
+          setIsPremium(hasActivePremium(profile))
         } catch (err) {
           console.warn('Subscription check error:', err)
         }
@@ -302,7 +303,7 @@ export default function CalculatorsPage() {
                   🟢 3 Core Solvers — Free on the Free tier
                 </span>
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30 text-[11px] font-mono font-bold">
-                  ⭐ 5 Advanced Solvers in Premium (₹149/mo)
+                  ⭐ 5 Advanced Solvers in Premium (₹149 / 30 days)
                 </span>
                 <Link
                   href="/pricing"
@@ -612,13 +613,13 @@ function LockedCalculatorCard({ meta }: { meta: CalculatorMeta }) {
         <div className="space-y-1">
           <div className="flex items-baseline gap-2">
             <span className="font-display font-black text-3xl text-white">₹149</span>
-            <span className="text-xs font-mono text-slate-300 uppercase">/ Month</span>
+            <span className="text-xs font-mono text-slate-300 uppercase">/ 30 days</span>
             <span className="text-[11px] font-mono text-amber-300 font-bold bg-amber-500/20 px-2 py-0.5 rounded border border-amber-400/30 ml-2">
               All 8 Solvers Unlocked
             </span>
           </div>
           <p className="text-xs text-slate-300 font-sans">
-            Unlock all 8 industrial engineering calculators, 12 ASTM testing simulators, full LaTeX formula derivations, and unlimited AI Copilot queries.
+            Unlock all 8 industrial engineering calculators, 12 ASTM testing simulators, full LaTeX formula derivations, and AI Copilot queries without a daily cap, subject to fair use.
           </p>
         </div>
 
@@ -627,7 +628,7 @@ function LockedCalculatorCard({ meta }: { meta: CalculatorMeta }) {
             href="/upgrade"
             className="w-full md:w-auto px-6 py-3.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-mono font-bold text-xs uppercase tracking-wider rounded-xl transition-all shadow-lg text-center flex items-center justify-center gap-2 hover:translate-y-[-1px]"
           >
-            <span>Upgrade to Premium (₹149/mo)</span>
+            <span>Upgrade to Premium (₹149 / 30d)</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>

@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import { Zap, ShieldCheck } from 'lucide-react'
 import { createClient } from '@/lib/supabase/client'
 import PaymentModal from '@/components/PaymentModal'
+import { hasActivePremium } from '@/lib/subscription'
 
 interface RazorpayInstance {
   open: () => void
@@ -27,7 +28,7 @@ type RazorpayCheckoutProps = {
 }
 
 export default function RazorpayCheckout({
-  buttonText = 'Get Premium — ₹149/mo',
+  buttonText = 'Get 30-Day Pass — ₹149',
   buttonClass = 'w-full py-3.5 rounded-xl font-bold text-white bg-[#2563EB] hover:bg-blue-700 transition-all text-sm flex items-center justify-center gap-2 shadow-xs cursor-pointer',
   planName = 'Premium Engineer',
   amount = 149,
@@ -110,7 +111,7 @@ export default function RazorpayCheckout({
         amount: orderAmount,
         currency: currency || 'INR',
         name: 'PolymerHub of India',
-        description: `${planName} (${isAnnual ? 'Annual — ₹1,429/yr' : 'Monthly — ₹149/mo'})`,
+        description: `${planName} (${isAnnual ? '365-Day Pass — ₹1,429' : '30-Day Pass — ₹149'})`,
         image: 'https://polymerhubofindia.com/logo.png',
         order_id,
         prefill: {
@@ -168,11 +169,11 @@ export default function RazorpayCheckout({
             // Fallback safety check: In case webhook already activated premium
             const { data: latestProfile } = await supabase
               .from('profiles')
-              .select('subscription_status')
+              .select('subscription_status, subscription_end_date')
               .eq('id', user.id)
               .single()
 
-            if (latestProfile?.subscription_status === 'premium') {
+            if (hasActivePremium(latestProfile)) {
               onSuccess?.()
               router.push('/payment/success')
             } else {

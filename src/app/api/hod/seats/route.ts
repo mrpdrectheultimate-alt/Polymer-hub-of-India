@@ -44,7 +44,7 @@ export async function GET() {
     // Get students from same college
     const { data: students } = await adminSupabase
       .from('profiles')
-      .select('id, full_name, email, subscription_status, xp_points, current_streak, college_name')
+      .select('id, full_name, email, subscription_status, subscription_end_date, xp_points, current_streak, college_name')
       .eq('college_name', profile.college_name)
       .neq('id', user.id)
       .order('xp_points', { ascending: false })
@@ -104,10 +104,15 @@ export async function POST(request: Request) {
         return NextResponse.json({ error: 'No remaining institutional seats available' }, { status: 400 })
       }
 
-      // Update student to premium (strictly scoped to same college)
+      const semesterEnd = new Date(Date.now() + 180 * 86400_000).toISOString()
+
+      // Update student to premium with an explicit semester expiry (strictly scoped to same college)
       const { error: studentUpdateErr } = await adminSupabase
         .from('profiles')
-        .update({ subscription_status: 'premium' })
+        .update({
+          subscription_status: 'premium',
+          subscription_end_date: semesterEnd,
+        })
         .eq('id', studentId)
         .eq('college_name', profile.college_name)
 
@@ -125,7 +130,10 @@ export async function POST(request: Request) {
       // Update student to free (strictly scoped to same college)
       const { error: studentRevokeErr } = await adminSupabase
         .from('profiles')
-        .update({ subscription_status: 'free' })
+        .update({
+          subscription_status: 'free',
+          subscription_end_date: null,
+        })
         .eq('id', studentId)
         .eq('college_name', profile.college_name)
 

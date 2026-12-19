@@ -36,9 +36,14 @@ export async function POST(request: Request) {
     // 3. SECURE ADMIN PROMOTION VIA CENTRALIZED SERVICE-ROLE CLIENT
     const supabaseAdmin = getAdminClient()
 
+    const simEnd = new Date(Date.now() + 30 * 86400_000).toISOString()
+
     const { data: profile, error: profileError } = await supabaseAdmin
       .from('profiles')
-      .update({ subscription_status: 'premium' })
+      .update({
+        subscription_status: 'premium',
+        subscription_end_date: simEnd,
+      })
       .eq('id', targetUserId)
       .select()
       .single()

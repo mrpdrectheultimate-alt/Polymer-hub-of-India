@@ -13,7 +13,7 @@ export async function GET(request: Request) {
 
     let query = supabase
       .from('student_projects')
-      .select('*, profiles(id, full_name, email)')
+      .select('*')
       .eq('status', 'published')
       .order('upvotes', { ascending: false })
 
@@ -28,7 +28,27 @@ export async function GET(request: Request) {
       return NextResponse.json({ error: 'Failed to retrieve projects' }, { status: 500 })
     }
 
-    return NextResponse.json({ projects })
+    const userIds = Array.from(new Set((projects || []).map((p: { user_id?: string | null }) => p.user_id).filter(Boolean)))
+    const authorMap = new Map<string, { id: string; full_name: string }>()
+    if (userIds.length > 0) {
+      const { data: profs } = await getAdminClient()
+        .from('profiles')
+        .select('id, full_name')
+        .in('id', userIds)
+      for (const prof of (profs || [])) {
+        const firstName = typeof prof.full_name === 'string' && prof.full_name.trim()
+          ? prof.full_name.trim().split(/\s+/)[0]
+          : 'Learner'
+        authorMap.set(prof.id, { id: prof.id, full_name: firstName })
+      }
+    }
+
+    const enriched = (projects || []).map((p: { user_id?: string | null; [key: string]: unknown }) => ({
+      ...p,
+      profiles: p.user_id ? (authorMap.get(p.user_id) || { id: p.user_id, full_name: 'Learner' }) : null,
+    }))
+
+    return NextResponse.json({ projects: enriched })
   } catch (error) {
     console.error('Projects GET error:', error)
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 })

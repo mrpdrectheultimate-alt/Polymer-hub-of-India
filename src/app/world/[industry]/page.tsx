@@ -304,7 +304,7 @@ const INDUSTRY_DATA: Record<string, {
         },
         {
           name: 'Bismaleimide (BMI) & Polyimide Resins',
-          properties: 'Glass transition temperature (Tg > 300°C), continuous service at 230°C, zero flammable smoke emission (FAA compliant).',
+          properties: 'Glass transition temperature (Tg > 300°C), continuous service at 230°C, low-smoke flame-retardant aerospace resin class.',
           applications: 'Supersonic missile radomes, aero-engine nacelles, jet engine bypass ducts.',
           indianPlayers: 'DRDO ASL Hyderabad, Hindustan Aeronautics (HAL)'
         },
@@ -1075,7 +1075,7 @@ export default function IndustryDetailPage({ params }: { params?: Promise<{ indu
         {selectedTab === 'careers' && (
           <div className="bg-white border-2 border-slate-900 rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
             <div>
-              <span className="text-xs font-mono font-bold text-blue-600 uppercase tracking-wider block mb-1">Talent &amp; Compensation</span>
+              <span className="text-xs font-mono font-bold text-blue-600 uppercase tracking-wider block mb-1">Industry Career Paths</span>
               <h2 className="font-display text-2xl sm:text-3xl font-black text-slate-900 uppercase">Career Paths in {industry.title}</h2>
             </div>
 
@@ -1084,7 +1084,6 @@ export default function IndustryDetailPage({ params }: { params?: Promise<{ indu
                 <div key={car.role} className="p-4 border-2 border-slate-200 rounded-xl flex items-center justify-between flex-wrap gap-4 bg-slate-50">
                   <div>
                     <h3 className="font-display font-bold text-base text-slate-900">{car.role}</h3>
-                    <p className="text-xs font-mono font-bold text-emerald-700 mt-0.5">Average Compensation: {car.salary}</p>
                   </div>
                   <span className="px-3 py-1 bg-amber-100 text-amber-900 text-xs font-mono font-bold rounded-full border border-amber-300 uppercase">
                     {car.demand} Demand

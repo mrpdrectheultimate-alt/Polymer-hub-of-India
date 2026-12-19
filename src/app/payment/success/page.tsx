@@ -85,7 +85,7 @@ export default function PaymentSuccessPage() {
             <div className="space-y-2 mb-6 text-left">
               {[
                 { icon: BookOpen, text: 'All 216 lessons across 19 subjects — unlocked', color: '#1D4ED8' },
-                { icon: Brain, text: 'Unlimited AI Tutor queries (fair use)', color: '#15803D' },
+                { icon: Brain, text: 'AI Tutor without a daily cap, subject to fair use', color: '#15803D' },
                 { icon: Zap, text: 'GATE XE5 mock tests & industrial calculators', color: '#CA8A04' },
               ].map((item) => {
                 const Icon = item.icon

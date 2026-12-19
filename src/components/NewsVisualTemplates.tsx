@@ -71,7 +71,7 @@ export const LOCKED_CATEGORY_MAP: Record<string, {
     badgeText: 'text-orange-100',
     badgeBorder: 'border-orange-600',
     accentHex: '#F97316',
-    label: 'DOMESTIC MFG & CIPET'
+    label: 'INDIAN MANUFACTURING'
   },
   Bioplastics: {
     bgColor: 'bg-green-900',
@@ -108,6 +108,15 @@ export const LOCKED_CATEGORY_MAP: Record<string, {
     badgeBorder: 'border-teal-700',
     accentHex: '#0D9488',
     label: 'MECHANICAL & CHEMICAL RECYCLING'
+  },
+  Safety: {
+    bgColor: 'bg-amber-950',
+    border: 'border-amber-800',
+    badgeBg: 'bg-amber-900/90',
+    badgeText: 'text-amber-100',
+    badgeBorder: 'border-amber-600',
+    accentHex: '#D97706',
+    label: 'PLANT SAFETY & OPERATIONS'
   }
 }
 
@@ -123,6 +132,7 @@ export function getTemplateForCategory(category: string): VisualTemplateType {
   if (cat.includes('recycle') || cat.includes('sustainability')) return 'T07'
   if (cat.includes('patent')) return 'T11'
   if (cat.includes('event')) return 'T09'
+  if (cat.includes('safety') || cat.includes('industry')) return 'T06'
   return 'T06'
 }
 
@@ -190,7 +200,7 @@ export function T02_ResearchPaper({ headline, sourceName = 'Polymer Journal R&D'
           <span>🔬</span> MOLECULAR &amp; MACROMOLECULAR RESEARCH
         </div>
         <span className="text-[9px] bg-cyan-950 text-cyan-300 border border-cyan-700/60 px-2 py-0.5 rounded font-bold">
-          PEER REVIEWED
+          R&amp;D DISPATCH
         </span>
       </div>
 
@@ -217,7 +227,7 @@ export function T02_ResearchPaper({ headline, sourceName = 'Polymer Journal R&D'
 
       {/* Footer */}
       <div className="flex items-center justify-between text-[9px] text-slate-400 border-t border-slate-800 pt-2 z-10">
-        <span>DOI: 10.1016/j.polym.2026</span>
+        <span>POLYMER SCIENCE DIGEST</span>
         <span className="text-cyan-400 font-bold">R&amp;D PAPER</span>
       </div>
     </div>
@@ -283,7 +293,7 @@ export function T03_MarketMovement({ headline, sourceName = 'Polymer Market Moni
 }
 
 // ── T04: Company Announcement ────────────────────────────────────────────────
-export function T04_CompanyAnnouncement({ headline, sourceName = 'Reliance / GAIL / IPCL' }: TemplateProps) {
+export function T04_CompanyAnnouncement({ headline, sourceName = 'Industry Capex Brief' }: TemplateProps) {
   return (
     <div className="w-full h-full relative bg-gradient-to-br from-slate-900 via-blue-950 to-slate-950 p-5 flex flex-col justify-between text-white font-mono select-none overflow-hidden">
       <div className="flex items-center justify-between z-10">
@@ -458,7 +468,7 @@ export function T08_Bioplastics({ headline, sourceName = 'Bio-Polymers PLA / PHA
 }
 
 // ── T09: Industry Event ───────────────────────────────────────────────────────
-export function T09_IndustryEvent({ headline, sourceName = 'PlastIndia / AIPMA / CIPET Expo' }: TemplateProps) {
+export function T09_IndustryEvent({ headline, sourceName = 'Polymer Industry Summit' }: TemplateProps) {
   return (
     <div className="w-full h-full relative bg-gradient-to-br from-amber-950 via-slate-950 to-orange-950 p-5 flex flex-col justify-between text-white font-mono select-none overflow-hidden">
       <div className="flex items-center justify-between z-10">
@@ -515,8 +525,8 @@ export function T10_Regulation({ headline, sourceName = 'Gazette of India & CPCB
       </div>
 
       <div className="flex items-center justify-between text-[9px] text-blue-300 border-t border-blue-800/60 pt-2 z-10">
-        <span>NOTIFICATION NO: CPCB/EPR/2026</span>
-        <span className="text-white font-bold">LAW &amp; PENALTY</span>
+        <span>EPR &amp; REGULATORY DESK</span>
+        <span className="text-white font-bold">POLICY BRIEF</span>
       </div>
     </div>
   )
@@ -547,20 +557,20 @@ export function T11_Patent({ headline, sourceName = 'Indian Patent Office / WIPO
       </div>
 
       <div className="flex items-center justify-between text-[9px] text-indigo-300 border-t border-indigo-800/60 pt-2 z-10">
-        <span>PATENT NO: IN-2026/894012</span>
-        <span className="text-white font-bold">IP INDIA</span>
+        <span>POLYMER IP DIGEST</span>
+        <span className="text-white font-bold">IP BRIEF</span>
       </div>
     </div>
   )
 }
 
 // ── T12: Education / Career ───────────────────────────────────────────────────
-export function T12_EducationCareer({ headline, sourceName = 'CIPET / ICT Mumbai / IIT' }: TemplateProps) {
+export function T12_EducationCareer({ headline, sourceName = 'India Polymer Academics' }: TemplateProps) {
   return (
     <div className="w-full h-full relative bg-gradient-to-br from-orange-950 via-slate-950 to-amber-950 p-5 flex flex-col justify-between text-white font-mono select-none overflow-hidden">
       <div className="flex items-center justify-between z-10">
         <div className="flex items-center gap-2 bg-orange-900/90 border border-orange-600/80 px-2.5 py-1 rounded-full text-[10px] font-bold text-orange-100">
-          <span>🎓</span> CIPET ADMISSIONS &amp; ACADEMICS
+          <span>🎓</span> POLYMER ENGINEERING &amp; MFG
         </div>
         <span className="text-[9px] bg-orange-950 text-orange-300 border border-orange-700/60 px-2 py-0.5 rounded font-bold">
           GATE &amp; B.TECH

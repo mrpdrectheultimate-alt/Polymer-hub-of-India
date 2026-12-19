@@ -29,7 +29,7 @@ export default function FeatureShowcase() {
     {
       title: '3D Molecular & Product Lab',
       summary: 'Visualise molecular and material concepts.',
-      stat: '100+ Interactive 3D Models',
+      stat: '100 Interactive 3D Models',
       desc: 'Inspect atomic repeat units with CPK rendering, commercial finished plastic components, and heavy processing machinery in 3D.',
       icon: Atom,
       color: '#9333EA',

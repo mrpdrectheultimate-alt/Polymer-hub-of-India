@@ -1,7 +1,13 @@
 // src/app/api/research/pitches/route.ts
 import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
+import { getAdminClient } from '@/lib/supabase/admin'
 import { awardUserXP } from '@/lib/xp'
+
+function toDisplayName(fullName?: string | null): string {
+  const first = typeof fullName === 'string' ? fullName.trim().split(/\s+/)[0] : ''
+  return first || 'Researcher'
+}
 
 export async function GET(request: Request) {
   try {
@@ -11,7 +17,7 @@ export async function GET(request: Request) {
 
     let query = supabase
       .from('research_pitches')
-      .select('*, profiles(full_name, avatar_url, college_name)')
+      .select('*')
       .eq('status', 'open')
       .order('created_at', { ascending: false })
 
@@ -23,7 +29,29 @@ export async function GET(request: Request) {
 
     if (error) throw error
 
-    return NextResponse.json(data || [])
+    const rows = data || []
+    const userIds = Array.from(new Set(rows.map((p: { user_id?: string | null }) => p.user_id).filter(Boolean)))
+    const authorMap = new Map<string, { full_name: string; avatar_url: string | null; college_name: null }>()
+    if (userIds.length > 0) {
+      const { data: profs } = await getAdminClient()
+        .from('profiles')
+        .select('id, full_name, avatar_url')
+        .in('id', userIds)
+      for (const prof of (profs || [])) {
+        authorMap.set(prof.id, {
+          full_name: toDisplayName(prof.full_name),
+          avatar_url: prof.avatar_url ?? null,
+          college_name: null,
+        })
+      }
+    }
+
+    return NextResponse.json(
+      rows.map((p: { user_id?: string | null; [key: string]: unknown }) => ({
+        ...p,
+        profiles: p.user_id ? (authorMap.get(p.user_id) || { full_name: 'Researcher', avatar_url: null, college_name: null }) : null,
+      }))
+    )
   } catch (err) {
     const errorMessage = err instanceof Error ? err.message : 'Unknown error'
     return NextResponse.json({ error: errorMessage }, { status: 500 })
@@ -55,10 +83,16 @@ export async function POST(request: Request) {
         contact_info,
         status: 'open'
       })
-      .select('*, profiles(full_name, avatar_url, college_name)')
+      .select('*')
       .single()
 
     if (error) throw error
+
+    const { data: prof } = await getAdminClient()
+      .from('profiles')
+      .select('full_name, avatar_url')
+      .eq('id', user.id)
+      .maybeSingle()
 
     // Award +10 XP for starting a research pitch!
     try {
@@ -71,7 +105,14 @@ export async function POST(request: Request) {
       console.warn('Research pitch XP award skipped:', xpErr)
     }
 
-    return NextResponse.json(data)
+    return NextResponse.json({
+      ...data,
+      profiles: {
+        full_name: toDisplayName(prof?.full_name),
+        avatar_url: prof?.avatar_url ?? null,
+        college_name: null,
+      },
+    })
   } catch (err) {
     const errorMessage = err instanceof Error ? err.message : 'Unknown error'
     return NextResponse.json({ error: errorMessage }, { status: 500 })

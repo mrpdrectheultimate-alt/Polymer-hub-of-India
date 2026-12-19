@@ -105,7 +105,7 @@ export default function LegalProvenancePage() {
             <span className="text-blue-600 font-mono text-base">03.</span> Materials Database &amp; Nominative Trade Name Rights
           </h2>
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Our Materials Database &amp; Property Comparator catalogs physical properties for 35+ commercial polymers alongside Indian trade designations (e.g. Repol&reg;, Relene&reg;, Induran&reg;):
+            Our Materials Database (50 polymers) and Property Comparator (13 resins) catalog typical literature physical properties alongside Indian trade designations (e.g. Repol&reg;, Relene&reg;, Induran&reg;):
           </p>
           <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs sm:text-sm text-slate-700 space-y-2">
             <p className="font-bold text-slate-900">Statutory Legal Protections:</p>
@@ -263,9 +263,8 @@ export default function LegalProvenancePage() {
 
           <div className="bg-slate-800/50 p-4 rounded-xl border border-slate-700 text-xs font-mono text-slate-300 space-y-1">
             <p className="text-amber-400 font-bold uppercase text-[10px]">Designated Grievance &amp; Compliance Officer (IT Rules 2021):</p>
-            <p><strong>Officer:</strong> Mr. L.P.K. Naidu (Director &amp; Head of Academic Compliance)</p>
+            <p><strong>Contact:</strong> Mr. L.P.K. Naidu (Founder)</p>
             <p><strong>Platform:</strong> Polymer Hub of India (NextGen India)</p>
-            <p><strong>Nodal Office:</strong> Technology Hub, Visakhapatnam, Andhra Pradesh – 530003, India</p>
             <p><strong>Grievance Email:</strong> <a href="mailto:grievance@polymerhubofindia.com" className="text-blue-400 hover:underline">grievance@polymerhubofindia.com</a></p>
             <p><strong>Statutory SLA:</strong> Acknowledgment within 24h &middot; Resolution within 15 days</p>
           </div>

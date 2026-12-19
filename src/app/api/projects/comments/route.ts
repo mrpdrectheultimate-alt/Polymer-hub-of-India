@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
+import { getAdminClient } from '@/lib/supabase/admin'
 
 export const dynamic = 'force-dynamic'
 
@@ -23,7 +24,7 @@ export async function POST(request: Request) {
         user_id: user.id,
         comment_text: commentText
       })
-      .select('*, profiles(id, full_name, email)')
+      .select('*')
       .single()
 
     if (error) {
@@ -31,7 +32,19 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Failed to post comment' }, { status: 500 })
     }
 
-    return NextResponse.json({ success: true, comment })
+    const { data: prof } = await getAdminClient()
+      .from('profiles')
+      .select('id, full_name')
+      .eq('id', user.id)
+      .maybeSingle()
+    const displayName = typeof prof?.full_name === 'string' && prof.full_name.trim()
+      ? prof.full_name.trim().split(/\s+/)[0]
+      : 'Learner'
+
+    return NextResponse.json({
+      success: true,
+      comment: { ...comment, profiles: { id: user.id, full_name: displayName } },
+    })
   } catch (error) {
     console.error('Comments POST error:', error)
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 })

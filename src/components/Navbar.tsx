@@ -7,6 +7,7 @@ import { createClient } from '@/lib/supabase/client'
 import { Logo } from './Logo'
 import { ADMIN_EMAILS } from '@/lib/admin'
 import { PLATFORM_COUNTS } from '@/lib/config/platform-counts'
+import { hasActivePremium } from '@/lib/subscription'
 
 import {
   Menu, X, ChevronDown, BookOpen, Brain, Zap, Trophy,
@@ -22,7 +23,7 @@ const NAV = [
       { label: `All ${PLATFORM_COUNTS.subjects} Subjects`, href: '/subjects', icon: BookOpen, desc: `${PLATFORM_COUNTS.subjects} subjects · ${PLATFORM_COUNTS.lessons} lessons`, color: '#1D4ED8' },
       { label: 'Reference Library', href: '/library', icon: BookOpen, desc: `${PLATFORM_COUNTS.referenceBooks} curated reference books & guides`, color: '#1D4ED8' },
       { label: 'GATE XE5 Mock Test', href: '/gate-mock', icon: Trophy, desc: '30 questions · 60 min · negative marking', color: '#7C3AED' },
-      { label: 'Polymer AI Copilot', href: '/ai-tutor', icon: Brain, desc: 'RAG-grounded technical assistant', color: '#15803D' },
+      { label: 'Polymer AI Copilot', href: '/ai-tutor', icon: Brain, desc: 'AI technical study assistant', color: '#15803D' },
       { label: 'Practice Questions', href: '/practice', icon: Zap, desc: '50+ MCQs across all subjects', color: '#CA8A04' },
       { label: 'Student Forum', href: '/forum', icon: MessageCircle, desc: 'Ask classmates, get answers', color: '#7C3AED' },
       { label: 'Study Groups', href: '/study-groups', icon: Users, desc: 'Form groups, track progress', color: '#1D4ED8' },
@@ -51,9 +52,9 @@ const NAV = [
       { label: 'Master Formula Library', href: '/formulas', icon: BookOpen, desc: `GATE 2027 XE5 & ${PLATFORM_COUNTS.subjects} subjects formula library`, color: '#2563EB' },
       { label: 'Engineering Calculators', href: '/calculators', icon: Calculator, desc: 'Tonnage, cooling & shrinkage solvers', color: '#CA8A04' },
       { label: 'Defect Troubleshooter', href: '/troubleshooter', icon: Wrench, desc: 'Rosato injection & extrusion fixes', color: '#EA580C' },
-      { label: 'Property Comparator', href: '/comparator', icon: Scale, desc: 'Compare 50 polymers & typical ASTM properties', color: '#1D4ED8' },
+      { label: 'Property Comparator', href: '/comparator', icon: Scale, desc: 'Compare 13 polymer families & typical properties', color: '#1D4ED8' },
       { label: 'Materials & 3D Lab', href: '/materials', icon: FlaskConical, desc: 'Interactive 3D models & polymer property specs', color: '#7C3AED' },
-      { label: 'Career Tracks', href: '/careers', icon: Trophy, desc: '6 career tracks · ₹4–40 LPA', color: '#15803D' },
+      { label: 'Career Tracks', href: '/careers', icon: Trophy, desc: '6 polymer engineering career tracks', color: '#15803D' },
       { label: 'Enterprise Portal', href: '/enterprise', icon: Building, desc: 'Corporate training & solutions', color: '#15803D' },
       { label: 'GATE Mock Exam Simulator', href: '/gate-mock', icon: Trophy, desc: '5-Q untimed demo & 30-Q MCQ set (not yet expert-reviewed)', color: '#7C3AED' },
     ]
@@ -64,6 +65,7 @@ type Profile = {
   full_name: string | null
   avatar_url: string | null
   subscription_status: string | null
+  subscription_end_date?: string | null
   xp_points: number
   current_streak: number
   is_recruiter?: boolean | null
@@ -85,7 +87,7 @@ export default function Navbar() {
       if (session) {
         const { data } = await supabase
           .from('profiles')
-          .select('full_name, avatar_url, subscription_status, xp_points, current_streak, is_recruiter, role')
+          .select('full_name, avatar_url, subscription_status, subscription_end_date, xp_points, current_streak, is_recruiter, role')
           .eq('id', session.user.id)
           .single()
         if (data) setProfile(data)
@@ -97,7 +99,7 @@ export default function Navbar() {
       setSession(session)
       if (session) {
         const { data } = await supabase.from('profiles')
-          .select('full_name, avatar_url, subscription_status, xp_points, current_streak, is_recruiter, role')
+          .select('full_name, avatar_url, subscription_status, subscription_end_date, xp_points, current_streak, is_recruiter, role')
           .eq('id', session.user.id).single()
         if (data) setProfile(data)
       } else setProfile(null)
@@ -145,7 +147,7 @@ export default function Navbar() {
     return () => { document.body.style.overflow = '' }
   }, [mobileOpen])
 
-  const isPremium = profile?.subscription_status === 'premium' || profile?.subscription_status === 'active'
+  const isPremium = hasActivePremium(profile)
 
   // Dedicated campaign landing pages (/launch, /landing) use LandingNavbar exclusively
   if (pathname === '/launch' || pathname === '/landing') {

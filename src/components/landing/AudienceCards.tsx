@@ -5,7 +5,7 @@ import { GraduationCap, Trophy, Factory, ArrowRight, CheckCircle2 } from 'lucide
 export default function AudienceCards() {
   const tracks = [
     {
-      title: 'College & CIPET Students',
+      title: 'B.Tech & Diploma Students',
       badge: 'Academics & Semester Exams',
       badgeColor: 'bg-emerald-50 text-emerald-800 border-emerald-200',
       icon: GraduationCap,

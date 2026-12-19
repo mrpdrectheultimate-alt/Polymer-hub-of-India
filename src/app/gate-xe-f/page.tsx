@@ -1,5 +1,6 @@
 import { Metadata } from 'next'
 import Link from 'next/link'
+import { hasActivePremium } from '@/lib/subscription'
 import { 
   Trophy, 
   Clock, 
@@ -137,10 +138,10 @@ export default async function GateXeFPage() {
       isLoggedIn = true
       const { data: profile } = await supabase
         .from('profiles')
-        .select('subscription_status')
+        .select('subscription_status, subscription_end_date')
         .eq('id', session.user.id)
         .single()
-      isPremium = profile?.subscription_status === 'premium' || profile?.subscription_status === 'active'
+      isPremium = hasActivePremium(profile)
     }
   }
 
@@ -232,7 +233,7 @@ export default async function GateXeFPage() {
         <div className="max-w-6xl mx-auto px-4 flex items-center gap-4 text-xs font-mono font-bold py-2.5 text-slate-600">
           <a href="#quick-facts" className="hover:text-blue-600 transition-colors">Quick Facts</a>
           <span className="text-slate-300">&bull;</span>
-          <a href="#pyq-archive" className="hover:text-blue-600 transition-colors text-blue-600 font-black">GATE XE Papers (2016–2026)</a>
+          <a href="#pyq-archive" className="hover:text-blue-600 transition-colors text-blue-600 font-black">GATE XE Papers (2019–2026)</a>
           <span className="text-slate-300">&bull;</span>
           <a href="#code-matrix" className="hover:text-blue-600 transition-colors">2027 XE Codes (XE0-XE9)</a>
           <span className="text-slate-300">&bull;</span>
@@ -283,11 +284,11 @@ export default async function GateXeFPage() {
           </div>
         </section>
 
-        {/* ─── 2. 11-Year PYQ Archive (2016-2026) ─── */}
+        {/* ─── 2. PYQ Archive (Official Links 2019–2026; 2016–2018 Not Available) ─── */}
         <section id="pyq-archive" className="space-y-6">
           <div className="border-b border-slate-200 pb-3">
             <h2 className="text-2xl sm:text-3xl font-black font-display text-slate-900 uppercase">
-              GATE XE Papers 2016–2026 (Official Links Where Available)
+              GATE XE Papers (2019–2026 Official Links · 2016–2018 Status)
             </h2>
           </div>
 

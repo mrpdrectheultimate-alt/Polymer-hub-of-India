@@ -1,5 +1,6 @@
 // src/app/api/study-groups/route.ts
 import { createClient } from '@/lib/supabase/server'
+import { getAdminClient } from '@/lib/supabase/admin'
 import { NextRequest, NextResponse } from 'next/server'
 import { awardUserXP } from '@/lib/xp'
 
@@ -8,9 +9,11 @@ export async function GET() {
     const supabase = createClient()
     const { data: { user } } = await supabase.auth.getUser()
     const userId = user?.id
+    const adminDb = getAdminClient()
 
-    // Fetch study groups with member details and subject details
-    const { data: groups, error: groupsError } = await supabase
+    // Fetch public study groups with aggregate member count via adminDb
+    // (returns member_count & is_member boolean only; never exposes member user_ids).
+    const { data: groups, error: groupsError } = await adminDb
       .from('study_groups')
       .select('*, study_group_members(user_id), subjects(name)')
       .eq('is_public', true)

@@ -305,7 +305,7 @@ function IndustryEventCard({
 
       {/* Trust Layer & Action Bar when Collapsed */}
       <div className="space-y-3 border-t border-slate-100 pt-3.5">
-        <div className="flex items-center justify-between text-[10px] font-mono text-slate-500">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono text-slate-500">
           <a
             href={event.sourceUrl}
             target="_blank"
@@ -315,7 +315,7 @@ function IndustryEventCard({
           >
             <CheckCircle size={12} className="text-emerald-600 shrink-0" /> Source: {event.sourceName.split('/')[0].trim()}
           </a>
-          <span className="shrink-0 text-slate-500">Last updated: {event.lastVerified}</span>
+          <span className="text-slate-500">Dates per organiser, confirm before travelling · Verified {event.lastVerified}</span>
         </div>
 
         <div className="flex items-center gap-2">

@@ -27,7 +27,7 @@ const PLANS = [
     features: [
       'HOD Seat Control & Roster Panel',
       'Batch Exam & Practice Performance Analytics',
-      '19 Disciplines Curriculum Alignment (216 Lessons)',
+      '19 Disciplines Curriculum Coverage (216 Lessons)',
       'Individual Student Progress Tracking',
       'Downloadable PDF Technical Dossiers',
     ],
@@ -251,14 +251,14 @@ export default function EnterpriseLandingPage() {
               </div>
               <h3 className="font-display font-bold text-lg text-slate-900">Curriculum &amp; Plant Tracks</h3>
               <p className="text-xs text-slate-600 leading-relaxed font-normal">
-                Pre-configured modules matching AICTE, CIPET, and major polymer processing plants (Injection, Extrusion, Compounding).
+                Structured modules based on standard undergraduate polymer curricula and industrial processing tracks (Injection, Extrusion, Compounding).
               </p>
             </div>
 
             {/* Mini UI Mockup */}
             <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl space-y-1.5 font-mono text-[10px]">
               <div className="flex flex-wrap gap-1">
-                <span className="px-2 py-0.5 bg-blue-100 text-[#1E40AF] rounded border border-blue-200 font-bold">CIPET / AICTE</span>
+                <span className="px-2 py-0.5 bg-blue-100 text-[#1E40AF] rounded border border-blue-200 font-bold">CORE SYLLABI</span>
                 <span className="px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded border border-emerald-200 font-bold">ASTM / ISO</span>
                 <span className="px-2 py-0.5 bg-amber-100 text-amber-800 rounded border border-amber-200 font-bold">GATE XE5</span>
               </div>
@@ -366,7 +366,7 @@ export default function EnterpriseLandingPage() {
                       required
                       value={form.companyName}
                       onChange={e => setForm(f => ({ ...f, companyName: e.target.value }))}
-                      placeholder="e.g. CIPET, Reliance, IIT, Supreme"
+                      placeholder="e.g. Polymer Engineering College, Processing Plant"
                       className="w-full p-3 border-2 border-slate-200 focus:border-[#2563EB] rounded-xl text-xs bg-white outline-none text-slate-900 font-medium"
                     />
                   </div>

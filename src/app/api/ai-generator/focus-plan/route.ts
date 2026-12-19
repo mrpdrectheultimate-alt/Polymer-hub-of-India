@@ -87,8 +87,8 @@ Please structure your response into the following four clear sections using clea
 - Detail weekly goals (e.g., Week 1: Master rheology & shear viscosity formulas, Week 2: Review mold cooling design parameters).
 
 ### 3. Customized Career Pathways
-- Align their strengths to specific roles in the plastics industry (e.g., Mold Design Engineer, Production Executive, R&D/Formulation Scientist, Sustainability Analyst/LCA Auditor).
-- Highlight the average starting salaries in India (ranging from ₹4 to 40 LPA depending on role).
+- Suggest 3–4 roles in the plastics industry aligned to their profile (e.g., Mold Design Engineer, Production Executive, R&D/Formulation Scientist, Sustainability Analyst/LCA Auditor).
+- Highlight key skills, tools, and certifications relevant to each role without inventing salary brackets.
 
 ### 4. Target Employers in India
 - Recommend 3-5 specific top companies operating in India that align with their skill profile (e.g., Reliance Industries, Supreme Industries, Apollo Tyres, Uflex, Prince Pipes, CIPET R&D).
@@ -165,9 +165,9 @@ You are developing foundational knowledge in Polymer Engineering and Material Sc
 - **Week 4: Quality Control & ASTM/ISO Testing** — Practice calculating tensile strength, flexural modulus, HDT (Heat Deflection Temp), and Izod impact resistance.
 
 ### 3. Customized Career Pathways
-- **Tooling & Mould Design Engineer**: ₹4.5 - ₹10 LPA (Specializing in CAD/CAM, runner analysis, and mould manufacturing).
-- **Process Optimization Engineer**: ₹5.0 - ₹12 LPA (Specializing in plant floor cycle time reduction and scrap minimization).
-- **Polymer R&D / Compounding Specialist**: ₹6.0 - ₹15+ LPA (Masterbatches, engineering composites, recycling compatibilizers).
+- **Tooling & Mould Design Engineer**: Focuses on CAD/CAM, runner analysis, and mould manufacturing.
+- **Process Optimization Engineer**: Focuses on plant floor cycle time reduction and scrap minimization.
+- **Polymer R&D / Compounding Specialist**: Focuses on masterbatches, engineering composites, and recycling compatibilizers.
 
 ### 4. Target Employers in India
 - **Reliance Industries Limited (RIL)** — Petrochemicals & Polymer Division (Hazira, Vadodara, Jamnagar)

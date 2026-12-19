@@ -4,6 +4,7 @@ import { useState, useEffect, useMemo, useCallback } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { createClient } from '@/lib/supabase/client'
+import { hasActivePremium } from '@/lib/subscription'
 import {
   Search, Filter, Lock, ChevronDown, ChevronUp, Database, Sparkles,
   Brain, Compass, AlertTriangle, Layers, Scale, Maximize2, X, ArrowLeft,
@@ -22,7 +23,7 @@ type LocalModel = {
   model_type: string
 }
 
-// ─── 100+ Static 3D Model Catalog ─────────────────────────────────────────────
+// ─── 100 Static 3D Model Catalog ──────────────────────────────────────────────
 const LOCAL_MODELS: LocalModel[] = [
   // ── MOLECULES (30) ────────────────────────────────────────────────────────
   { id: 'm01', name: 'Polyethylene (PE)',            category: 'Molecule', description: "Linear chain; world's most produced plastic - packaging, bottles, films.",            model_type: 'molecule_polyethylene' },
@@ -75,7 +76,7 @@ const LOCAL_MODELS: LocalModel[] = [
   { id: 'p16', name: 'HDPE Corrugated Pipe',           category: 'Product', description: 'Double-wall corrugated HDPE drain pipe for road sub-base.',                         model_type: 'product_corrugated' },
   { id: 'p17', name: 'PC/ABS Alloy Car Dashboard',    category: 'Product', description: 'Soft-touch IMD instrument panel in PC/ABS blend.',                                  model_type: 'product_dashboard' },
   { id: 'p18', name: 'PP Foam Insulation Panel',       category: 'Product', description: 'Expanded polypropylene (EPP) slab - 30 g/L for thermal packaging.',                model_type: 'product_panel' },
-  { id: 'p19', name: 'Nylon Cable Tie',               category: 'Product', description: 'Standard 300 mm PA66 cable tie; tensile 120 N; UL-listed.',                         model_type: 'product_cabletie' },
+  { id: 'p19', name: 'Nylon Cable Tie',               category: 'Product', description: 'Standard 300 mm PA66 cable tie; tensile 120 N nominal model.',                         model_type: 'product_cabletie' },
   { id: 'p20', name: 'PMMA Optical Lens',             category: 'Product', description: 'Precision-moulded PMMA convex lens for LED street lights.',                         model_type: 'product_lens' },
   { id: 'p21', name: 'PVC Electrical Conduit',       category: 'Product', description: '20 mm rigid PVC electrical conduit - IS 9537 Part 3.',                              model_type: 'product_conduit' },
   { id: 'p22', name: 'PP Disposable Syringe',        category: 'Product', description: '5 ml medical-grade PP syringe with latex-free plunger tip.',                         model_type: 'product_syringe' },
@@ -86,7 +87,7 @@ const LOCAL_MODELS: LocalModel[] = [
   { id: 'p27', name: 'LLDPE Silage Film',           category: 'Product', description: '6-layer co-extruded LLDPE stretch film for bale wrapping.',                          model_type: 'product_silagefilm' },
   { id: 'p28', name: 'PSU Medical Tray',            category: 'Product', description: 'Autoclave-stable polysulfone sterilisation tray for surgical instruments.',           model_type: 'product_tray' },
   { id: 'p29', name: 'PEI (Ultem) Duct Fitting',   category: 'Product', description: 'Ultem 1010 duct elbow - rated 180 degC continuous; aircraft interior.',                 model_type: 'product_ductfitting' },
-  { id: 'p30', name: 'Silicone Baby Nipple',        category: 'Product', description: 'LSR injection-moulded silicone teat - FDA food-contact grade.',                       model_type: 'product_nipple' },
+  { id: 'p30', name: 'Silicone Baby Nipple',        category: 'Product', description: 'LSR injection-moulded liquid silicone rubber teat model.',                           model_type: 'product_nipple' },
   { id: 'p31', name: 'NBR O-Ring',                 category: 'Product', description: 'Nitrile 70-Shore O-ring for hydraulic cylinders; ISO 3601.',                          model_type: 'product_oring' },
   { id: 'p32', name: 'EPDM Roofing Sheet',          category: 'Product', description: '1.5 mm EPDM single-ply roof waterproofing membrane.',                                model_type: 'product_roofsheet' },
   { id: 'p33', name: 'Neoprene Wetsuit Panel',     category: 'Product', description: '5 mm closed-cell neoprene for 5/4 fullsuit construction.',                            model_type: 'product_wetsuit' },
@@ -362,7 +363,7 @@ function MaterialRow({ material, expanded, onToggle, isUserPremium }: {
           href="/upgrade"
           className="font-mono text-xs font-bold px-4 py-2 bg-amber-500 hover:bg-amber-400 text-slate-950 rounded-xl transition-all shadow-xs flex-shrink-0 flex items-center gap-1 hover:translate-y-[-1px]"
         >
-          <span>Unlock (₹149/mo)</span> &rarr;
+          <span>Unlock (₹149 / 30d)</span> &rarr;
         </Link>
       </div>
     )
@@ -462,10 +463,10 @@ export default function MaterialsPage() {
         if (session?.user?.id) {
           const { data: profile } = await supabase
             .from('profiles')
-            .select('subscription_status')
+            .select('subscription_status, subscription_end_date')
             .eq('id', session.user.id)
             .maybeSingle()
-          if (profile?.subscription_status === 'premium' || profile?.subscription_status === 'active') {
+          if (hasActivePremium(profile)) {
             setIsPremium(true)
           }
         }
@@ -536,7 +537,7 @@ export default function MaterialsPage() {
               <div className="text-[11px] font-mono text-amber-400 uppercase tracking-wider font-bold mt-0.5">Polymers Mapped</div>
             </div>
             <div className="p-4 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 shadow-lg">
-              <div className="font-display text-3xl font-black text-blue-400">100+</div>
+              <div className="font-display text-3xl font-black text-blue-400">100</div>
               <div className="text-[11px] font-mono text-blue-300 uppercase tracking-wider font-bold mt-0.5">3D Structures</div>
             </div>
             <div className="p-4 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 shadow-lg">
@@ -557,7 +558,7 @@ export default function MaterialsPage() {
             </span>
             <span className="px-3 py-1 bg-amber-950/80 border border-amber-500/40 text-amber-300 rounded-full flex items-center gap-1.5 font-bold shadow-xs">
               <Crown className="w-3.5 h-3.5 text-amber-400" />
-              ⭐ Specialty Aerospace &amp; Medical Polymers in Premium (₹149/mo)
+              ⭐ Specialty Aerospace &amp; Medical Polymers in Premium (₹149 / 30 days)
             </span>
             <Link href="/pricing" className="text-blue-400 hover:text-blue-300 underline font-semibold ml-1">
               View All Tiers &rarr;

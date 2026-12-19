@@ -11,19 +11,19 @@ export default function FinalCTA({ realSignupCount }: { realSignupCount?: number
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 space-y-8">
         
-        {/* Top Priority Badge */}
+        {/* Top Open Access Badge */}
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-mono font-bold uppercase tracking-wider shadow-xs">
-          <Sparkles className="w-3.5 h-3.5 text-blue-600" /> Priority Launch Access &middot; Zero Cost Core
+          <Sparkles className="w-3.5 h-3.5 text-blue-600" /> Core Platform Open &middot; Free Account Access
         </div>
 
         {/* Master Heading */}
         <h2 className="text-3xl sm:text-5xl md:text-6xl font-extrabold font-display text-slate-950 tracking-tight leading-tight">
-          Claim your priority spot on India&apos;s polymer knowledge ecosystem.
+          Start mastering polymer engineering on PolymerHub.
         </h2>
 
         {/* Subtitle */}
         <p className="text-slate-600 text-base sm:text-lg max-w-2xl mx-auto font-sans leading-relaxed">
-          Join students, GATE XE5 (Polymer Science and Engineering) aspirants, and shop-floor engineers across India. Reserve your priority waitlist spot, get instant community access, and follow upcoming syllabus releases.
+          Open to B.Tech, Diploma, and GATE XE5 students as well as processing engineers across India. Sign up free to start learning, or follow email syllabus updates below.
         </p>
 
         {/* Integrated Centered Waitlist Form Container */}
@@ -60,7 +60,7 @@ export default function FinalCTA({ realSignupCount }: { realSignupCount?: number
           <span className="w-1 h-1 rounded-full bg-slate-300" />
           <span>🎓 {PLATFORM_COUNTS.subjects} Subjects</span>
           <span className="w-1 h-1 rounded-full bg-slate-300" />
-          <span>🧬 100+ 3D Models</span>
+          <span>🧬 100 3D Models</span>
           <span className="w-1 h-1 rounded-full bg-slate-300" />
           <span>🔧 {PLATFORM_COUNTS.industrialCalculators} Engineering Calculators</span>
           <span className="w-1 h-1 rounded-full bg-slate-300" />

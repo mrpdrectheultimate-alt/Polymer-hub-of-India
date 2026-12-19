@@ -45,7 +45,11 @@ export async function GET() {
       adminDb.from('feedback').select('*', { count: 'exact', head: true }).eq('status', 'new'),
       adminDb.from('daily_updates').select('*', { count: 'exact', head: true }),
       adminDb.from('profiles').select('*', { count: 'exact', head: true }),
-      adminDb.from('profiles').select('id').eq('subscription_status', 'premium'),
+      adminDb
+        .from('profiles')
+        .select('id')
+        .in('subscription_status', ['premium', 'active'])
+        .gt('subscription_end_date', new Date().toISOString()),
       adminDb.from('payment_requests').select('*', { count: 'exact', head: true }).eq('status', 'pending'),
       adminDb.from('user_progress').select('*', { count: 'exact', head: true }),
       adminDb.from('user_progress').select('quiz_score').eq('status', 'completed'),
@@ -57,7 +61,7 @@ export async function GET() {
       adminDb.from('user_progress').select('lesson_id, status, quiz_score, quiz_passed'),
       adminDb
         .from('profiles')
-        .select('id, full_name, college_name, subscription_status, created_at, queries_used')
+        .select('id, full_name, college_name, subscription_status, subscription_end_date, created_at, queries_used')
         .order('created_at', { ascending: false })
         .limit(20),
     ])

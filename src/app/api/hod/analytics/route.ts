@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
+import { getAdminClient } from '@/lib/supabase/admin'
 import { isUserAdmin } from '@/lib/admin'
 
 export const dynamic = 'force-dynamic'
@@ -24,10 +25,20 @@ export async function GET() {
       return NextResponse.json({ error: 'Unauthorized: HOD access required' }, { status: 403 })
     }
 
-    const targetCollege = profile.college_name || 'CIPET Chennai'
+    const targetCollege = profile.college_name?.trim()
+    if (!targetCollege) {
+      return NextResponse.json({
+        summary: { totalStudents: 0, totalXP: 0, avgXP: 0, avgLessons: 0, avgQuizScore: 0 },
+        subjectStats: [],
+        contentGaps: [],
+        students: []
+      })
+    }
 
-    // 1. Get all students from this college
-    const { data: students } = await supabase
+    const adminDb = getAdminClient()
+
+    // 1. Get all students from this verified college
+    const { data: students } = await adminDb
       .from('profiles')
       .select('id, full_name, email, subscription_status, xp_points, current_streak, total_lessons_completed, total_quizzes_passed')
       .eq('college_name', targetCollege)
@@ -44,8 +55,8 @@ export async function GET() {
       })
     }
 
-    // 2. Fetch progress and attempts for all students of this college (separate awaits for correct type inference)
-    const { data: progress } = await supabase
+    // 2. Fetch progress and curriculum metadata for all students of this college
+    const { data: progress } = await adminDb
       .from('user_progress')
       .select('user_id, lesson_id, quiz_score, quiz_passed, status')
       .in('user_id', studentIds)

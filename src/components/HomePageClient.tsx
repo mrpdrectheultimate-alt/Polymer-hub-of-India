@@ -70,7 +70,7 @@ const BASE_STATS = [
 
 const ECOSYSTEM_STEPS = [
   { step: '01', action: 'LEARN', label: `${PLATFORM_COUNTS.lessons} Curriculum Lessons`, icon: <BookOpen size={16} />, href: '/subjects' },
-  { step: '02', action: 'UNDERSTAND', label: '100+ 3D Polymer Models', icon: <Atom size={16} />, href: '/materials' },
+  { step: '02', action: 'UNDERSTAND', label: '100 3D Polymer Models', icon: <Atom size={16} />, href: '/materials' },
   { step: '03', action: 'CALCULATE', label: `${PLATFORM_COUNTS.industrialCalculators} Industrial Solvers`, icon: <Scale size={16} />, href: '/calculators' },
   { step: '04', action: 'CONNECT', label: 'Industry Expos & Summits', icon: <Building2 size={16} />, href: '/community' },
   { step: '05', action: 'ASK', label: 'Polymer AI Copilot', icon: <Brain size={16} />, href: '/ai-tutor' },
@@ -155,7 +155,7 @@ const INDUSTRIES = [
 
 const PILLARS = [
   {
-    title: 'GATE XE5 & CIPET Syllabus',
+    title: 'GATE XE5 & Polymer Syllabus',
     desc: `Structured across ${PLATFORM_COUNTS.subjects} subjects covering step-growth kinetics, rheology, viscoelastic constitutive models, and mould design.`,
     icon: '🎓'
   },
@@ -171,25 +171,20 @@ const PILLARS = [
   }
 ]
 
-export default function HomePageClient({ realSignupCount }: { realSignupCount: number }) {
+export default function HomePageClient({ realSignupCount: _realSignupCount }: { realSignupCount: number }) {
   const [showAllSubjects, setShowAllSubjects] = useState(false)
   const [demoQuestion, setDemoQuestion] = useState('')
   const [selected3DSample, setSelected3DSample] = useState(HOMEPAGE_3D_SAMPLES[0])
 
-  const stats =
-    realSignupCount >= 1
-      ? [
-          ...BASE_STATS,
-          {
-            value: String(realSignupCount),
-            label: 'Registered Signups',
-            icon: <Users className="h-5 w-5" />,
-          },
-        ]
-      : BASE_STATS
+  // Keep hero inventory cards strictly on verified platform counts (hide fluctuating/test-skewed signup totals).
+  const stats = BASE_STATS
 
   const displayedSubjects = showAllSubjects ? ALL_SUBJECTS : FEATURED_SUBJECTS
-  const upcomingEvents = VERIFIED_INDUSTRY_EVENTS.slice(0, 3)
+  const todayIst = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date())
+  const upcomingEvents = VERIFIED_INDUSTRY_EVENTS
+    .filter((ev) => ev.endDate >= todayIst)
+    .sort((a, b) => a.startDate.localeCompare(b.startDate))
+    .slice(0, 3)
 
   return (
     <div className="min-h-screen bg-white text-slate-900 overflow-x-hidden font-sans">
@@ -345,7 +340,7 @@ export default function HomePageClient({ realSignupCount }: { realSignupCount: n
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div>
               <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-mono font-bold uppercase tracking-wider mb-2">
-                <Atom className="w-3.5 h-3.5 text-blue-600" /> Interactive Molecular Hub &middot; 100+ Models
+                <Atom className="w-3.5 h-3.5 text-blue-600" /> Interactive Molecular Hub &middot; 100 Models
               </div>
               <h2 className="text-3xl sm:text-4xl font-extrabold font-display text-slate-900 tracking-tight">
                 Understand Polymers Beyond the Textbook.
@@ -451,7 +446,7 @@ export default function HomePageClient({ realSignupCount }: { realSignupCount: n
                   href="/materials"
                   className="w-full inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-mono font-bold text-xs uppercase tracking-wider py-3.5 px-4 rounded-xl shadow-md transition-all"
                 >
-                  <FlaskConical size={14} className="text-amber-400" /> Open Full 3D Laboratory (100+ Models) &rarr;
+                  <FlaskConical size={14} className="text-amber-400" /> Open Full 3D Laboratory (100 Models) &rarr;
                 </Link>
               </div>
 
@@ -486,6 +481,17 @@ export default function HomePageClient({ realSignupCount }: { realSignupCount: n
             </Link>
           </div>
 
+          {upcomingEvents.length === 0 ? (
+            <div className="bg-[#F8FAFC] rounded-3xl border-2 border-slate-200 p-8 text-center space-y-3">
+              <p className="text-sm font-sans text-slate-600">No upcoming events listed right now. Browse concluded 2026 events in the industry archive.</p>
+              <Link
+                href="/community"
+                className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-blue-600 hover:underline"
+              >
+                Open Industry Events Archive &rarr;
+              </Link>
+            </div>
+          ) : (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {upcomingEvents.map((event) => (
               <div
@@ -493,12 +499,12 @@ export default function HomePageClient({ realSignupCount }: { realSignupCount: n
                 className="bg-[#F8FAFC] rounded-3xl border-2 border-slate-200 p-6 flex flex-col justify-between hover:border-blue-600 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group"
               >
                 <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-[11px] font-black bg-blue-600 text-white px-2.5 py-1 rounded-lg uppercase tracking-wider shadow-2xs">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-[11px] font-black bg-blue-600 text-white px-2.5 py-1 rounded-lg uppercase tracking-wider shadow-2xs shrink-0">
                       {event.monthYearBadge}
                     </span>
-                    <span className="font-mono text-xs font-bold text-slate-600 flex items-center gap-1">
-                      <MapPin size={13} className="text-rose-500" /> {event.city}, {event.state}
+                    <span className="font-mono text-xs font-bold text-slate-600 flex items-center gap-1 truncate">
+                      <MapPin size={13} className="text-rose-500 shrink-0" /> {event.city}, {event.state}
                     </span>
                   </div>
 
@@ -510,20 +516,31 @@ export default function HomePageClient({ realSignupCount }: { realSignupCount: n
                     {event.focus}
                   </p>
 
-                  <div className="pt-2">
-                    <span className="text-[11px] font-mono text-slate-500 flex items-center gap-1">
-                      <Calendar size={13} className="text-blue-500" /> {event.dateDisplay}
+                  <div className="pt-2 space-y-1">
+                    <span className="text-[11px] font-mono text-slate-600 flex items-center gap-1">
+                      <Calendar size={13} className="text-blue-500 shrink-0" /> {event.dateDisplay}
                     </span>
+                    <div className="flex items-center justify-between gap-2 text-[10px] font-mono text-slate-500">
+                      <span>Dates per organiser, confirm before travelling.</span>
+                      <a
+                        href={event.sourceUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-blue-600 hover:underline font-bold shrink-0"
+                      >
+                        Source &nearr;
+                      </a>
+                    </div>
                   </div>
                 </div>
 
-                <div className="mt-5 pt-4 border-t border-slate-200 flex items-center justify-between">
-                  <span className="font-mono text-[10px] font-bold text-slate-500">
-                    Organizer: {event.organizer.split(' ')[0]}
+                <div className="mt-5 pt-4 border-t border-slate-200 flex items-center justify-between gap-3">
+                  <span className="font-mono text-[10px] font-bold text-slate-500 truncate max-w-[190px]" title={event.organizer}>
+                    {event.organizer}
                   </span>
                   <Link
                     href="/community"
-                    className="inline-flex items-center gap-1 text-xs font-mono font-bold text-blue-600 group-hover:translate-x-1 transition-transform"
+                    className="inline-flex items-center gap-1 text-xs font-mono font-bold text-blue-600 group-hover:translate-x-1 transition-transform shrink-0"
                   >
                     View Event Details &rarr;
                   </Link>
@@ -531,6 +548,7 @@ export default function HomePageClient({ realSignupCount }: { realSignupCount: n
               </div>
             ))}
           </div>
+          )}
         </div>
       </section>
 
@@ -853,7 +871,7 @@ export default function HomePageClient({ realSignupCount }: { realSignupCount: n
               <span className="w-px h-4 bg-white/20" />
               <span>🎓 19 Subjects</span>
               <span className="w-px h-4 bg-white/20" />
-              <span>🧬 100+ 3D Models</span>
+              <span>🧬 100 3D Models</span>
               <span className="w-px h-4 bg-white/20" />
               <span>🔧 8 Engineering Tools</span>
               <span className="w-px h-4 bg-white/20" />

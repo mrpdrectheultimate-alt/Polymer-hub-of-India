@@ -85,7 +85,7 @@ export function SPECareerExplorer() {
                 </p>
               </div>
               <div className="mt-3 pt-2 border-t border-slate-200 flex items-center justify-between font-mono text-[10px] font-bold text-slate-700">
-                <span>{t.salaryIndia}</span>
+                <span>{t.demandRating} Demand</span>
                 <span className="text-slate-400">→</span>
               </div>
             </button>
@@ -109,11 +109,11 @@ export function SPECareerExplorer() {
                 {track.summary}
               </p>
             </div>
-            {/* Compensation & Readiness Stats */}
+            {/* Division & Readiness Stats */}
             <div className="bg-white border-2 border-slate-900 rounded-xl p-4 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] space-y-2 flex-shrink-0 min-w-[220px]">
-              <div className="font-mono text-[9px] font-bold uppercase text-slate-500">Compensation Benchmark</div>
-              <div className="font-display font-black text-lg text-emerald-700">{track.salaryIndia}</div>
-              <div className="font-mono text-[10px] text-slate-600">{track.salaryGlobal}</div>
+              <div className="font-mono text-[9px] font-bold uppercase text-slate-500">Industry Demand</div>
+              <div className="font-display font-black text-lg text-emerald-700">{track.demandRating}</div>
+              <div className="font-mono text-[10px] text-slate-600">{track.speDivision}</div>
               <div className="pt-2 border-t border-slate-200">
                 <div className="flex justify-between text-[10px] font-mono font-bold mb-1">
                   <span>Track Readiness:</span>

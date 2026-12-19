@@ -31,9 +31,9 @@ export function MarketSparkline({
     return `${x},${y}`
   }).join(' ')
 
+  const reactId = React.useId().replace(/:/g, '')
   const strokeColor = isUp ? '#10B981' : '#F43F5E'
-  const fillColor = isUp ? 'rgba(16, 185, 129, 0.2)' : 'rgba(244, 63, 94, 0.2)'
-  const gradientId = `sparkline-grad-${isUp ? 'up' : 'down'}-${Math.random().toString(36).substring(2, 7)}`
+  const gradientId = `sparkline-grad-${isUp ? 'up' : 'down'}-${reactId}`
 
   // Closed path for subtle gradient fill under curve
   const firstX = 2

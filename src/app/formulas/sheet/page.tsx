@@ -30,7 +30,7 @@ export default function FormulaSheetPage() {
             </Link>
             <h1 className="text-3xl font-black text-slate-900 flex items-center gap-3 font-display">
               <FileText className="w-7 h-7 text-blue-600" />
-              GATE {GATE_CONFIG.year} {GATE_CONFIG.paperCode} &amp; CIPET Master Revision Formula Sheet
+              GATE {GATE_CONFIG.year} {GATE_CONFIG.paperCode} &amp; University Master Revision Formula Sheet
             </h1>
             <p className="text-xs text-slate-600 mt-1 font-medium">
               High-density subject-wise formula cheat sheet for rapid exam revision &amp; shop-floor reference (GATE XE5 syllabus topics).

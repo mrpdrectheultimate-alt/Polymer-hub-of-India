@@ -31,7 +31,7 @@ export default function LandingFooter() {
           </div>
           <div className="flex items-center gap-2 text-slate-800">
             <Scale className="w-4 h-4 text-blue-600" />
-            <span>Sec 52 Fair Dealing Academic Platform</span>
+            <span>Made in India · Educational Resource</span>
           </div>
         </div>
       </div>
@@ -128,8 +128,8 @@ export default function LandingFooter() {
                 </a>
               </li>
               <li>
-                <a href="#waitlist" className="text-blue-600 font-bold hover:underline">
-                  Join Priority Waitlist &rarr;
+                <a href="/signup" className="text-blue-600 font-bold hover:underline">
+                  Start Learning Free &rarr;
                 </a>
               </li>
             </ul>
@@ -141,12 +141,12 @@ export default function LandingFooter() {
               Terms, Policies &amp; Governance
             </h4>
             <p className="text-[11px] text-slate-500 font-sans leading-relaxed">
-              All policies apply equally to our landing page, priority waitlist program, and full platform modules.
+              All policies apply equally across our landing overview and full platform modules.
             </p>
             <ul className="space-y-2 text-xs font-mono">
               <li>
                 <Link href="/terms" className="text-slate-600 hover:text-blue-600 transition-colors flex items-center justify-between group">
-                  <span>Terms of Service &amp; Waitlist Agreement</span>
+                  <span>Terms of Service</span>
                   <ArrowUpRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-blue-600" />
                 </Link>
               </li>
@@ -170,7 +170,7 @@ export default function LandingFooter() {
               </li>
               <li>
                 <a href="mailto:grievance@polymerhubofindia.com" className="text-slate-500 hover:text-amber-700 transition-colors text-[11px] block pt-1">
-                  Statutory Grievance Desk: grievance@polymerhubofindia.com
+                  Grievance Desk: grievance@polymerhubofindia.com
                 </a>
               </li>
             </ul>

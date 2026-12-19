@@ -17,7 +17,6 @@ export const DEFAULT_METADATA = {
     'polymer chemistry lessons',
     'injection moulding defects',
     'polymer processing',
-    'CIPET',
     'rubber technology',
     'recycling technology India',
     'polymer engineering career',
@@ -146,8 +145,8 @@ export const PAGE_METADATA = {
     description: 'Daily plastics industry news, polymer price updates, research highlights, and India-specific policy updates. Stay connected to the sector every day.',
   },
   careers: {
-    title: 'Polymer Engineering Careers — 6 Tracks, ₹4–40 LPA',
-    description: 'Career paths for PPE graduates: Process Engineer, R&D Engineer, QA/QC, Sustainability Engineer, Medical Device, and Entrepreneurship. Salary bands, GATE prep, and learning roadmap.',
+    title: 'Polymer Engineering Careers — 6 Industry Tracks',
+    description: 'Career paths for PPE graduates: Process Engineer, R&D Engineer, QA/QC, Sustainability Engineer, Medical Device, and Entrepreneurship. GATE prep and learning roadmap.',
   },
   practice: {
     title: 'Practice MCQs — Polymer Engineering Practice Suite',
@@ -175,6 +174,6 @@ export const PAGE_METADATA = {
   },
   pricing: {
     title: 'Pricing — PolymerHub Premium',
-    description: 'Unlock all 216 lessons, unlimited AI Tutor queries, and premium practice questions. ₹149/month — less than the cost of a single textbook chapter.',
+    description: 'Unlock all 216 lessons, AI Tutor without a daily cap, subject to fair use, and advanced modules with a ₹149 one-time 30-day pass.',
   },
 }

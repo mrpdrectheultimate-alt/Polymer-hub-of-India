@@ -158,7 +158,7 @@ export default function StudentProjectsHub() {
         const supabase = createClient()
         let query = supabase
           .from('student_projects')
-          .select('*, profiles(id, full_name, email)')
+          .select('*')
           .eq('is_predefined', false)
           .order('upvotes', { ascending: false })
 
@@ -168,7 +168,28 @@ export default function StudentProjectsHub() {
 
         const { data, error } = await query
         if (error) throw error
-        setCustomProjects((data || []) as CustomProject[])
+        const rows = (data || []) as Array<CustomProject & { user_id?: string | null }>
+        const ids = Array.from(new Set(rows.map((p) => p.user_id).filter(Boolean))) as string[]
+        const authorMap = new Map<string, { id: string; full_name: string | null; email: string }>()
+        if (ids.length > 0) {
+          try {
+            const res = await fetch(`/api/public-profiles?ids=${encodeURIComponent(ids.join(','))}`)
+            if (res.ok) {
+              const json = await res.json()
+              ;(json.profiles || []).forEach((p: { id: string; full_name: string | null }) =>
+                authorMap.set(p.id, { id: p.id, full_name: p.full_name, email: '' })
+              )
+            }
+          } catch {
+            // non-fatal fallback
+          }
+        }
+        setCustomProjects(
+          rows.map((p) => ({
+            ...p,
+            profiles: p.user_id ? (authorMap.get(p.user_id) || { id: p.user_id, full_name: 'Learner', email: '' }) : null,
+          }))
+        )
       } catch (err) {
         console.error('Failed to load custom portfolios:', err)
       } finally {

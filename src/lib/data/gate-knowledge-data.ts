@@ -1,5 +1,5 @@
 // src/lib/data/gate-knowledge-data.ts
-// Canonical GATE India Knowledge Base & 11-Year PYQ Registry (2016-2026) for PolymerHub of India
+// Canonical GATE India Knowledge Base & PYQ Registry (2019–2026 official links; 2016–2018 status) for PolymerHub of India
 // Adheres strictly to Option A: Official repository links + 100% original pedagogical solutions
 
 export interface GateExamYearInfo {
@@ -68,7 +68,7 @@ export interface GatePsuRecruiter {
   advisoryNote: string
 }
 
-// ─── 1. HISTORICAL EXAMINATION CYCLES & 11-YEAR PYQ ARCHIVE (2016 - 2026) ────
+// ─── 1. HISTORICAL EXAMINATION CYCLES & PYQ REGISTRY (2019–2026 OFFICIAL; 2016–2018 STATUS) ────
 // In reverse chronological order: 2026 -> 2025 -> 2024 ... -> 2016
 
 export const GATE_PYQ_ARCHIVE: GatePyqPaperItem[] = [

@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from 'react'
 import Link from 'next/link'
 import { Users, Search, Flame, Star, ShieldAlert, ArrowLeft, BarChart3, CheckCircle2, AlertCircle } from 'lucide-react'
+import { hasActivePremium } from '@/lib/subscription'
 
 type CollegeLicense = {
   id?: string
@@ -18,6 +19,7 @@ type StudentProfile = {
   email: string
   college_name: string | null
   subscription_status: string | null
+  subscription_end_date?: string | null
   xp_points: number
   current_streak: number
 }
@@ -224,7 +226,7 @@ export default function HodDashboardPage() {
                 </thead>
                 <tbody className="divide-y divide-slate-100">
                   {filteredStudents.map((student) => {
-                    const isPremium = student.subscription_status === 'premium'
+                    const isPremium = hasActivePremium(student)
                     const isLoading = actionLoadingId === student.id
 
                     return (
